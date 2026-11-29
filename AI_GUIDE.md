@@ -76,13 +76,13 @@ You are working on **repo**. File types here: .kt x115, .xml x16, .md x11, .kts 
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-11-29: 203 files, 37,716 lines, 914 symbols. Biggest areas:_
+_2026-11-29: 203 files, 37,720 lines, 914 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
 | `video player` | 170 | 32,595 |
 | `brain` | 7 | 1,502 |
-| `(root)` | 7 | 1,478 |
+| `(root)` | 7 | 1,482 |
 | `patches` | 1 | 1,166 |
 | `.github` | 7 | 601 |
 | `docs` | 6 | 264 |
