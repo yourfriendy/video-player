@@ -35,7 +35,8 @@ object FeatureCatalog {
                 FeatureItem("Resume where you left off", "Long videos pick up from your last spot."),
                 FeatureItem("Loop, mute and speed", "Loop one video, mute it, or play from 0.5x to 2x."),
                 FeatureItem("Crop, Fit or Stretch", "Choose how every video fills the screen."),
-                FeatureItem("Picture-in-picture", "Keep watching in a floating window over other apps.")
+                FeatureItem("Picture-in-picture", "Keep watching in a floating window over other apps."),
+                FeatureItem("Open with OffScroll", "Pick OffScroll in Open with from Files, Gallery, WhatsApp or a browser link and the video plays right away.")
             )
         ),
         FeatureGroup(
