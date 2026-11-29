@@ -14,7 +14,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import android.os.SystemClock
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -63,16 +65,36 @@ fun Modifier.bouncyClickable(
         )
 }
 
-/** Fades the content in while it rises a few dp; [index] staggers the start time. */
+/**
+ * A scrolling screen sets this to the moment it opened ([SystemClock.uptimeMillis]). Rows that first appear after the
+ * opening cascade has finished (because the person scrolled to them) then show at once instead of waiting their turn.
+ * Left unset, every row cascades in, as before.
+ */
+val LocalEntranceEpoch = compositionLocalOf<Long?> { null }
+
+/** How long after a screen opens a row still counts as part of its opening cascade. */
+private const val ENTRANCE_SETTLE_MS = 700L
+
+/**
+ * Fades the content in while it rises a few dp; [index] staggers the start time.
+ * Kept short (at most about half a second from the first row to the last) so a screen feels like it flows in
+ * rather than loads in. Honours the app's reduced-motion setting by showing everything at once.
+ */
 fun Modifier.staggeredEntrance(
     index: Int = 0,
-    stepMs: Int = 55,
-    riseDp: Float = 26f
+    stepMs: Int = 30,
+    riseDp: Float = 16f
 ): Modifier = composed {
-    val progress = remember { Animatable(0f) }
+    val epoch = LocalEntranceEpoch.current
+    val motion = rememberMotionEnabled()
+    val scrolledInLate = epoch != null && SystemClock.uptimeMillis() - epoch > ENTRANCE_SETTLE_MS
+    val skip = !motion || scrolledInLate
+    val progress = remember { Animatable(if (skip) 1f else 0f) }
     LaunchedEffect(Unit) {
-        delay((index.coerceIn(0, 12) * stepMs).toLong())
-        progress.animateTo(1f, tween(durationMillis = 460, easing = FastOutSlowInEasing))
+        if (progress.value < 1f) {
+            delay((index.coerceIn(0, 8) * stepMs).toLong())
+            progress.animateTo(1f, tween(durationMillis = 300, easing = FastOutSlowInEasing))
+        }
     }
     this.graphicsLayer {
         alpha = progress.value

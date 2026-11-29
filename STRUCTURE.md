@@ -206,3 +206,14 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 
 ### Added 2026-11-26 (replace every "describe me")
 - `video player/app/src/main/java/com/example/ui/components/MusicLeaveDialog.kt` — MusicLeaveDialog Pop-up shown when leaving the music tab while a song plays: Stay in music, or Switch to videos (pauses the music).
+
+### Added 2026-11-27 (replace every "describe me")
+- `video player/app/src/main/java/com/example/ui/components/UpdateExtras.kt` — What's new card and expandable feature gallery shown under the update card in Settings
+- `video player/app/src/main/java/com/example/ui/model/FeatureCatalog.kt` — The full feature list (groups and items) shown in the Updates section; keep in step with the README
+- `video player/app/src/test/java/com/example/ui/model/FeatureCatalogTest.kt` — Checks the feature list has unique groups and no blank text
+- `video player/app/src/main/java/com/example/ExternalVideoActivity.kt` — Standalone player opened from other apps' Open with / Play with; plays one handed-over video
+- `video player/app/src/test/java/com/example/ExternalVideoManifestTest.kt` — Guards the manifest filters that list OffScroll as a video player in other apps
+
+### Added 2026-11-29 (replace every "describe me")
+- `.github/workflows/apply-patch.yml` — Applies .patch files pushed to patches/ onto main, then pushes (cannot change workflow files)
+- `patches/fix.patch` — A patch waiting in patches/; it no longer applies to main (conflicts), so it would block the Apply Patch run
