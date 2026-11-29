@@ -264,11 +264,15 @@ fun VideoFeedScreen(
     // Video comes first: if music was playing when you came back to the feed, it pauses so the sounds never overlap
     LaunchedEffect(Unit) { com.example.data.music.MusicPlayerManager.pauseNow() }
 
+    // Movie mode (landscape + hidden bars) only takes effect once the swipe has stopped. A new video becomes "current"
+    // halfway through a swipe, and turning the screen then left the feed stuck between two videos.
+    val inMovie = movieLayoutActive(uiState.isMovieMode, pagerState.isScrollInProgress)
+
     // Movie mode: turn the screen to landscape and hide the system bars. Both are put back when it ends.
     val movieActivity = remember(context) { context.findHostActivity() }
-    DisposableEffect(uiState.isMovieMode, movieActivity) {
+    DisposableEffect(inMovie, movieActivity) {
         val activity = movieActivity
-        if (uiState.isMovieMode && activity != null) {
+        if (inMovie && activity != null) {
             val previousOrientation = activity.requestedOrientation
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
@@ -283,6 +287,13 @@ fun VideoFeedScreen(
         }
     }
     BackHandler(enabled = uiState.isMovieMode) { viewModel.exitMovieMode() }
+
+    // After every rotation, snap the pager back onto its page so it can never rest half-way between two videos
+    val screenOrientation = androidx.compose.ui.platform.LocalConfiguration.current.orientation
+    LaunchedEffect(inMovie, screenOrientation) {
+        kotlinx.coroutines.delay(300) // let the rotation finish laying out
+        if (pagerState.currentPageOffsetFraction != 0f) pagerState.scrollToPage(pagerState.currentPage)
+    }
 
     // Track which video is actually on screen (also fires when the list changes under the same page)
     LaunchedEffect(pagerState, showPager) {
@@ -363,7 +374,7 @@ fun VideoFeedScreen(
             VerticalPager(
                 state = pagerState,
                 beyondViewportPageCount = 1,
-                userScrollEnabled = !uiState.isMovieMode,
+                userScrollEnabled = !inMovie,
                 modifier = Modifier
                     .fillMaxSize()
                     .testTag("vertical_video_pager"),
@@ -395,7 +406,7 @@ fun VideoFeedScreen(
                         userActionTrigger = uiState.playPauseUserActionTrigger,
                         shouldPreload = isNeighbour,
                         startPositionMs = resumeMs,
-                        isMovieMode = uiState.isMovieMode,
+                        isMovieMode = inMovie,
                         movieFit = uiState.movieFit,
                         isMovieLocked = uiState.isMovieLocked,
                         onEnded = {
@@ -419,7 +430,7 @@ fun VideoFeedScreen(
 
                     // Right Side Action Rail (Clean, minimal, thumb-friendly)
                     androidx.compose.animation.AnimatedVisibility(
-                        visible = uiState.areControlsVisible && !uiState.isMovieMode,
+                        visible = uiState.areControlsVisible && !inMovie,
                         enter = androidx.compose.animation.fadeIn(),
                         exit = androidx.compose.animation.fadeOut(),
                         modifier = Modifier
@@ -440,7 +451,7 @@ fun VideoFeedScreen(
 
                     // Bottom Metadata & TikTok Scrubbing Progress Bar
                     androidx.compose.animation.AnimatedVisibility(
-                        visible = uiState.areControlsVisible && !uiState.isMovieMode,
+                        visible = uiState.areControlsVisible && !inMovie,
                         enter = androidx.compose.animation.fadeIn(),
                         exit = androidx.compose.animation.fadeOut(),
                         modifier = Modifier
@@ -461,7 +472,7 @@ fun VideoFeedScreen(
                     }
 
                     // Movie mode: the landscape controls (skip, speed, fit, audio/subtitles, lock)
-                    if (isCurrentPage && uiState.isMovieMode) {
+                    if (isCurrentPage && inMovie) {
                         val movieTitle = remember(video.displayName) { smartTitle(video.displayName).title }
                         MovieModeOverlay(
                             title = movieTitle,
@@ -493,7 +504,7 @@ fun VideoFeedScreen(
         var topBarHeightPx by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
         // Top Navigation & Filter Bar
         androidx.compose.animation.AnimatedVisibility(
-            visible = uiState.areControlsVisible && !uiState.isMovieMode,
+            visible = uiState.areControlsVisible && !inMovie,
             enter = androidx.compose.animation.fadeIn(),
             exit = androidx.compose.animation.fadeOut(),
             modifier = Modifier
@@ -728,3 +739,7 @@ internal fun shouldAutoHideControls(
     showGrid: Boolean,
     filterMenuOpen: Boolean
 ): Boolean = isPlaying && controlsVisible && !searchOpen && !hasOverlay && !showGrid && !filterMenuOpen
+
+
+/** Movie mode's landscape layout applies only while the feed is at rest (never while a swipe is in progress). */
+internal fun movieLayoutActive(isMovieMode: Boolean, pagerScrolling: Boolean): Boolean = isMovieMode && !pagerScrolling
