@@ -73,6 +73,7 @@ You are working on **repo**. File types here: .kt x115, .xml x16, .md x11, .kts 
 - UI polish: player overlay chips use vector icons (no emoji); Details sheet shows short resolution, fixes "This video708 KB", hides repeated Codec / Unknown frame rate, solid cards; Controls sheet uses one header style.
 - Updates: update check every 3 min while open (2 min gap, ETag); Settings > Updates shows What's new (from release notes) and the full feature list; release notes carry a `### What's new` list from the commit message.
 - Open with: ExternalVideoActivity + manifest VIEW/video/* filters make OffScroll listed as a video player in other apps (guarded by ExternalVideoManifestTest).
+- Motion: staggeredEntrance is now max ~0.5 s (30 ms steps, 300 ms fade) and honours reduced motion; Settings & Guide sets LocalEntranceEpoch so rows scrolled into view later appear at once.
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->

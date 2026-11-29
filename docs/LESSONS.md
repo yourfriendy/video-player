@@ -5,3 +5,4 @@ Format: `- [date] lesson — refs: path, symbol`
 - [2026-11-27] Design lint bans off-scale fontSize/radius and the words Retry/Any link in ui/**; use Ds.Type tokens and radius 4/8/12/16/20/24/28 — refs: video player/app/src/test/java/com/example/ui/DesignTokensLintTest.kt
 - [2026-11-27] Android lists an app under Open with only if the manifest has ACTION_VIEW + video/* (+DEFAULT) on an exported activity; nothing in app code reveals it is missing — refs: video player/app/src/main/AndroidManifest.xml
 - [2026-11-27] Kotlin block comments nest: never write video/* inside a KDoc or // block (it opens a nested comment and breaks the build) — refs: video player/app/src/main/java/com/example/ExternalVideoActivity.kt
+- [2026-11-29] staggeredEntrance in a LazyColumn replays its delay for every row that scrolls in; screens that scroll should provide LocalEntranceEpoch (see SettingsScreen) — refs: video player/app/src/main/java/com/example/ui/theme/Motion.kt
