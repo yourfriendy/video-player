@@ -1,0 +1,77 @@
+name: Promote pre-release to release
+
+# Run this by hand (Actions tab > "Promote pre-release to release" > Run workflow).
+# It takes a release that is marked "Pre-release" and makes it a normal, latest release. That matters because
+# GitHub's "latest release" (which the in-app updater reads) ignores pre-releases, so a pre-release never
+# shows up as an update inside OffScroll until it is promoted.
+#
+#   tag:      leave empty to promote the NEWEST pre-release, or type a tag (for example "latest") to pick one
+#   dry_run:  tick it to only see what would happen, without changing anything
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to promote (empty = newest pre-release)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Only show what would be promoted"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    name: Promote
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG_INPUT: ${{ inputs.tag }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Find the release to promote
+        id: pick
+        run: |
+          TAG="$TAG_INPUT"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list --limit 100 --json tagName,isPrerelease,isDraft,publishedAt \
+              --jq '[.[] | select(.isPrerelease and (.isDraft | not))] | sort_by(.publishedAt) | last | .tagName // empty')
+          fi
+          if [ -z "$TAG" ]; then
+            echo "::notice title=Nothing to promote::There is no pre-release. Every release is already a normal release."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Picked release: $TAG"
+
+      - name: Show what it contains
+        if: steps.pick.outputs.tag != ''
+        run: |
+          TAG="${{ steps.pick.outputs.tag }}"
+          gh release view "$TAG" --json tagName,name,isPrerelease,publishedAt,assets \
+            --jq '"Release \(.tagName) (\(.name)), pre-release: \(.isPrerelease), published \(.publishedAt)\n" + ([.assets[] | "  \(.name)  \(.size) bytes"] | join("\n"))'
+          # The app needs OffScroll.apk in the release; warn (do not block) if it is missing
+          if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "OffScroll.apk"; then
+            echo "::warning title=OffScroll.apk is not attached::Promoting anyway, but the in-app updater needs OffScroll.apk in the release."
+          fi
+
+      - name: Promote it
+        if: steps.pick.outputs.tag != ''
+        run: |
+          TAG="${{ steps.pick.outputs.tag }}"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: would promote $TAG to a normal, latest release."
+          else
+            gh release edit "$TAG" --prerelease=false --latest
+            echo "Promoted $TAG."
+          fi
+          {
+            echo "### Promote pre-release"
+            echo
+            if [ "$DRY_RUN" = "true" ]; then echo "Dry run: **$TAG** would be promoted."; else echo "**$TAG** is now a normal release and the latest one."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
