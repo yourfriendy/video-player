@@ -5,13 +5,14 @@ name: Promote pre-release to release
 # GitHub's "latest release" (which the in-app updater reads) ignores pre-releases, so a pre-release never
 # shows up as an update inside OffScroll until it is promoted.
 #
-#   tag:      leave empty to promote the NEWEST pre-release, or type a tag (for example "latest") to pick one
+#   tag:      leave empty: promotes the newest main release (v<version>.<build>) IF it is marked pre-release,
+#             otherwise does nothing. Or type any tag from the list this run prints to promote that one.
 #   dry_run:  tick it to only see what would happen, without changing anything
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to promote (empty = newest pre-release)"
+        description: "Tag to promote (empty = the newest main release, only if it is a pre-release)"
         required: false
         default: ""
       dry_run:
@@ -33,18 +34,31 @@ jobs:
       TAG_INPUT: ${{ inputs.tag }}
       DRY_RUN: ${{ inputs.dry_run }}
     steps:
+      - name: List the pre-releases (so you can pick a tag)
+        run: |
+          echo "Pre-releases right now (newest first):"
+          gh release list --limit 100 --json tagName,isPrerelease,isDraft,publishedAt \
+            --jq '[.[] | select(.isPrerelease and (.isDraft | not))] | sort_by(.publishedAt) | reverse | .[] | "  \(.tagName)   \(.publishedAt)"'
+
       - name: Find the release to promote
         id: pick
         run: |
           TAG="$TAG_INPUT"
           if [ -z "$TAG" ]; then
-            TAG=$(gh release list --limit 100 --json tagName,isPrerelease,isDraft,publishedAt \
-              --jq '[.[] | select(.isPrerelease and (.isDraft | not))] | sort_by(.publishedAt) | last | .tagName // empty')
-          fi
-          if [ -z "$TAG" ]; then
-            echo "::notice title=Nothing to promote::There is no pre-release. Every release is already a normal release."
-            echo "tag=" >> "$GITHUB_OUTPUT"
-            exit 0
+            # Releases made from main are tagged v<version>.<build>. Look at the NEWEST one: if it was marked as a
+            # pre-release, that is the one to promote. Branch builds (build-<branch>) are never picked automatically.
+            LINE=$(gh release list --limit 100 --json tagName,isPrerelease,isDraft,publishedAt \
+              --jq '[.[] | select((.tagName | test("^v[0-9]")) and (.isDraft | not))] | sort_by(.publishedAt) | last | select(. != null) | "\(.tagName) \(.isPrerelease)"')
+            NEWEST="${LINE% *}"; IS_PRE="${LINE##* }"
+            if [ -z "$LINE" ]; then
+              echo "::notice title=Nothing to promote::No release from main was found."
+              echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            if [ "$IS_PRE" != "true" ]; then
+              echo "::notice title=Nothing to promote::The newest main release ($NEWEST) is already a normal release."
+              echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            TAG="$NEWEST"
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Picked release: $TAG"
