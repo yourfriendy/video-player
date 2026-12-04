@@ -584,8 +584,10 @@ private fun MovieSeekBar(
                 drawCircle(Color.White, radius = r, center = Offset(x, cy))
             }
 
-            // The time bubble follows the thumb while dragging
-            AnimatedVisibility(
+            // The time bubble follows the thumb while dragging.
+            // Fully qualified on purpose: inside this Row a bare call picks RowScope.AnimatedVisibility, which Kotlin
+            // refuses to call from the nested Box.
+            androidx.compose.animation.AnimatedVisibility(
                 visible = dragging,
                 enter = fadeIn(tween(120)) +
                     scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium), initialScale = 0.7f),
