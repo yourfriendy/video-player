@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.staggeredEntrance
 import com.example.ui.theme.bouncyClickable
 import com.example.ui.theme.Ds
 import androidx.compose.ui.text.style.TextOverflow
@@ -405,7 +406,7 @@ fun AllFeaturesSheet(
                             onDismiss()
                             onAddToPlaylist(currentVideo)
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(0)
                     )
 
                     FeatureActionButton(
@@ -417,7 +418,7 @@ fun AllFeaturesSheet(
                             onDismiss()
                             onOpenInfo(currentVideo)
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(1)
                     )
                 }
 
@@ -443,7 +444,7 @@ fun AllFeaturesSheet(
                             onRefreshLibrary()
                             onDismiss()
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(2)
                     )
                     FeatureActionButton(
                         icon = Icons.Default.Delete,
@@ -454,7 +455,7 @@ fun AllFeaturesSheet(
                             onClearHistory()
                             onDismiss()
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(3)
                     )
                 }
                 Row(
@@ -470,7 +471,7 @@ fun AllFeaturesSheet(
                             onOpenSettings()
                             onDismiss()
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(4)
                     )
                     FeatureActionButton(
                         icon = Icons.Default.Swipe,
@@ -481,7 +482,7 @@ fun AllFeaturesSheet(
                             onShowTour()
                             onDismiss()
                         },
-                        modifier = Modifier.weight(1f).fillMaxHeight()
+                        modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(5)
                     )
                 }
             }

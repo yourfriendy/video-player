@@ -143,3 +143,14 @@ fun Modifier.auroraGlow(): Modifier = composed {
         )
     }
 }
+
+
+/** The few durations and curves the whole app animates with, so motion feels like one language. */
+object Motion {
+    const val Quick = 160
+    const val Medium = 260
+    const val Slow = 420
+
+    /** Fast start, long soft landing: for things that arrive on screen. */
+    val Emphasized = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f)
+}

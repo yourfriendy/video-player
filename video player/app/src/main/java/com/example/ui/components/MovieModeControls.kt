@@ -1,5 +1,32 @@
 package com.example.ui.components
 
+import kotlin.math.roundToInt
+import com.example.ui.theme.bouncyClickable
+import com.example.ui.theme.Motion
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.shadow
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.Canvas
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.AnimatedContent
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -98,7 +125,7 @@ internal fun BoxScope.MovieSkipFlash(event: SkipEvent?) {
     }
     AnimatedVisibility(
         visible = shown,
-        enter = fadeIn(tween(100)) + scaleIn(tween(160), initialScale = 0.8f),
+        enter = fadeIn(tween(100)) + scaleIn(spring(dampingRatio = 0.5f, stiffness = 500f), initialScale = 0.55f),
         exit = fadeOut(tween(250)),
         modifier = Modifier.align(if (forward) Alignment.CenterEnd else Alignment.CenterStart).padding(horizontal = 56.dp)
     ) {
@@ -154,30 +181,72 @@ internal fun MovieModeOverlay(
         }
     }
 
+    // Cinematic entrance: the picture fades up from black, and the title is shown big for two seconds
+    val curtain = remember { Animatable(1f) }
+    var showIntro by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        curtain.animateTo(0f, tween(Motion.Slow + 180, easing = Motion.Emphasized))
+        delay(1_700L)
+        showIntro = false
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
+        // Title card
         AnimatedVisibility(
-            visible = controlsVisible,
-            enter = fadeIn(tween(180)),
-            exit = fadeOut(tween(220)),
-            modifier = Modifier.fillMaxSize()
+            visible = showIntro && !locked,
+            enter = fadeIn(tween(520)) + scaleIn(tween(700, easing = Motion.Emphasized), initialScale = 0.92f),
+            exit = fadeOut(tween(650)) + scaleOut(tween(650), targetScale = 1.06f),
+            modifier = Modifier.align(Alignment.Center)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .windowInsetsPadding(
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top + WindowInsetsSides.Bottom)
-                    )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    "NOW SHOWING", color = Color(0xCCFFFFFF), fontSize = Ds.Type.Caption,
+                    fontWeight = FontWeight.Bold, letterSpacing = 3.sp
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    title, color = Color.White, fontSize = Ds.Type.Display, fontWeight = FontWeight.ExtraBold,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2,
+                    overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 56.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Box(
+                    modifier = Modifier.width(64.dp).height(3.dp).clip(CircleShape)
+                        .background(Brush.horizontalGradient(Ds.Palette.let { listOf(it.Orange, it.Pink, it.Violet) }))
+                )
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top + WindowInsetsSides.Bottom)
+                )
+        ) {
+            val show = controlsVisible && !locked
+
+            // Locked: only the lock remains, and it pops in
+            AnimatedVisibility(
+                visible = locked && controlsVisible,
+                enter = fadeIn(tween(Motion.Medium)) + scaleIn(spring(dampingRatio = 0.55f, stiffness = 420f), initialScale = 0.5f),
+                exit = fadeOut(tween(Motion.Quick)) + scaleOut(tween(Motion.Quick), targetScale = 0.8f),
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 24.dp)
             ) {
-                if (locked) {
-                    RoundGlassButton(
-                        icon = Icons.Default.Lock,
-                        description = "Unlock controls",
-                        onClick = { onToggleLock() },
-                        modifier = Modifier.align(Alignment.CenterStart).padding(start = 24.dp),
-                        size = 56
-                    )
-                } else {
-                    // soft fades so the text reads over any frame
+                RoundGlassButton(
+                    icon = Icons.Default.Lock, description = "Unlock controls",
+                    onClick = { onToggleLock() }, size = 56
+                )
+            }
+
+            // Soft fades so the text reads over any frame
+            AnimatedVisibility(
+                visible = show,
+                enter = fadeIn(tween(Motion.Medium)),
+                exit = fadeOut(tween(Motion.Medium)),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
                     Box(
                         modifier = Modifier.fillMaxWidth().height(110.dp).align(Alignment.TopCenter)
                             .background(Brush.verticalGradient(listOf(Color(0xB3000000), Color.Transparent)))
@@ -186,42 +255,67 @@ internal fun MovieModeOverlay(
                         modifier = Modifier.fillMaxWidth().height(150.dp).align(Alignment.BottomCenter)
                             .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xCC000000))))
                     )
-                    MovieTopBar(
-                        title = title, player = player, fit = fit, speed = speed,
-                        onExit = onExit, onCycleSpeed = { onInteraction(); onCycleSpeed() },
-                        onCycleFit = { onInteraction(); onCycleFit() },
-                        onToggleLock = onToggleLock, onInteraction = onInteraction,
-                        modifier = Modifier.align(Alignment.TopCenter)
-                    )
-                    Row(
-                        modifier = Modifier.align(Alignment.Center),
-                        horizontalArrangement = Arrangement.spacedBy(36.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RoundGlassButton(Icons.Default.Replay10, "Back 10 seconds", {
-                            onInteraction()
-                            onSeekRatio(skipTarget(progressMsProvider(), -MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
-                        }, size = 52)
-                        RoundGlassButton(
-                            if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            if (isPlaying) "Pause" else "Play",
-                            { onInteraction(); onTogglePlay() },
-                            size = 72, iconSize = 40
-                        )
-                        RoundGlassButton(Icons.Default.Forward10, "Forward 10 seconds", {
-                            onInteraction()
-                            onSeekRatio(skipTarget(progressMsProvider(), MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
-                        }, size = 52)
-                    }
-                    MovieSeekBar(
-                        progressMsProvider = progressMsProvider,
-                        durationMs = durationMs,
-                        onSeekRatio = onSeekRatio,
-                        onInteraction = onInteraction,
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 20.dp, vertical = 10.dp)
-                    )
                 }
             }
+
+            // Top bar glides down
+            AnimatedVisibility(
+                visible = show,
+                enter = slideInVertically(tween(Motion.Slow, easing = Motion.Emphasized)) { -it } + fadeIn(tween(Motion.Medium)),
+                exit = slideOutVertically(tween(Motion.Medium)) { -it } + fadeOut(tween(Motion.Quick)),
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                MovieTopBar(
+                    title = title, player = player, fit = fit, speed = speed,
+                    onExit = onExit, onCycleSpeed = { onInteraction(); onCycleSpeed() },
+                    onCycleFit = { onInteraction(); onCycleFit() },
+                    onToggleLock = onToggleLock, onInteraction = onInteraction
+                )
+            }
+
+            // Transport buttons pop in with a spring
+            AnimatedVisibility(
+                visible = show,
+                enter = scaleIn(spring(dampingRatio = 0.6f, stiffness = 380f), initialScale = 0.6f) + fadeIn(tween(Motion.Medium)),
+                exit = scaleOut(tween(Motion.Quick), targetScale = 0.85f) + fadeOut(tween(Motion.Quick)),
+                modifier = Modifier.align(Alignment.Center)
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(36.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RoundGlassButton(Icons.Default.Replay10, "Back 10 seconds", {
+                        onInteraction()
+                        onSeekRatio(skipTarget(progressMsProvider(), -MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
+                    }, size = 52)
+                    PlayPauseButton(isPlaying = isPlaying, onClick = { onInteraction(); onTogglePlay() })
+                    RoundGlassButton(Icons.Default.Forward10, "Forward 10 seconds", {
+                        onInteraction()
+                        onSeekRatio(skipTarget(progressMsProvider(), MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
+                    }, size = 52)
+                }
+            }
+
+            // Seek bar glides up
+            AnimatedVisibility(
+                visible = show,
+                enter = slideInVertically(tween(Motion.Slow, easing = Motion.Emphasized)) { it } + fadeIn(tween(Motion.Medium)),
+                exit = slideOutVertically(tween(Motion.Medium)) { it } + fadeOut(tween(Motion.Quick)),
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) {
+                CinemaSeekBar(
+                    progressMsProvider = progressMsProvider,
+                    durationMs = durationMs,
+                    onSeekRatio = onSeekRatio,
+                    onInteraction = onInteraction,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+                )
+            }
+        }
+
+        // The curtain: black at first, then lifts so the film appears
+        if (curtain.value > 0.01f) {
+            Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = curtain.value }.background(Color.Black))
         }
     }
 }
@@ -264,8 +358,12 @@ private fun MovieTopBar(
 private fun speedLabel(speed: Float): String =
     (if (speed % 1f == 0f) speed.toInt().toString() else speed.toString()) + "×"
 
+/**
+ * A slim gradient seek bar. While you drag it grows, its thumb glows, and a time bubble follows your finger.
+ * Tap anywhere on the bar to jump there.
+ */
 @Composable
-private fun MovieSeekBar(
+private fun CinemaSeekBar(
     progressMsProvider: () -> Long,
     durationMs: Long,
     onSeekRatio: (Float) -> Unit,
@@ -274,33 +372,87 @@ private fun MovieSeekBar(
 ) {
     val progressMs = progressMsProvider()
     var dragging by remember { mutableStateOf(false) }
-    var dragValue by remember { mutableFloatStateOf(0f) }
+    var dragRatio by remember { mutableFloatStateOf(0f) }
     val ratio = if (durationMs > 0) (progressMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
-    val shownMs = if (dragging) (dragValue * durationMs).toLong() else progressMs
+    val shownRatio = if (dragging) dragRatio else ratio
+    val shownMs = (shownRatio * durationMs).toLong()
+    val thumbSize by animateDpAsState(if (dragging) 24.dp else 14.dp, spring(dampingRatio = 0.6f, stiffness = 500f), label = "seek_thumb")
+    val trackHeight by animateDpAsState(if (dragging) 6.dp else 4.dp, tween(Motion.Quick), label = "seek_track")
+    var widthPx by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
 
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(formatMovieTime(shownMs), color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.SemiBold)
-        Slider(
-            value = if (dragging) dragValue else ratio,
-            onValueChange = {
-                dragging = true
-                dragValue = it
-                onInteraction()
-            },
-            onValueChangeFinished = {
-                onSeekRatio(dragValue)
-                dragging = false
-            },
-            colors = SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTrackColor = Ds.Palette.Pink,
-                inactiveTrackColor = Color(0x33FFFFFF)
-            ),
-            modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
-        )
+        Text(formatMovieTime(shownMs), color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(60.dp))
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(44.dp)
+                .onSizeChanged { widthPx = it.width }
+                .pointerInput(durationMs) {
+                    detectTapGestures { offset ->
+                        onInteraction()
+                        onSeekRatio((offset.x / size.width).coerceIn(0f, 1f))
+                    }
+                }
+                .pointerInput(durationMs) {
+                    detectHorizontalDragGestures(
+                        onDragStart = { offset ->
+                            dragging = true
+                            dragRatio = (offset.x / size.width).coerceIn(0f, 1f)
+                            onInteraction()
+                        },
+                        onDragEnd = {
+                            onSeekRatio(dragRatio)
+                            dragging = false
+                        },
+                        onDragCancel = { dragging = false },
+                        onHorizontalDrag = { change, _ ->
+                            change.consume()
+                            dragRatio = (change.position.x / size.width).coerceIn(0f, 1f)
+                            onInteraction()
+                        }
+                    )
+                }
+        ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val h = trackHeight.toPx()
+                val cy = size.height / 2f
+                drawRoundRect(
+                    Color(0x40FFFFFF), topLeft = Offset(0f, cy - h / 2f),
+                    size = Size(size.width, h), cornerRadius = CornerRadius(h / 2f)
+                )
+                val w = size.width * shownRatio
+                if (w > 0f) {
+                    drawRoundRect(
+                        Brush.horizontalGradient(
+                            listOf(Ds.Palette.Orange, Ds.Palette.Pink, Ds.Palette.Violet),
+                            startX = 0f, endX = size.width
+                        ),
+                        topLeft = Offset(0f, cy - h / 2f), size = Size(w, h), cornerRadius = CornerRadius(h / 2f)
+                    )
+                }
+                val r = thumbSize.toPx() / 2f
+                drawCircle(Ds.Palette.Pink.copy(alpha = if (dragging) 0.45f else 0.28f), radius = r * 2f, center = Offset(w, cy))
+                drawCircle(Color.White, radius = r, center = Offset(w, cy))
+            }
+            if (dragging) {
+                val half = with(density) { 30.dp.roundToPx() }
+                val x = (widthPx * shownRatio).roundToInt().minus(half).coerceIn(0, (widthPx - half * 2).coerceAtLeast(0))
+                Text(
+                    formatMovieTime(shownMs), color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.Bold,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    modifier = Modifier
+                        .offset { IntOffset(x, -with(density) { 38.dp.roundToPx() }) }
+                        .width(60.dp)
+                        .background(Color(0xCC000000), RoundedCornerShape(Ds.Radius.Sm))
+                        .padding(vertical = 5.dp)
+                )
+            }
+        }
         Text(
             "-" + formatMovieTime((durationMs - shownMs).coerceAtLeast(0L)),
-            color = Color(0xCCFFFFFF), fontSize = Ds.Type.Label
+            color = Color(0xCCFFFFFF), fontSize = Ds.Type.Label,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.width(64.dp)
         )
     }
 }
@@ -391,11 +543,42 @@ private fun RoundGlassButton(
             .size(size.dp)
             .clip(CircleShape)
             .background(Color(0x59000000))
-            .border(1.dp, GlassBorder, CircleShape)
-            .clickable(onClick = onClick),
+            .border(1.dp, Brush.verticalGradient(listOf(Color(0x66FFFFFF), Color(0x14FFFFFF))), CircleShape)
+            .bouncyClickable(pressedScale = 0.88f, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(iconSize.dp))
+    }
+}
+
+/** The big play button: a glowing sunset disc whose icon morphs between play and pause. */
+@Composable
+private fun PlayPauseButton(isPlaying: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(76.dp)
+            .shadow(18.dp, CircleShape, ambientColor = Ds.Palette.Pink, spotColor = Ds.Palette.Violet)
+            .clip(CircleShape)
+            .background(Brush.linearGradient(listOf(Ds.Palette.Pink.copy(alpha = 0.92f), Ds.Palette.Violet.copy(alpha = 0.92f))))
+            .border(1.dp, Color(0x55FFFFFF), CircleShape)
+            .bouncyClickable(pressedScale = 0.9f, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        AnimatedContent(
+            targetState = isPlaying,
+            transitionSpec = {
+                (scaleIn(spring(dampingRatio = 0.55f, stiffness = 500f), initialScale = 0.4f) + fadeIn(tween(120))) togetherWith
+                    (scaleOut(tween(90), targetScale = 0.4f) + fadeOut(tween(90)))
+            },
+            label = "play_pause_icon"
+        ) { playing ->
+            Icon(
+                imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                contentDescription = if (playing) "Pause" else "Play",
+                tint = Color.White,
+                modifier = Modifier.size(42.dp)
+            )
+        }
     }
 }
 
@@ -406,11 +589,20 @@ private fun PillButton(label: String, onClick: () -> Unit) {
             .height(44.dp)
             .clip(CircleShape)
             .background(Color(0x59000000))
-            .border(1.dp, GlassBorder, CircleShape)
-            .clickable(onClick = onClick)
+            .border(1.dp, Brush.verticalGradient(listOf(Color(0x66FFFFFF), Color(0x14FFFFFF))), CircleShape)
+            .bouncyClickable(pressedScale = 0.92f, onClick = onClick)
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(label, color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.Bold, maxLines = 1)
+        AnimatedContent(
+            targetState = label,
+            transitionSpec = {
+                (fadeIn(tween(160)) + slideInVertically(tween(160)) { it / 2 }) togetherWith
+                    (fadeOut(tween(100)) + slideOutVertically(tween(100)) { -it / 2 })
+            },
+            label = "pill_label"
+        ) { text ->
+            Text(text, color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.Bold, maxLines = 1)
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.staggeredEntrance
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.foundation.layout.widthIn
@@ -197,7 +198,7 @@ internal fun AlertsScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // ---------------- Status ----------------
-                GlassCard {
+                GlassCard(modifier = Modifier.staggeredEntrance(0)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         GradientTile(
                             icon = if (watching > 0) Icons.Default.Notifications else Icons.Default.NotificationsOff,
@@ -260,7 +261,7 @@ internal fun AlertsScreen(
                 }
 
                 // ---------------- Who ----------------
-                GlassCard {
+                GlassCard(modifier = Modifier.staggeredEntrance(1)) {
                     SectionTitle("Who to watch", "Stories and reposts. Nobody is told you looked.")
                     Spacer(modifier = Modifier.height(10.dp))
                     if (people.isEmpty()) {
@@ -325,7 +326,7 @@ internal fun AlertsScreen(
                 }
 
                 // ---------------- How often ----------------
-                GlassCard {
+                GlassCard(modifier = Modifier.staggeredEntrance(2)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         GradientTile(Icons.Default.Timer, 40.dp, listOf(DlViolet, DlCyan))
                         Spacer(modifier = Modifier.width(12.dp))
@@ -385,7 +386,7 @@ internal fun AlertsScreen(
                 }
 
                 // ---------------- Background ----------------
-                GlassCard {
+                GlassCard(modifier = Modifier.staggeredEntrance(3)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         GradientTile(Icons.Default.BatteryChargingFull, 40.dp, listOf(DlGood, DlCyan))
                         Spacer(modifier = Modifier.width(12.dp))
@@ -403,7 +404,7 @@ internal fun AlertsScreen(
                 }
 
                 // ---------------- Test ----------------
-                GlassCard {
+                GlassCard(modifier = Modifier.staggeredEntrance(4)) {
                     SectionTitle("Make sure it works")
                     Text(
                         text = lastCheck?.let { (at, line) ->

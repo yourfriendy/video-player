@@ -432,7 +432,7 @@ internal fun ProfileCard(profile: InstagramParser.ProfileInfo, onAvatarClick: ((
             ) {
                 stats.forEach { (label, value) ->
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(formatCount(value ?: 0L), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        CountUpText(value ?: 0L)
                         Text(label, color = Muted, fontSize = 11.sp)
                     }
                 }
@@ -697,4 +697,15 @@ internal fun BusyCard(label: String, progress: Float?, onCancel: (() -> Unit)?) 
         Spacer(modifier = Modifier.height(12.dp))
         GradientProgress(progress)
     }
+}
+
+
+/** A number that counts up from zero when it first appears (profile stats). */
+@Composable
+internal fun CountUpText(value: Long) {
+    val shown = remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(value) {
+        shown.animateTo(value.toFloat(), androidx.compose.animation.core.tween(900, easing = com.example.ui.theme.Motion.Emphasized))
+    }
+    Text(formatCount(shown.value.toLong()), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
 }
