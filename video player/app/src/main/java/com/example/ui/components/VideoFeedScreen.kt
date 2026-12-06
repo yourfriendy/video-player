@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.unmute
 import com.example.ui.viewmodel.toggleWatchLater
 import com.example.ui.viewmodel.toggleVideoInPlaylist
@@ -113,8 +114,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -694,7 +693,7 @@ private fun SearchActiveChip(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = Icons.Default.Search,
+            imageVector = AppIcons.Search,
             contentDescription = null,
             tint = Color.White,
             modifier = Modifier.size(15.dp)
@@ -716,7 +715,7 @@ private fun SearchActiveChip(
                 .testTag("search_chip_clear")
         ) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = AppIcons.Close,
                 contentDescription = "Clear search",
                 tint = Color.White,
                 modifier = Modifier.size(16.dp)

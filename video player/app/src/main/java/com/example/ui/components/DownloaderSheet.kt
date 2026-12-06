@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.startDownload
 import com.example.ui.viewmodel.setDownloadUrl
 import com.example.ui.viewmodel.playDownloaded
@@ -8,10 +9,8 @@ import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.example.ui.theme.Ds
-import androidx.compose.material.icons.filled.Link
 import com.example.ui.theme.bouncyClickable
 import androidx.compose.ui.draw.shadow
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
@@ -45,17 +44,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -148,7 +137,7 @@ internal fun ReelsContent(uiState: VideoFeedUiState, viewModel: VideoFeedViewMod
                 Column {
                     if (status is DownloadStatus.Failed) {
                         MessageCard(
-                            icon = Icons.Default.ErrorOutline,
+                            icon = AppIcons.ErrorOutline,
                             tint = Color(0xFFFB7185),
                             text = status.message
                         )
@@ -181,7 +170,7 @@ internal fun ReelsContent(uiState: VideoFeedUiState, viewModel: VideoFeedViewMod
             is DownloadStatus.Success -> {
                 Column {
                     MessageCard(
-                        icon = Icons.Default.CheckCircle,
+                        icon = AppIcons.CheckCircle,
                         tint = Cyan,
                         text = "Saved! It's in your library (Movies/OffScroll)."
                     )
@@ -189,7 +178,7 @@ internal fun ReelsContent(uiState: VideoFeedUiState, viewModel: VideoFeedViewMod
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         GradientButton(
                             text = "Play now",
-                            icon = Icons.Default.PlayArrow,
+                            icon = AppIcons.PlayArrow,
                             onClick = { viewModel.playDownloaded() },
                             modifier = Modifier.weight(1f)
                         )
@@ -252,7 +241,7 @@ internal fun Avatar(
         val letter = initial?.trim()?.removePrefix("@")?.take(1)?.uppercase().orEmpty()
         if (url.isNullOrBlank() && letter.isEmpty()) {
             Icon(
-                Icons.Default.Person, contentDescription = null, tint = placeholderTint,
+                AppIcons.Person, contentDescription = null, tint = placeholderTint,
                 modifier = if (sized) Modifier.size(size / 2) else Modifier.fillMaxSize(0.55f)
             )
         } else {
@@ -307,7 +296,7 @@ internal fun AccountStrip(
             Avatar(account?.picUrl, 40.dp)
         } else {
             Icon(
-                imageVector = if (error != null) Icons.Default.ErrorOutline else Icons.Default.CheckCircle,
+                imageVector = if (error != null) AppIcons.ErrorOutline else AppIcons.CheckCircle,
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(22.dp)
@@ -378,7 +367,7 @@ internal fun ProfileCard(profile: InstagramParser.ProfileInfo, onAvatarClick: ((
                 Avatar(profile.picUrl, 80.dp, initial = profile.username, modifier = Modifier.border(3.dp, Color(0xFF0B1226), CircleShape))
                 if (onAvatarClick != null) {
                     Icon(
-                        Icons.Default.PlayArrow, contentDescription = "Watch story", tint = Color.White,
+                        AppIcons.PlayArrow, contentDescription = "Watch story", tint = Color.White,
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .size(26.dp)
@@ -398,7 +387,7 @@ internal fun ProfileCard(profile: InstagramParser.ProfileInfo, onAvatarClick: ((
                     )
                     if (profile.isVerified) {
                         Spacer(modifier = Modifier.width(5.dp))
-                        Icon(Icons.Default.Verified, contentDescription = "Verified", tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Verified, contentDescription = "Verified", tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text("@${profile.username}", color = Cyan, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -408,7 +397,7 @@ internal fun ProfileCard(profile: InstagramParser.ProfileInfo, onAvatarClick: ((
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.clip(CircleShape).background(Color(0x1FFFFFFF)).padding(horizontal = 9.dp, vertical = 3.dp)
                     ) {
-                        Icon(Icons.Default.Lock, contentDescription = null, tint = Muted, modifier = Modifier.size(12.dp))
+                        Icon(AppIcons.Lock, contentDescription = null, tint = Muted, modifier = Modifier.size(12.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(stringResource(R.string.private_account), color = Color(0xFFE2E8F0), fontSize = 11.sp)
                     }
@@ -465,7 +454,7 @@ internal fun LoginCard(onSignIn: () -> Unit) {
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Lock, contentDescription = null, tint = Orange, modifier = Modifier.size(20.dp))
+            Icon(AppIcons.Lock, contentDescription = null, tint = Orange, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.stories_need_your_instagram_login), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
@@ -486,7 +475,7 @@ internal fun LoginCard(onSignIn: () -> Unit) {
             lineHeight = 17.sp
         )
         Spacer(modifier = Modifier.height(12.dp))
-        GradientButton(text = "Sign in with Instagram", icon = Icons.Default.Lock, onClick = onSignIn)
+        GradientButton(text = "Sign in with Instagram", icon = AppIcons.Lock, onClick = onSignIn)
     }
 }
 
@@ -526,7 +515,7 @@ internal fun LinkField(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            Icons.Default.Link, contentDescription = null,
+            AppIcons.Link, contentDescription = null,
             tint = if (focused) Cyan else Muted, modifier = Modifier.size(20.dp)
         )
         Spacer(modifier = Modifier.width(10.dp))
@@ -560,13 +549,13 @@ internal fun LinkField(
         )
         if (value.isNotEmpty() && enabled) {
             IconButton(onClick = { onChange("") }, modifier = Modifier.size(36.dp)) {
-                Icon(Icons.Default.Close, contentDescription = "Clear", tint = Muted, modifier = Modifier.size(18.dp))
+                Icon(AppIcons.Close, contentDescription = "Clear", tint = Muted, modifier = Modifier.size(18.dp))
             }
         }
         if (enabled) {
             IconButton(onClick = onPaste, modifier = Modifier.size(40.dp)) {
                 Icon(
-                    imageVector = Icons.Default.ContentPaste,
+                    imageVector = AppIcons.ContentPaste,
                     contentDescription = "Paste",
                     tint = Cyan,
                     modifier = Modifier.size(20.dp)
@@ -631,7 +620,7 @@ internal fun GradientButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Default.Download
+    icon: androidx.compose.ui.graphics.vector.ImageVector = AppIcons.Download
 ) = DsButton(text, onClick, modifier, DsButtonStyle.Primary, icon, enabled)
 
 @Composable

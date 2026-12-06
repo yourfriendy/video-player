@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -19,8 +20,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -118,7 +117,7 @@ private fun PauseSymbol(motion: Boolean) {
         if (motion) t.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 300f))
     }
     Icon(
-        imageVector = Icons.Default.Pause,
+        imageVector = AppIcons.Pause,
         contentDescription = "Paused",
         tint = Color.White,
         modifier = Modifier
@@ -139,7 +138,7 @@ private fun PlaySymbol(motion: Boolean) {
         if (motion) t.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 300f))
     }
     Icon(
-        imageVector = Icons.Default.PlayArrow,
+        imageVector = AppIcons.PlayArrow,
         contentDescription = "Playing",
         tint = Color.White,
         modifier = Modifier

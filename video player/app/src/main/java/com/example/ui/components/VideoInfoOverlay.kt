@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.TextStyle
@@ -30,12 +31,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Hd
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -130,7 +125,7 @@ fun VideoInfoOverlay(
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Folder,
+                    imageVector = AppIcons.Folder,
                     contentDescription = null,
                     tint = Color(0xFF5EEAD4),
                     modifier = Modifier.size(13.dp)
@@ -149,7 +144,7 @@ fun VideoInfoOverlay(
             if (video.isHorizontal() && !video.isSample) MovieChip(onEnterMovieMode)
             if (video.width >= 1080 || video.height >= 1080) {
                 Icon(
-                    imageVector = Icons.Default.Hd,
+                    imageVector = AppIcons.Hd,
                     contentDescription = "HD",
                     tint = Color(0xFFC4B5FD),
                     modifier = Modifier
@@ -196,10 +191,10 @@ fun VideoInfoOverlay(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            InfoChip(Icons.Default.Storage, video.formattedSize, Color(0xFF5EEAD4))
-            InfoChip(Icons.Default.Timer, video.formattedDuration, Color(0xFFA78BFA))
+            InfoChip(AppIcons.Storage, video.formattedSize, Color(0xFF5EEAD4))
+            InfoChip(AppIcons.Timer, video.formattedDuration, Color(0xFFA78BFA))
             if (video.formattedDateShort.isNotBlank()) {
-                InfoChip(Icons.Default.CalendarMonth, video.formattedDateShort, Color(0xFFFBBF24), Modifier.weight(1f, fill = false))
+                InfoChip(AppIcons.CalendarMonth, video.formattedDateShort, Color(0xFFFBBF24), Modifier.weight(1f, fill = false))
             }
         }
 
@@ -377,7 +372,7 @@ private fun MovieChip(onClick: () -> Unit) {
             .padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
         Icon(
-            imageVector = Icons.Default.Movie,
+            imageVector = AppIcons.Movie,
             contentDescription = null,
             tint = Color(0xFFFDBA74),
             modifier = Modifier.size(13.dp)

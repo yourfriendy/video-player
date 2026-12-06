@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -18,14 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.WatchLater
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -106,7 +99,7 @@ fun VideoOptionsSheet(
             SheetGap(20)
 
             // Playback speed
-            SheetSection(Icons.Default.Speed, stringResource(R.string.playback_speed), Ds.Palette.VioletSoft)
+            SheetSection(AppIcons.Speed, stringResource(R.string.playback_speed), Ds.Palette.VioletSoft)
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 speeds.forEach { speed ->
@@ -124,7 +117,7 @@ fun VideoOptionsSheet(
             SheetGap()
 
             // Fit to screen
-            SheetSection(Icons.Default.AspectRatio, stringResource(R.string.aspect_fit_mode), Color(0xFF38BDF8))
+            SheetSection(AppIcons.AspectRatio, stringResource(R.string.aspect_fit_mode), Color(0xFF38BDF8))
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 displayModes.forEach { mode ->
@@ -143,7 +136,7 @@ fun VideoOptionsSheet(
 
             // Actions
             SheetActionCard(
-                icon = Icons.Default.PictureInPictureAlt,
+                icon = AppIcons.PictureInPictureAlt,
                 title = stringResource(R.string.system_pop_up_player_pip),
                 subtitle = stringResource(R.string.float_video_on_home_screen_and),
                 tint = Ds.Palette.Violet,
@@ -153,7 +146,7 @@ fun VideoOptionsSheet(
             )
             Spacer(modifier = Modifier.height(10.dp))
             SheetActionCard(
-                icon = Icons.Default.WatchLater,
+                icon = AppIcons.WatchLater,
                 title = if (isWatchLater) "Remove from Watch Later" else "Save to Watch Later",
                 subtitle = if (isWatchLater) "It is on your Watch Later list" else "Keep it for a quiet moment",
                 tint = Ds.Palette.Warn,
@@ -162,7 +155,7 @@ fun VideoOptionsSheet(
             )
             Spacer(modifier = Modifier.height(10.dp))
             SheetActionCard(
-                icon = Icons.Default.Info,
+                icon = AppIcons.Info,
                 title = stringResource(R.string.video_details_specs),
                 subtitle = stringResource(R.string.resolution_codec_bitrate_audio_and_path),
                 tint = Color(0xFF38BDF8),
@@ -171,7 +164,7 @@ fun VideoOptionsSheet(
             )
             Spacer(modifier = Modifier.height(10.dp))
             SheetActionCard(
-                icon = Icons.Default.Delete,
+                icon = AppIcons.Delete,
                 title = stringResource(R.string.delete_clip),
                 subtitle = stringResource(R.string.remove_from_device_or_local_feed),
                 tint = Ds.Palette.Bad,

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -29,12 +30,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -92,7 +87,7 @@ internal fun AlbumArt(albumId: Long, modifier: Modifier = Modifier, corner: andr
         modifier = modifier.clip(shape).background(Brush.linearGradient(artColors(albumId))),
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color(0x66FFFFFF), modifier = Modifier.fillMaxSize(0.4f))
+        Icon(AppIcons.MusicNote, contentDescription = null, tint = Color(0x66FFFFFF), modifier = Modifier.fillMaxSize(0.4f))
         if (albumId > 0) {
             AsyncImage(
                 model = ImageRequest.Builder(context).data(MusicRepository.artUri(albumId)).crossfade(true).build(),
@@ -183,7 +178,7 @@ internal fun SongRow(
         Text(formatSongTime(song.durationMs), color = Ds.Palette.Muted, fontSize = Ds.Type.Caption, modifier = Modifier.padding(start = 8.dp))
         IconButton(onClick = onToggleLike, modifier = Modifier.size(44.dp)) {
             Icon(
-                if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                if (liked) AppIcons.Favorite else AppIcons.FavoriteBorder,
                 contentDescription = if (liked) "Remove from liked" else "Like",
                 tint = if (liked) Ds.Palette.PinkSoft else Ds.Palette.Muted,
                 modifier = Modifier.size(20.dp)
@@ -301,13 +296,13 @@ internal fun MiniPlayer(
             }
             IconButton(onClick = { MusicPlayerManager.togglePlayPause() }, modifier = Modifier.size(48.dp)) {
                 Icon(
-                    if (player.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                    if (player.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                     contentDescription = if (player.isPlaying) "Pause" else "Play",
                     tint = Color.White, modifier = Modifier.size(28.dp)
                 )
             }
             IconButton(onClick = { MusicPlayerManager.next() }, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.SkipNext, contentDescription = "Next song", tint = Color.White, modifier = Modifier.size(26.dp))
+                Icon(AppIcons.SkipNext, contentDescription = "Next song", tint = Color.White, modifier = Modifier.size(26.dp))
             }
         }
         // thin progress line along the bottom edge

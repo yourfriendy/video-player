@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.theme.staggeredEntrance
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -41,15 +42,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.BatteryChargingFull
-import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
@@ -181,7 +173,7 @@ internal fun AlertsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack, modifier = Modifier.testTag("alerts_back")) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
                 }
                 Column {
                     Text(stringResource(R.string.alerts), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
@@ -201,7 +193,7 @@ internal fun AlertsScreen(
                 GlassCard(modifier = Modifier.staggeredEntrance(0)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         GradientTile(
-                            icon = if (watching > 0) Icons.Default.Notifications else Icons.Default.NotificationsOff,
+                            icon = if (watching > 0) AppIcons.Notifications else AppIcons.NotificationsOff,
                             size = 56.dp,
                             colors = if (watching > 0) DlSunset else listOf(Color(0xFF475569), Color(0xFF334155))
                         )
@@ -245,12 +237,12 @@ internal fun AlertsScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         StatusChip(
                             label = if (notificationsOk) "Notifications" else "Notifications off",
-                            ok = notificationsOk, icon = if (notificationsOk) Icons.Default.CheckCircle else Icons.Default.Warning,
+                            ok = notificationsOk, icon = if (notificationsOk) AppIcons.CheckCircle else AppIcons.Warning,
                             onClick = { fixNotifications() }
                         )
                         StatusChip(
                             label = if (batteryOk) "Background" else "Background limited",
-                            ok = batteryOk, icon = if (batteryOk) Icons.Default.CheckCircle else Icons.Default.Warning,
+                            ok = batteryOk, icon = if (batteryOk) AppIcons.CheckCircle else AppIcons.Warning,
                             onClick = { requestBatteryExemption(context) }
                         )
                     }
@@ -273,7 +265,7 @@ internal fun AlertsScreen(
                                 .padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Default.Group, contentDescription = null, tint = DlMuted, modifier = Modifier.size(22.dp))
+                            Icon(AppIcons.Group, contentDescription = null, tint = DlMuted, modifier = Modifier.size(22.dp))
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 stringResource(R.string.no_one_saved_yet_open_watch),
@@ -328,7 +320,7 @@ internal fun AlertsScreen(
                 // ---------------- How often ----------------
                 GlassCard(modifier = Modifier.staggeredEntrance(2)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        GradientTile(Icons.Default.Timer, 40.dp, listOf(DlViolet, DlCyan))
+                        GradientTile(AppIcons.Timer, 40.dp, listOf(DlViolet, DlCyan))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             SectionTitle("How often", "Pick your own timer")
@@ -373,7 +365,7 @@ internal fun AlertsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
                     StatusChip(
                         label = if (live) "Live mode" else "Normal mode",
-                        ok = true, icon = if (live) Icons.Default.Bolt else Icons.Default.CheckCircle
+                        ok = true, icon = if (live) AppIcons.Bolt else AppIcons.CheckCircle
                     )
                     Text(
                         text = if (live) {
@@ -388,10 +380,10 @@ internal fun AlertsScreen(
                 // ---------------- Background ----------------
                 GlassCard(modifier = Modifier.staggeredEntrance(3)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        GradientTile(Icons.Default.BatteryChargingFull, 40.dp, listOf(DlGood, DlCyan))
+                        GradientTile(AppIcons.BatteryChargingFull, 40.dp, listOf(DlGood, DlCyan))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) { SectionTitle("Keep it running", "Stop Android pausing OffScroll") }
-                        StatusChip(label = if (batteryOk) "Allowed" else "Limited", ok = batteryOk, icon = if (batteryOk) Icons.Default.CheckCircle else Icons.Default.Warning)
+                        StatusChip(label = if (batteryOk) "Allowed" else "Limited", ok = batteryOk, icon = if (batteryOk) AppIcons.CheckCircle else AppIcons.Warning)
                     }
                     Text(
                         stringResource(R.string.phones_pause_apps_that_sit_idle),
@@ -526,7 +518,7 @@ private fun HealthBanner(health: AlertHealth, lastCheckAtMs: Long?, nowMs: Long,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                if (health == AlertHealth.Working) Icons.Default.CheckCircle else Icons.Default.Warning,
+                if (health == AlertHealth.Working) AppIcons.CheckCircle else AppIcons.Warning,
                 contentDescription = null, tint = tint, modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(10.dp))

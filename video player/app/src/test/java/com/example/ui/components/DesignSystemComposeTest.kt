@@ -1,9 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Group
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Movie
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -93,9 +91,9 @@ class DesignSystemComposeTest {
             UseCaseTabs(
                 selected = chosen,
                 icons = mapOf(
-                    DownloaderTab.STORIES to Icons.Default.Group,
-                    DownloaderTab.REELS to Icons.Default.Movie,
-                    DownloaderTab.ANY to Icons.Default.Link
+                    DownloaderTab.STORIES to AppIcons.Group,
+                    DownloaderTab.REELS to AppIcons.Movie,
+                    DownloaderTab.ANY to AppIcons.Link
                 ),
                 onSelect = { chosen = it }
             )
@@ -108,7 +106,7 @@ class DesignSystemComposeTest {
 
     @Test
     fun heroCardShowsTitleAndSubtitle() {
-        rule.setContent { HeroCard(icon = Icons.Default.Movie, title = "Save a reel", subtitle = "Paste a link") }
+        rule.setContent { HeroCard(icon = AppIcons.Movie, title = "Save a reel", subtitle = "Paste a link") }
         rule.onNodeWithText("Save a reel").assertIsDisplayed()
         rule.onNodeWithText("Paste a link").assertIsDisplayed()
     }
@@ -128,7 +126,7 @@ class DesignSystemComposeTest {
 
     @Test
     fun statusChipShowsItsLabel() {
-        rule.setContent { StatusChip(label = "Notifications", ok = true, icon = Icons.Default.Group) }
+        rule.setContent { StatusChip(label = "Notifications", ok = true, icon = AppIcons.Group) }
         rule.onNodeWithText("Notifications").assertIsDisplayed()
     }
 }

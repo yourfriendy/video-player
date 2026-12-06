@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
@@ -34,9 +35,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -82,7 +80,7 @@ fun VideoGridView(
                 modifier = Modifier.padding(24.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Videocam,
+                    imageVector = AppIcons.Videocam,
                     contentDescription = null,
                     tint = Color(0xFF64748B),
                     modifier = Modifier.size(48.dp)
@@ -189,7 +187,7 @@ private fun VideoGridCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.PlayArrow,
+                    imageVector = AppIcons.PlayArrow,
                     contentDescription = null,
                     tint = Color(0x66FFFFFF),
                     modifier = Modifier.size(32.dp)
@@ -224,7 +222,7 @@ private fun VideoGridCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Favorite,
+                    imageVector = AppIcons.Favorite,
                     contentDescription = "Favorite",
                     tint = FrostedRose,
                     modifier = Modifier.size(12.dp)

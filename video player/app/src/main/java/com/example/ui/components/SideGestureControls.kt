@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import android.app.Activity
 import android.media.AudioManager
 import android.provider.Settings
@@ -22,11 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BrightnessHigh
-import androidx.compose.material.icons.filled.BrightnessLow
-import androidx.compose.material.icons.filled.VolumeDown
-import androidx.compose.material.icons.filled.VolumeOff
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -161,11 +157,11 @@ fun SideGestureHud(state: SideGestureState, modifier: Modifier = Modifier) {
             val isBrightness = state.kind == SideGestureKind.BRIGHTNESS
             val fraction = state.fraction
             val icon = when {
-                isBrightness && fraction < 0.5f -> Icons.Default.BrightnessLow
-                isBrightness -> Icons.Default.BrightnessHigh
-                fraction <= 0.001f -> Icons.Default.VolumeOff
-                fraction < 0.5f -> Icons.Default.VolumeDown
-                else -> Icons.Default.VolumeUp
+                isBrightness && fraction < 0.5f -> AppIcons.BrightnessLow
+                isBrightness -> AppIcons.BrightnessHigh
+                fraction <= 0.001f -> AppIcons.VolumeOff
+                fraction < 0.5f -> AppIcons.VolumeDown
+                else -> AppIcons.VolumeUp
             }
             val accent = if (isBrightness) {
                 listOf(Color(0xFFFDE68A), Color(0xFFF59E0B))

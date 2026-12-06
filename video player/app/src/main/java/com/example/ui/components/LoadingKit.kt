@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -35,7 +36,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Group
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -165,7 +165,7 @@ internal fun FetchingLoader(
     steps: List<String>,
     modifier: Modifier = Modifier,
     avatar: (@Composable (Dp) -> Unit)? = null,
-    icon: ImageVector = Icons.Default.Group,
+    icon: ImageVector = AppIcons.Group,
     compact: Boolean = false,
     textColor: Color = Color.White,
     mutedColor: Color = Color(0xFF94A3B8)

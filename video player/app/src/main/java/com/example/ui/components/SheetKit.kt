@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -17,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,7 +73,7 @@ fun SheetHeader(title: String, subtitle: String?, onClose: () -> Unit, closeTag:
                 .testTag(closeTag),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Close, contentDescription = "Close", tint = Ds.Palette.SoftText, modifier = Modifier.size(20.dp))
+            Icon(AppIcons.Close, contentDescription = "Close", tint = Ds.Palette.SoftText, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -203,7 +202,7 @@ fun SheetActionCard(
                 Text(subtitle, color = subtitleColor, fontSize = Ds.Type.Small, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
-        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = tint.copy(alpha = 0.75f), modifier = Modifier.size(22.dp))
+        Icon(AppIcons.ChevronRight, contentDescription = null, tint = tint.copy(alpha = 0.75f), modifier = Modifier.size(22.dp))
     }
 }
 

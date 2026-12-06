@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -19,10 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -131,19 +129,19 @@ fun PermissionRequestScreen(
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     PrivacyItem(
-                        icon = Icons.Default.WifiOff,
+                        icon = AppIcons.WifiOff,
                         title = "Plays offline, stays private",
                         description = "Nothing is uploaded. Your videos stay on your phone."
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     PrivacyItem(
-                        icon = Icons.Default.VideoLibrary,
+                        icon = AppIcons.VideoLibrary,
                         title = "Finds your videos for you",
                         description = "Camera, WhatsApp, Telegram, screen recordings: all in one feed."
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     PrivacyItem(
-                        icon = Icons.Default.Lock,
+                        icon = AppIcons.Lock,
                         title = "Only what you allow",
                         description = "OffScroll reads videos only, and only after you say yes. Change it any time in Settings."
                     )

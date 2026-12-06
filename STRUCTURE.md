@@ -224,3 +224,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 
 ### Added 2026-12-06 (replace every "describe me")
 - `video player/app/src/main/java/com/example/ui/components/SheetKit.kt` — Shared look of the two bottom sheets: header, section titles, choice chips and action cards.
+
+### Added 2026-12-06 (replace every "describe me")
+- `video player/app/src/main/java/com/example/ui/theme/AppIcons.kt` — The app's own icon set (soft line style), used instead of Material icons.

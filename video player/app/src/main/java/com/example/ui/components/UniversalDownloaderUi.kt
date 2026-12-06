@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.startDownload
 import com.example.ui.viewmodel.playSavedVideo
 import com.example.ui.viewmodel.onExternalVideoSaved
@@ -12,8 +13,6 @@ import com.example.data.universal.engine.EngineManager
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Lifecycle
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Extension
 import androidx.compose.runtime.DisposableEffect
 import android.net.Uri
 import android.content.Intent
@@ -43,11 +42,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -149,7 +143,7 @@ private fun EngineInstallCard(status: EngineStatus, onInstall: () -> Unit, onOpe
                 .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFF59E0B), Color(0xFFEC4899), Color(0xFF8B5CF6)))),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Extension, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
+            Icon(AppIcons.Extension, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))
         }
         Spacer(modifier = Modifier.height(14.dp))
         Text(
@@ -177,7 +171,7 @@ private fun EngineInstallCard(status: EngineStatus, onInstall: () -> Unit, onOpe
             )
 
             is EngineStatus.Installing -> MessageCard(
-                icon = Icons.Default.CheckCircle,
+                icon = AppIcons.CheckCircle,
                 tint = UCyan,
                 text = if (status.needsPermission) {
                     "Allow installs from OffScroll on the screen that just opened, come back, and tap Install again."
@@ -187,14 +181,14 @@ private fun EngineInstallCard(status: EngineStatus, onInstall: () -> Unit, onOpe
             )
 
             is EngineStatus.Failed -> Column {
-                MessageCard(icon = Icons.Default.ErrorOutline, tint = URose, text = status.message)
+                MessageCard(icon = AppIcons.ErrorOutline, tint = URose, text = status.message)
                 Spacer(modifier = Modifier.height(12.dp))
-                GradientButton(text = "Try again", icon = Icons.Default.Refresh, onClick = onInstall)
+                GradientButton(text = "Try again", icon = AppIcons.Refresh, onClick = onInstall)
             }
 
             else -> GradientButton(
                 text = if (status is EngineStatus.Outdated) "Update engine" else "Download and install engine",
-                icon = Icons.Default.Download,
+                icon = AppIcons.Download,
                 onClick = onInstall,
                 modifier = Modifier.testTag("engine_install_button")
             )
@@ -258,7 +252,7 @@ private fun UniversalBody(feedViewModel: VideoFeedViewModel, vm: UniversalDownlo
         when (val s = state) {
             is UniversalState.Idle -> GradientButton(
                 text = "Find video",
-                icon = Icons.Default.Search,
+                icon = AppIcons.Search,
                 enabled = input.isNotBlank(),
                 onClick = {
                     keyboard?.hide()
@@ -274,12 +268,12 @@ private fun UniversalBody(feedViewModel: VideoFeedViewModel, vm: UniversalDownlo
             )
 
             is UniversalState.Failed -> Column {
-                MessageCard(icon = Icons.Default.ErrorOutline, tint = URose, text = s.message)
+                MessageCard(icon = AppIcons.ErrorOutline, tint = URose, text = s.message)
                 Spacer(modifier = Modifier.height(12.dp))
                 if (s.canUpdateEngine) {
                     GradientButton(
                         text = "Update engine and retry",
-                        icon = Icons.Default.Refresh,
+                        icon = AppIcons.Refresh,
                         onClick = { vm.updateEngine(thenRetry = true) },
                         modifier = Modifier.testTag("universal_update_retry")
                     )
@@ -292,7 +286,7 @@ private fun UniversalBody(feedViewModel: VideoFeedViewModel, vm: UniversalDownlo
                 } else {
                     GradientButton(
                         text = "Try again",
-                        icon = Icons.Default.Refresh,
+                        icon = AppIcons.Refresh,
                         onClick = { vm.lookUp() }
                     )
                 }
@@ -335,7 +329,7 @@ private fun UniversalBody(feedViewModel: VideoFeedViewModel, vm: UniversalDownlo
 
             is UniversalState.Saved -> Column {
                 MessageCard(
-                    icon = Icons.Default.CheckCircle,
+                    icon = AppIcons.CheckCircle,
                     tint = UCyan,
                     text = "Saved! ${s.option.label} is in your library (Movies/OffScroll)."
                 )
@@ -343,7 +337,7 @@ private fun UniversalBody(feedViewModel: VideoFeedViewModel, vm: UniversalDownlo
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     GradientButton(
                         text = "Play now",
-                        icon = Icons.Default.PlayArrow,
+                        icon = AppIcons.PlayArrow,
                         onClick = { feedViewModel.playSavedVideo(s.uri) },
                         modifier = Modifier.weight(1f)
                     )

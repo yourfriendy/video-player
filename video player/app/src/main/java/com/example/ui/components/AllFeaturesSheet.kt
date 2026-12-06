@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.theme.staggeredEntrance
 import com.example.ui.theme.bouncyClickable
 import com.example.ui.theme.Ds
@@ -8,8 +9,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material.icons.filled.Settings
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -32,24 +31,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.PictureInPictureAlt
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Sort
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.ViewStream
-import androidx.compose.material.icons.filled.VolumeMute
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -146,7 +127,7 @@ fun AllFeaturesSheet(
 
             // Highlighted action: floating window (picture in picture)
             SheetActionCard(
-                icon = Icons.Default.PictureInPictureAlt,
+                icon = AppIcons.PictureInPictureAlt,
                 title = stringResource(R.string.system_pop_up_player),
                 subtitle = stringResource(R.string.float_video_on_home_screen_over),
                 tint = Ds.Palette.Violet,
@@ -157,7 +138,7 @@ fun AllFeaturesSheet(
 
             SheetGap(24)
             // Quick Toggle Row: Grid View, Mute, Loop, Shuffle
-            SectionHeader(Icons.Default.Tune, stringResource(R.string.quick_toggles), Color(0xFF38BDF8))
+            SectionHeader(AppIcons.Tune, stringResource(R.string.quick_toggles), Color(0xFF38BDF8))
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(
@@ -165,7 +146,7 @@ fun AllFeaturesSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FeatureToggleButton(
-                    icon = if (isGridView) Icons.Default.ViewStream else Icons.Default.GridView,
+                    icon = if (isGridView) AppIcons.ViewStream else AppIcons.GridView,
                     title = if (isGridView) "Reels" else "Grid",
                     isActive = isGridView,
                     activeColor = Color(0xFF38BDF8),
@@ -174,7 +155,7 @@ fun AllFeaturesSheet(
                 )
 
                 FeatureToggleButton(
-                    icon = if (isMuted) Icons.Default.VolumeMute else Icons.Default.VolumeUp,
+                    icon = if (isMuted) AppIcons.VolumeMute else AppIcons.VolumeUp,
                     title = if (isMuted) "Muted" else "Sound On",
                     isActive = isMuted,
                     activeColor = Color(0xFFF43F5E),
@@ -183,7 +164,7 @@ fun AllFeaturesSheet(
                 )
 
                 FeatureToggleButton(
-                    icon = Icons.Default.Loop,
+                    icon = AppIcons.Loop,
                     title = if (isLoopMode) "Loop On" else "Loop Off",
                     isActive = isLoopMode,
                     activeColor = Color(0xFF10B981),
@@ -192,7 +173,7 @@ fun AllFeaturesSheet(
                 )
 
                 FeatureToggleButton(
-                    icon = Icons.Default.Shuffle,
+                    icon = AppIcons.Shuffle,
                     title = if (isShuffleMode) "Shuffle" else "In Order",
                     isActive = isShuffleMode,
                     activeColor = Color(0xFFA855F7),
@@ -204,7 +185,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Playback Speed
-            SectionHeader(Icons.Default.Speed, stringResource(R.string.playback_speed), Color(0xFFA78BFA))
+            SectionHeader(AppIcons.Speed, stringResource(R.string.playback_speed), Color(0xFFA78BFA))
             Spacer(modifier = Modifier.height(10.dp))
 
             Row(
@@ -226,7 +207,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Aspect Ratio / Display Mode
-            SectionHeader(Icons.Default.AspectRatio, stringResource(R.string.screen_fit_aspect_ratio), Color(0xFF38BDF8))
+            SectionHeader(AppIcons.AspectRatio, stringResource(R.string.screen_fit_aspect_ratio), Color(0xFF38BDF8))
             Spacer(modifier = Modifier.height(10.dp))
 
             Row(
@@ -248,7 +229,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Sort Videos
-            SectionHeader(Icons.Default.Sort, stringResource(R.string.sort_feed), Color(0xFFF59E0B))
+            SectionHeader(AppIcons.Sort, stringResource(R.string.sort_feed), Color(0xFFF59E0B))
             Spacer(modifier = Modifier.height(10.dp))
 
             FlowRow(
@@ -273,7 +254,7 @@ fun AllFeaturesSheet(
 
             // Current Video Actions (if available)
             if (currentVideo != null) {
-                SectionHeader(Icons.Default.PlayCircle, stringResource(R.string.current_video_actions), Ds.Palette.PinkSoft)
+                SectionHeader(AppIcons.PlayCircle, stringResource(R.string.current_video_actions), Ds.Palette.PinkSoft)
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Row(
@@ -281,7 +262,7 @@ fun AllFeaturesSheet(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     FeatureActionButton(
-                        icon = Icons.Default.PlaylistAdd,
+                        icon = AppIcons.PlaylistAdd,
                         title = "Add to playlist",
                         subtitle = "Keep it with others to watch later",
                         tint = Ds.Palette.PinkSoft,
@@ -293,7 +274,7 @@ fun AllFeaturesSheet(
                     )
 
                     FeatureActionButton(
-                        icon = Icons.Default.Info,
+                        icon = AppIcons.Info,
                         title = "Details and info",
                         subtitle = "Size, length and location",
                         tint = Ds.Palette.VioletSoft,
@@ -309,7 +290,7 @@ fun AllFeaturesSheet(
             }
 
             // Library Utilities
-            SectionHeader(Icons.Default.Folder, stringResource(R.string.library_utilities), Ds.Palette.Cyan)
+            SectionHeader(AppIcons.Folder, stringResource(R.string.library_utilities), Ds.Palette.Cyan)
             Spacer(modifier = Modifier.height(10.dp))
 
             // 2 x 2: two cards per row, equal heights, room for a name and a one-line explanation each
@@ -319,7 +300,7 @@ fun AllFeaturesSheet(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     FeatureActionButton(
-                        icon = Icons.Default.Refresh,
+                        icon = AppIcons.Refresh,
                         title = "Rescan library",
                         subtitle = "Find new videos on this phone",
                         tint = Color(0xFFC084FC),
@@ -330,7 +311,7 @@ fun AllFeaturesSheet(
                         modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(2)
                     )
                     FeatureActionButton(
-                        icon = Icons.Default.Delete,
+                        icon = AppIcons.Delete,
                         title = "Clear history",
                         subtitle = "Forget what you watched",
                         tint = Color(0xFFFB7185),
@@ -346,7 +327,7 @@ fun AllFeaturesSheet(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     FeatureActionButton(
-                        icon = Icons.Default.Settings,
+                        icon = AppIcons.Settings,
                         title = "Settings",
                         subtitle = "Look, alerts and more",
                         tint = Ds.Palette.Cyan,
@@ -357,7 +338,7 @@ fun AllFeaturesSheet(
                         modifier = Modifier.weight(1f).fillMaxHeight().staggeredEntrance(4)
                     )
                     FeatureActionButton(
-                        icon = Icons.Default.Swipe,
+                        icon = AppIcons.Swipe,
                         title = "Quick tour",
                         subtitle = "Learn the gestures",
                         tint = Ds.Palette.Orange,

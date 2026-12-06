@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -24,17 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,14 +62,14 @@ private val SkyBlue = Color(0xFF60A5FA)
 private class GroupStyle(val icon: ImageVector, val color: Color)
 
 private fun styleFor(key: String): GroupStyle = when (key) {
-    "watch" -> GroupStyle(Icons.Default.PlayCircle, Ds.Palette.Cyan)
-    "movie" -> GroupStyle(Icons.Default.Movie, Ds.Palette.Orange)
-    "music" -> GroupStyle(Icons.Default.MusicNote, Ds.Palette.VioletSoft)
-    "find" -> GroupStyle(Icons.Default.Search, SkyBlue)
-    "save" -> GroupStyle(Icons.Default.Download, Ds.Palette.PinkSoft)
-    "keep" -> GroupStyle(Icons.Default.Favorite, Ds.Palette.Pink)
-    "manage" -> GroupStyle(Icons.Default.Info, Ds.Palette.Warn)
-    else -> GroupStyle(Icons.Default.Lock, Ds.Palette.Good)
+    "watch" -> GroupStyle(AppIcons.PlayCircle, Ds.Palette.Cyan)
+    "movie" -> GroupStyle(AppIcons.Movie, Ds.Palette.Orange)
+    "music" -> GroupStyle(AppIcons.MusicNote, Ds.Palette.VioletSoft)
+    "find" -> GroupStyle(AppIcons.Search, SkyBlue)
+    "save" -> GroupStyle(AppIcons.Download, Ds.Palette.PinkSoft)
+    "keep" -> GroupStyle(AppIcons.Favorite, Ds.Palette.Pink)
+    "manage" -> GroupStyle(AppIcons.Info, Ds.Palette.Warn)
+    else -> GroupStyle(AppIcons.Lock, Ds.Palette.Good)
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -109,7 +99,7 @@ fun WhatsNewCard(viewModel: AppUpdateViewModel, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(Icons.Default.AutoAwesome, accent, 40.dp)
+            IconBadge(AppIcons.AutoAwesome, accent, 40.dp)
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -162,7 +152,7 @@ private fun NoteRow(text: String, accent: Color) {
             modifier = Modifier.size(20.dp).clip(CircleShape).background(accent.copy(alpha = 0.20f)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Check, contentDescription = null, tint = accent, modifier = Modifier.size(13.dp))
+            Icon(AppIcons.Check, contentDescription = null, tint = accent, modifier = Modifier.size(13.dp))
         }
         Spacer(modifier = Modifier.width(10.dp))
         Text(
@@ -235,7 +225,7 @@ private fun FeatureGroupCard(group: FeatureGroup, expanded: Boolean, onToggle: (
             Pill("${group.items.size}", style.color)
             Spacer(modifier = Modifier.width(8.dp))
             Icon(
-                imageVector = Icons.Default.ExpandMore,
+                imageVector = AppIcons.ExpandMore,
                 contentDescription = if (expanded) "Collapse ${group.name}" else "Expand ${group.name}",
                 tint = Ds.Palette.Muted,
                 modifier = Modifier.size(22.dp).rotate(chevron)

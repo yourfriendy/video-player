@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.startDownload
 import com.example.R
 import androidx.compose.ui.res.stringResource
@@ -46,11 +47,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -240,7 +236,7 @@ private fun PopupCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Download,
+                    imageVector = AppIcons.Download,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(22.dp)
@@ -273,7 +269,7 @@ private fun PopupCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = AppIcons.Close,
                     contentDescription = "Close",
                     tint = Color(0xFFE2E8F0),
                     modifier = Modifier.size(18.dp)
@@ -342,7 +338,7 @@ private fun ChooseBody(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Videocam,
+                        imageVector = AppIcons.Videocam,
                         contentDescription = null,
                         tint = Color(0x99FFFFFF),
                         modifier = Modifier
@@ -402,7 +398,7 @@ private fun ChooseBody(
 
         GradientButton(
             text = "Save",
-            icon = Icons.Default.Download,
+            icon = AppIcons.Download,
             modifier = Modifier.fillMaxWidth(),
             onClick = onDownload
         )
@@ -498,7 +494,7 @@ private fun SavedBody(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Check,
+                imageVector = AppIcons.Check,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(40.dp)
@@ -543,7 +539,7 @@ private fun FailedBody(
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Icon(
-                imageVector = Icons.Default.Warning,
+                imageVector = AppIcons.Warning,
                 contentDescription = null,
                 tint = Color(0xFFFBBF24),
                 modifier = Modifier.size(22.dp)

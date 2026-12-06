@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -25,19 +26,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.QueueMusic
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -114,14 +102,14 @@ internal fun MusicNowPlayingScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Close player", tint = Color.White, modifier = Modifier.size(30.dp))
+                Icon(AppIcons.KeyboardArrowDown, contentDescription = "Close player", tint = Color.White, modifier = Modifier.size(30.dp))
             }
             Text(
                 "Now playing", color = Color(0xCCFFFFFF), fontSize = Ds.Type.Label, fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
             )
             IconButton(onClick = onOpenQueue, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.QueueMusic, contentDescription = "Play queue", tint = Color.White)
+                Icon(AppIcons.QueueMusic, contentDescription = "Play queue", tint = Color.White)
             }
         }
 
@@ -155,10 +143,10 @@ internal fun MusicNowPlayingScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             ControlIcon(
-                Icons.Default.Shuffle, "Shuffle", onClick = { MusicPlayerManager.toggleShuffle() },
+                AppIcons.Shuffle, "Shuffle", onClick = { MusicPlayerManager.toggleShuffle() },
                 tint = if (player.shuffle) Ds.Palette.PinkSoft else Color(0x99FFFFFF)
             )
-            ControlIcon(Icons.Default.SkipPrevious, "Previous song", onClick = { MusicPlayerManager.previous() }, size = 40)
+            ControlIcon(AppIcons.SkipPrevious, "Previous song", onClick = { MusicPlayerManager.previous() }, size = 40)
             Box(
                 modifier = Modifier
                     .size(72.dp)
@@ -168,14 +156,14 @@ internal fun MusicNowPlayingScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (player.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                    if (player.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                     contentDescription = if (player.isPlaying) "Pause" else "Play",
                     tint = Color.White, modifier = Modifier.size(40.dp)
                 )
             }
-            ControlIcon(Icons.Default.SkipNext, "Next song", onClick = { MusicPlayerManager.next() }, size = 40)
+            ControlIcon(AppIcons.SkipNext, "Next song", onClick = { MusicPlayerManager.next() }, size = 40)
             ControlIcon(
-                if (player.repeat == RepeatKind.ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
+                if (player.repeat == RepeatKind.ONE) AppIcons.RepeatOne else AppIcons.Repeat,
                 when (player.repeat) {
                     RepeatKind.OFF -> "Repeat is off"
                     RepeatKind.ALL -> "Repeating all songs"
@@ -192,7 +180,7 @@ internal fun MusicNowPlayingScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             ControlIcon(
-                if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                if (liked) AppIcons.Favorite else AppIcons.FavoriteBorder,
                 if (liked) "Remove from liked" else "Like this song",
                 onClick = onToggleLike,
                 tint = if (liked) Ds.Palette.PinkSoft else Color(0xCCFFFFFF)
@@ -266,7 +254,7 @@ private fun SleepTimerButton(endsAtMs: Long) {
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.Bedtime, contentDescription = "Sleep timer", tint = if (active) Ds.Palette.VioletSoft else Color.White, modifier = Modifier.size(20.dp))
+            Icon(AppIcons.Bedtime, contentDescription = "Sleep timer", tint = if (active) Ds.Palette.VioletSoft else Color.White, modifier = Modifier.size(20.dp))
             Text(
                 if (active) "  $minutesLeft min left" else "  Sleep timer",
                 color = Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.SemiBold
@@ -335,7 +323,7 @@ internal fun MusicQueueSheet(player: MusicPlayerState, onDismiss: () -> Unit) {
                     }
                     if (!isCurrent) {
                         IconButton(onClick = { MusicPlayerManager.removeAt(index) }, modifier = Modifier.size(44.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = "Remove from queue", tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
+                            Icon(AppIcons.Close, contentDescription = "Remove from queue", tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
                         }
                     }
                 }

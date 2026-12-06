@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.Canvas
@@ -34,12 +35,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.FastRewind
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.VideocamOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -462,7 +457,7 @@ fun ReelPlayerItem(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
-                            imageVector = Icons.Default.VideocamOff,
+                            imageVector = AppIcons.VideocamOff,
                             contentDescription = "Video error",
                             tint = ComposeColor(0xFFF87171),
                             modifier = Modifier.size(44.dp)
@@ -632,7 +627,7 @@ private fun VlcSeekHudOverlay(
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
         ) {
             Icon(
-                imageVector = if (isForward) Icons.Default.FastForward else Icons.Default.FastRewind,
+                imageVector = if (isForward) AppIcons.FastForward else AppIcons.FastRewind,
                 contentDescription = if (isForward) "Fast Forward" else "Rewind",
                 tint = if (isForward) ComposeColor(0xFF38BDF8) else ComposeColor(0xFFFB7185),
                 modifier = Modifier.size(44.dp)

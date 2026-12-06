@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -28,16 +29,11 @@ import com.example.ui.viewmodel.downloadAllStories
 import com.example.ui.viewmodel.closeDownloader
 import androidx.compose.ui.res.stringResource
 import com.example.ui.theme.Ds
-import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.AnimatedVisibility
 import androidx.activity.compose.BackHandler
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Group
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.res.painterResource
@@ -89,18 +85,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -227,7 +211,7 @@ fun DownloaderScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack, modifier = Modifier.testTag("downloader_back")) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.save_watch), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
@@ -246,7 +230,7 @@ fun DownloaderScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = if (anyAlerts) Icons.Default.Notifications else Icons.Default.NotificationsOff,
+                    imageVector = if (anyAlerts) AppIcons.Notifications else AppIcons.NotificationsOff,
                     contentDescription = "Alerts",
                     tint = Color.White,
                     modifier = Modifier.size(22.dp)
@@ -268,9 +252,9 @@ fun DownloaderScreen(
         UseCaseTabs(
             selected = uiState.downloaderTab,
             icons = mapOf(
-                DownloaderTab.STORIES to Icons.Default.Visibility,
-                DownloaderTab.REELS to Icons.Default.Movie,
-                DownloaderTab.ANY to Icons.Default.Download
+                DownloaderTab.STORIES to AppIcons.Visibility,
+                DownloaderTab.REELS to AppIcons.Movie,
+                DownloaderTab.ANY to AppIcons.Download
             ),
             onSelect = { viewModel.setDownloaderTab(it) },
             modifier = Modifier.padding(horizontal = 16.dp)
@@ -297,7 +281,7 @@ fun DownloaderScreen(
                     when (tab) {
                         DownloaderTab.STORIES -> {
                             HeroCard(
-                                icon = Icons.Default.Visibility,
+                                icon = AppIcons.Visibility,
                                 title = "Watch stories",
                                 subtitle = "See anyone's stories and reposts first. Nobody is told you looked, and you save only what you like.",
                                 accent = listOf(DlPink, DlViolet)
@@ -306,7 +290,7 @@ fun DownloaderScreen(
                         }
                         DownloaderTab.REELS -> {
                             HeroCard(
-                                icon = Icons.Default.Movie,
+                                icon = AppIcons.Movie,
                                 title = "Save a reel",
                                 subtitle = "Paste an Instagram reel link, or share the reel straight to OffScroll.",
                                 accent = listOf(DlOrange, DlPink)
@@ -316,7 +300,7 @@ fun DownloaderScreen(
                         }
                         DownloaderTab.ANY -> {
                             HeroCard(
-                                icon = Icons.Default.Download,
+                                icon = AppIcons.Download,
                                 title = "Save any video",
                                 subtitle = "YouTube, TikTok, Facebook, X, Reddit and 1000+ more sites. Pick the quality you want.",
                                 accent = listOf(DlViolet, DlCyan)
@@ -429,7 +413,7 @@ private fun PeoplePage(uiState: VideoFeedUiState, viewModel: VideoFeedViewModel,
         Spacer(modifier = Modifier.height(12.dp))
         GradientButton(
             text = if (signedIn) "Find stories" else "Sign in to continue",
-            icon = if (signedIn) Icons.Default.Search else Icons.Default.Lock,
+            icon = if (signedIn) AppIcons.Search else AppIcons.Lock,
             enabled = !signedIn || uiState.storyInput.isNotBlank(),
             onClick = {
                 keyboard?.hide()
@@ -470,13 +454,13 @@ private fun PeoplePage(uiState: VideoFeedUiState, viewModel: VideoFeedViewModel,
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Pill(
                         text = if (saved != null) "Saved" else "Save person",
-                        icon = if (saved != null) Icons.Default.Star else Icons.Default.StarBorder,
+                        icon = if (saved != null) AppIcons.Star else AppIcons.StarBorder,
                         highlighted = saved != null,
                         onClick = { if (saved != null) viewModel.removePerson(owner) else viewModel.savePerson(owner) }
                     )
                     Pill(
                         text = if (saved?.alerts == true) "Alerts on" else "Alert me",
-                        icon = if (saved?.alerts == true) Icons.Default.Notifications else Icons.Default.NotificationsOff,
+                        icon = if (saved?.alerts == true) AppIcons.Notifications else AppIcons.NotificationsOff,
                         highlighted = saved?.alerts == true,
                         onClick = { if (saved?.alerts == true) viewModel.setPersonAlerts(owner, false) else enableAlerts(owner) }
                     )
@@ -490,7 +474,7 @@ private fun PeoplePage(uiState: VideoFeedUiState, viewModel: VideoFeedViewModel,
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Default.Notifications, contentDescription = null, tint = DlCyan, modifier = Modifier.size(16.dp))
+                        Icon(AppIcons.Notifications, contentDescription = null, tint = DlCyan, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             "Alerts are on for @$owner. Timer and tests are in Alerts ›",
@@ -584,20 +568,20 @@ private fun ResultsSection(
                 } else {
                     listOf("Opening their Reposts tab…", "Fetching info…", "Collecting reposts…", "Reading each reel…", "This can take a minute…")
                 },
-                icon = if (kind == StoryKind.STORIES) Icons.Default.Group else Icons.Default.Repeat
+                icon = if (kind == StoryKind.STORIES) AppIcons.Group else AppIcons.Repeat
             )
             // Placeholders where the thumbnails will appear
             PostGridSkeleton(columns = 3, rows = 1, modifier = Modifier.padding(top = 2.dp))
         }
         is StoryUiState.NeedsLogin -> {
-            MessageCard(Icons.Default.Lock, Orange, state.message)
+            MessageCard(AppIcons.Lock, Orange, state.message)
             Spacer(modifier = Modifier.height(10.dp))
-            GradientButton(text = "Sign in with Instagram", icon = Icons.Default.Lock, onClick = { viewModel.openIgLogin() })
+            GradientButton(text = "Sign in with Instagram", icon = AppIcons.Lock, onClick = { viewModel.openIgLogin() })
         }
         is StoryUiState.Error -> {
-            MessageCard(Icons.Default.ErrorOutline, Color(0xFFFB7185), state.message)
+            MessageCard(AppIcons.ErrorOutline, Color(0xFFFB7185), state.message)
             Spacer(modifier = Modifier.height(10.dp))
-            GradientButton(text = "Try again", icon = Icons.Default.Search, onClick = { retry() })
+            GradientButton(text = "Try again", icon = AppIcons.Search, onClick = { retry() })
         }
         is StoryUiState.Loaded -> {
             val downloads = uiState.storyDownloads
@@ -609,7 +593,7 @@ private fun ResultsSection(
             )
             Spacer(modifier = Modifier.height(8.dp))
             if (state.items.isEmpty()) {
-                MessageCard(Icons.Default.ErrorOutline, Orange, "Nothing in these dates. Clear the dates to see all $total reposts.")
+                MessageCard(AppIcons.ErrorOutline, Orange, "Nothing in these dates. Clear the dates to see all $total reposts.")
             } else {
                 if (remaining > 0) {
                     OutlineButton(
@@ -618,7 +602,7 @@ private fun ResultsSection(
                         modifier = Modifier.fillMaxWidth()
                     )
                 } else {
-                    MessageCard(Icons.Default.CheckCircle, Cyan, "All saved to your phone.")
+                    MessageCard(AppIcons.CheckCircle, Cyan, "All saved to your phone.")
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 if (kind == StoryKind.REPOSTS) {
@@ -755,7 +739,7 @@ private fun RepostCard(
         ) {
             AsyncImage(item.thumbnailUrl ?: item.mediaUrl, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             if (item.isVideo) {
-                Icon(Icons.Default.PlayArrow, "Video", tint = Color.White,
+                Icon(AppIcons.PlayArrow, "Video", tint = Color.White,
                     modifier = Modifier.align(Alignment.Center).size(32.dp).background(Color(0x66000000), CircleShape))
             }
         }
@@ -780,14 +764,14 @@ private fun RepostCard(
             if (counts.isNotBlank()) Text(counts, color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 2.dp))
             Spacer(modifier = Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(text = "Watch", icon = Icons.Default.PlayArrow, onClick = onOpen)
+                Pill(text = "Watch", icon = AppIcons.PlayArrow, onClick = onOpen)
                 Pill(
                     text = when (download) {
                         is StoryItemDownload.Done -> "Saved"
                         is StoryItemDownload.Downloading -> "Saving…"
                         else -> "Save"
                     },
-                    icon = if (download is StoryItemDownload.Done) Icons.Default.CheckCircle else Icons.Default.Download,
+                    icon = if (download is StoryItemDownload.Done) AppIcons.CheckCircle else AppIcons.Download,
                     highlighted = download is StoryItemDownload.Done,
                     onClick = onSave
                 )
@@ -829,7 +813,7 @@ private fun PersonStory(person: SavedPerson, onClick: () -> Unit) {
             Avatar(person.picUrl, 62.dp, initial = person.username, modifier = Modifier.border(3.dp, Slate950, CircleShape))
             if (person.alerts) {
                 Icon(
-                    Icons.Default.Notifications, contentDescription = "Alerts on", tint = Slate950,
+                    AppIcons.Notifications, contentDescription = "Alerts on", tint = Slate950,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .size(22.dp)
@@ -933,7 +917,7 @@ private fun MediaTile(
         )
         if (item.isVideo) {
             Icon(
-                Icons.Default.PlayArrow, contentDescription = "Video", tint = Color.White,
+                AppIcons.PlayArrow, contentDescription = "Video", tint = Color.White,
                 modifier = Modifier.align(Alignment.Center).size(34.dp).background(Color(0x66000000), CircleShape)
             )
         }
@@ -952,7 +936,7 @@ private fun MediaTile(
         }
         IconButton(onClick = onSave, modifier = Modifier.align(Alignment.TopEnd).size(34.dp)) {
             Icon(
-                imageVector = if (download is StoryItemDownload.Done) Icons.Default.CheckCircle else Icons.Default.Download,
+                imageVector = if (download is StoryItemDownload.Done) AppIcons.CheckCircle else AppIcons.Download,
                 contentDescription = "Save",
                 tint = if (download is StoryItemDownload.Done) Cyan else Color.White,
                 modifier = Modifier.size(18.dp).background(Color(0x66000000), CircleShape).padding(3.dp)

@@ -1,10 +1,10 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.filled.PlaylistPlay
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
@@ -42,25 +42,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.PictureInPictureAlt
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Sort
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material.icons.filled.ViewStream
-import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -139,14 +120,14 @@ fun FeedTopBar(
     )
     val filterAccent = if (currentFilter is FeedFilter.Favorites) FrostedRose else Color(0xFFC4B5FD)
     val filterIcon = when (currentFilter) {
-        is FeedFilter.All -> Icons.Default.Videocam
-        is FeedFilter.Favorites -> Icons.Default.Favorite
-        is FeedFilter.RecentlyAdded -> Icons.Default.Schedule
-        is FeedFilter.RecentlyPlayed -> Icons.Default.History
-        is FeedFilter.ByFolder -> Icons.Default.Folder
-        is FeedFilter.Playlist -> Icons.Default.PlaylistPlay
-        is FeedFilter.WatchLater -> Icons.Default.Schedule
-        else -> Icons.Default.Videocam
+        is FeedFilter.All -> AppIcons.Videocam
+        is FeedFilter.Favorites -> AppIcons.Favorite
+        is FeedFilter.RecentlyAdded -> AppIcons.Schedule
+        is FeedFilter.RecentlyPlayed -> AppIcons.History
+        is FeedFilter.ByFolder -> AppIcons.Folder
+        is FeedFilter.Playlist -> AppIcons.PlaylistPlay
+        is FeedFilter.WatchLater -> AppIcons.Schedule
+        else -> AppIcons.Videocam
     }
     val chevronTurn by animateFloatAsState(
         targetValue = if (isFilterMenuExpanded) 180f else 0f,
@@ -206,7 +187,7 @@ fun FeedTopBar(
                         )
                         Spacer(modifier = Modifier.width(2.dp))
                         Icon(
-                            Icons.Default.KeyboardArrowDown,
+                            AppIcons.KeyboardArrowDown,
                             contentDescription = null,
                             tint = Color(0xB3FFFFFF),
                             modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = chevronTurn }
@@ -237,10 +218,10 @@ fun FeedTopBar(
                         .border(1.dp, BarRim, CircleShape)
                         .padding(horizontal = 2.dp)
                 ) {
-                    BarIcon(Icons.Default.Search, "Search videos", searchBg, Color.White, onOpenSearch, "feed_search_button")
-                    BarIcon(Icons.Default.MusicNote, "Music player", Color.Transparent, Color.White, onOpenMusic, "feed_music_button")
-                    BarIcon(Icons.Default.Download, "Save from Instagram", Color.Transparent, Color.White, onOpenDownloader, "feed_download_button")
-                    BarIcon(Icons.Default.MoreVert, "All Features & Controls", Color.Transparent, Color.White, onOpenAllFeatures, "feed_more_features_button")
+                    BarIcon(AppIcons.Search, "Search videos", searchBg, Color.White, onOpenSearch, "feed_search_button")
+                    BarIcon(AppIcons.MusicNote, "Music player", Color.Transparent, Color.White, onOpenMusic, "feed_music_button")
+                    BarIcon(AppIcons.Download, "Save from Instagram", Color.Transparent, Color.White, onOpenDownloader, "feed_download_button")
+                    BarIcon(AppIcons.MoreVert, "All Features & Controls", Color.Transparent, Color.White, onOpenAllFeatures, "feed_more_features_button")
                 }
             }
 
@@ -325,10 +306,10 @@ private fun ViewModeSwitch(isGridView: Boolean, onToggleGridView: () -> Unit) {
             .padding(3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ViewSegment(Icons.Default.ViewStream, "Reels view", selected = !isGridView, tag = "feed_reels_view_button") {
+        ViewSegment(AppIcons.ViewStream, "Reels view", selected = !isGridView, tag = "feed_reels_view_button") {
             if (isGridView) onToggleGridView()
         }
-        ViewSegment(Icons.Default.GridView, "Grid view", selected = isGridView, tag = "feed_grid_toggle_button") {
+        ViewSegment(AppIcons.GridView, "Grid view", selected = isGridView, tag = "feed_grid_toggle_button") {
             if (!isGridView) onToggleGridView()
         }
     }

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -24,13 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -93,7 +87,7 @@ internal fun SettingsHero(versionName: String, build: Int, modifier: Modifier = 
                     modifier = Modifier.size(64.dp).background(SunsetBrush, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
+                    Icon(AppIcons.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
                 }
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -223,16 +217,16 @@ internal fun GestureMap(modifier: Modifier = Modifier) {
                         .size(width = 40.dp, height = 5.dp)
                         .background(Color(0x33FFFFFF), CircleShape)
                 )
-                EdgeStrip(Modifier.align(Alignment.CenterStart).padding(start = 8.dp), 4, Icons.Default.LightMode, Ds.Palette.Warn, glow)
-                EdgeStrip(Modifier.align(Alignment.CenterEnd).padding(end = 8.dp), 5, Icons.Default.VolumeUp, Ds.Palette.Cyan, glow)
+                EdgeStrip(Modifier.align(Alignment.CenterStart).padding(start = 8.dp), 4, AppIcons.LightMode, Ds.Palette.Warn, glow)
+                EdgeStrip(Modifier.align(Alignment.CenterEnd).padding(end = 8.dp), 5, AppIcons.VolumeUp, Ds.Palette.Cyan, glow)
                 Column(
                     modifier = Modifier.align(Alignment.Center),
                     verticalArrangement = Arrangement.spacedBy(22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    MapItem(2, Icons.Default.SwapVert, Ds.Palette.VioletSoft, glow)
-                    MapItem(1, Icons.Default.SwapHoriz, Ds.Palette.PinkSoft, glow)
-                    MapItem(3, Icons.Default.TouchApp, Ds.Palette.Orange, glow)
+                    MapItem(2, AppIcons.SwapVert, Ds.Palette.VioletSoft, glow)
+                    MapItem(1, AppIcons.SwapHoriz, Ds.Palette.PinkSoft, glow)
+                    MapItem(3, AppIcons.TouchApp, Ds.Palette.Orange, glow)
                 }
             }
         }
@@ -419,7 +413,7 @@ internal fun ChoiceCard(
         }
         if (selected) {
             Spacer(Modifier.width(8.dp))
-            Icon(Icons.Default.Check, contentDescription = "Selected", tint = Ds.Palette.Orange, modifier = Modifier.size(20.dp))
+            Icon(AppIcons.Check, contentDescription = "Selected", tint = Ds.Palette.Orange, modifier = Modifier.size(20.dp))
         }
     }
 }

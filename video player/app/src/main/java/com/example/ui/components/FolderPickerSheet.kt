@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -33,14 +34,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
@@ -125,10 +118,10 @@ fun FolderPickerSheet(
     val recentlyAddedLabel = stringResource(R.string.recently_added)
     val recentlyPlayedLabel = stringResource(R.string.recently_played)
     val quick = listOf(
-        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.All, allLabel, Icons.Default.Videocam to Ds.Palette.VioletSoft),
-        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.Favorites, favoritesLabel, Icons.Default.Favorite to Ds.Palette.PinkSoft),
-        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyAdded, recentlyAddedLabel, Icons.Default.Schedule to Color(0xFF38BDF8)),
-        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyPlayed, recentlyPlayedLabel, Icons.Default.History to Ds.Palette.Good)
+        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.All, allLabel, AppIcons.Videocam to Ds.Palette.VioletSoft),
+        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.Favorites, favoritesLabel, AppIcons.Favorite to Ds.Palette.PinkSoft),
+        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyAdded, recentlyAddedLabel, AppIcons.Schedule to Color(0xFF38BDF8)),
+        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyPlayed, recentlyPlayedLabel, AppIcons.History to Ds.Palette.Good)
     )
 
     fun pick(filter: FeedFilter) {
@@ -168,7 +161,7 @@ fun FolderPickerSheet(
                     modifier = Modifier.size(44.dp).background(SunsetBrush, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Default.Folder, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                    Icon(AppIcons.Folder, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -185,7 +178,7 @@ fun FolderPickerSheet(
                     modifier = Modifier.size(Ds.MinTouch).clip(CircleShape).clickable(onClick = onDismiss),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color(0xCCFFFFFF), modifier = Modifier.size(20.dp))
+                    Icon(AppIcons.Close, contentDescription = "Close", tint = Color(0xCCFFFFFF), modifier = Modifier.size(20.dp))
                 }
             }
 
@@ -202,7 +195,7 @@ fun FolderPickerSheet(
                         .padding(start = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
+                    Icon(AppIcons.Search, contentDescription = null, tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Box(modifier = Modifier.weight(1f)) {
                         if (query.isEmpty()) {
@@ -224,7 +217,7 @@ fun FolderPickerSheet(
                             modifier = Modifier.size(Ds.MinTouch).clip(CircleShape).clickable { query = "" },
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear", tint = Ds.Palette.Muted, modifier = Modifier.size(16.dp))
+                            Icon(AppIcons.Close, contentDescription = "Clear", tint = Ds.Palette.Muted, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -420,7 +413,7 @@ private fun RowTile(
             }
         }
         if (selected) {
-            Icon(Icons.Default.Check, contentDescription = "Selected", tint = Ds.Palette.Cyan, modifier = Modifier.size(18.dp))
+            Icon(AppIcons.Check, contentDescription = "Selected", tint = Ds.Palette.Cyan, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -449,7 +442,7 @@ private fun FolderCard(info: FolderInfo, selected: Boolean, onClick: () -> Unit)
             )
         } else {
             Icon(
-                Icons.Default.Folder,
+                AppIcons.Folder,
                 contentDescription = null,
                 tint = Color(0x33FFFFFF),
                 modifier = Modifier.size(48.dp).align(Alignment.Center)
@@ -469,7 +462,7 @@ private fun FolderCard(info: FolderInfo, selected: Boolean, onClick: () -> Unit)
                 .background(Color(0x66000000), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Folder, contentDescription = null, tint = Ds.Palette.Warn, modifier = Modifier.size(15.dp))
+            Icon(AppIcons.Folder, contentDescription = null, tint = Ds.Palette.Warn, modifier = Modifier.size(15.dp))
         }
         if (selected) {
             Box(
@@ -480,7 +473,7 @@ private fun FolderCard(info: FolderInfo, selected: Boolean, onClick: () -> Unit)
                     .background(SunsetBrush, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.Check, contentDescription = "Selected", tint = Color.White, modifier = Modifier.size(15.dp))
+                Icon(AppIcons.Check, contentDescription = "Selected", tint = Color.White, modifier = Modifier.size(15.dp))
             }
         }
         Column(modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 10.dp, vertical = 8.dp)) {

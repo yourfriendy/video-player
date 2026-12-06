@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
@@ -30,12 +31,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -132,7 +127,7 @@ fun AddToPlaylistSheet(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.PlaylistAdd,
+                            imageVector = AppIcons.PlaylistAdd,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(20.dp)
@@ -161,7 +156,7 @@ fun AddToPlaylistSheet(
                     modifier = Modifier.testTag("close_playlist_sheet_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = AppIcons.Close,
                         contentDescription = "Close",
                         tint = Color(0xFF94A3B8)
                     )
@@ -194,7 +189,7 @@ fun AddToPlaylistSheet(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = AppIcons.Add,
                             contentDescription = null,
                             tint = Color(0xFFC4B5FD),
                             modifier = Modifier.size(18.dp)
@@ -335,7 +330,7 @@ fun AddToPlaylistSheet(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
-                            imageVector = Icons.Default.VideoLibrary,
+                            imageVector = AppIcons.VideoLibrary,
                             contentDescription = null,
                             tint = Color(0xFF64748B),
                             modifier = Modifier.size(40.dp)
@@ -464,7 +459,7 @@ private fun PlaylistItemRow(
         ) {
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = AppIcons.Check,
                     contentDescription = "Added",
                     tint = Color.White,
                     modifier = Modifier.size(16.dp)

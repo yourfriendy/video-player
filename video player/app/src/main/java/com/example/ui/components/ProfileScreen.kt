@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.example.ui.viewmodel.openHighlight
@@ -12,8 +13,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.ui.platform.testTag
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Switch
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.Notifications
 import androidx.core.content.ContextCompat
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -66,23 +65,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AccountBox
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Collections
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.GridOn
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -256,7 +238,7 @@ private fun ProfileContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = controller::back) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
             }
             Text(
                 text = name,
@@ -269,7 +251,7 @@ private fun ProfileContent(
             )
             if (state.details?.isVerified == true) {
                 Icon(
-                    Icons.Default.Verified,
+                    AppIcons.Verified,
                     contentDescription = "Verified",
                     tint = IgVerified,
                     modifier = Modifier.padding(start = 5.dp).size(18.dp)
@@ -278,7 +260,7 @@ private fun ProfileContent(
             Spacer(modifier = Modifier.weight(1f))
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = "More", tint = Color.White)
+                    Icon(AppIcons.MoreVert, contentDescription = "More", tint = Color.White)
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
@@ -310,7 +292,7 @@ private fun ProfileContent(
         when {
             state.needsLogin -> LoginPrompt(state.error, onSignIn)
             state.details == null && state.error != null -> MessageBlock(
-                icon = Icons.Default.Person,
+                icon = AppIcons.Person,
                 title = "Couldn't load @$name",
                 body = state.error,
                 action = "Try again",
@@ -448,7 +430,7 @@ private fun ProfileHeader(
                     .clickable { openLink(context, link.url) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Default.Link, contentDescription = null, tint = IgLink, modifier = Modifier.size(16.dp))
+                Icon(AppIcons.Link, contentDescription = null, tint = IgLink, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = link.title.ifBlank { prettyUrl(link.url) },
@@ -538,7 +520,7 @@ private fun AlertsRow(username: String, on: Boolean, onSet: (Boolean) -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                imageVector = if (on) Icons.Default.Notifications else Icons.Default.NotificationsOff,
+                imageVector = if (on) AppIcons.Notifications else AppIcons.NotificationsOff,
                 contentDescription = null,
                 tint = if (on) IgBlue else IgMuted,
                 modifier = Modifier.size(22.dp)
@@ -701,10 +683,10 @@ private fun ProfileTabs(selected: ProfileTab, onSelect: (ProfileTab) -> Unit) {
         Row(modifier = Modifier.fillMaxWidth()) {
             ProfileTab.values().forEach { tab ->
                 val icon: ImageVector = when (tab) {
-                    ProfileTab.POSTS -> Icons.Default.GridOn
-                    ProfileTab.REELS -> Icons.Default.Movie
-                    ProfileTab.REPOSTS -> Icons.Default.Repeat
-                    ProfileTab.TAGGED -> Icons.Default.AccountBox
+                    ProfileTab.POSTS -> AppIcons.GridOn
+                    ProfileTab.REELS -> AppIcons.Movie
+                    ProfileTab.REPOSTS -> AppIcons.Repeat
+                    ProfileTab.TAGGED -> AppIcons.AccountBox
                 }
                 val label = when (tab) {
                     ProfileTab.POSTS -> "Posts"
@@ -760,9 +742,9 @@ private fun PostTile(post: PostItem, reelStyle: Boolean, modifier: Modifier = Mo
             modifier = Modifier.fillMaxSize()
         )
         val badge: ImageVector? = when {
-            post.isPinned -> Icons.Default.PushPin
-            post.kind == PostKind.CAROUSEL -> Icons.Default.Collections
-            post.kind == PostKind.REEL || post.kind == PostKind.VIDEO -> Icons.Default.Movie
+            post.isPinned -> AppIcons.PushPin
+            post.kind == PostKind.CAROUSEL -> AppIcons.Collections
+            post.kind == PostKind.REEL || post.kind == PostKind.VIDEO -> AppIcons.Movie
             else -> null
         }
         if (badge != null) {
@@ -783,7 +765,7 @@ private fun PostTile(post: PostItem, reelStyle: Boolean, modifier: Modifier = Mo
                 modifier = Modifier.align(Alignment.BottomStart).padding(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Default.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                Icon(AppIcons.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 Text(
                     text = compactCount(post.plays),
                     color = Color.White,
@@ -820,10 +802,10 @@ private fun GridFooter(
                             ProfileTab.TAGGED -> listOf("Fetching tagged posts…", "Reading who tagged them…")
                         },
                         icon = when (tab) {
-                            ProfileTab.POSTS -> Icons.Default.GridOn
-                            ProfileTab.REELS -> Icons.Default.Movie
-                            ProfileTab.REPOSTS -> Icons.Default.Repeat
-                            ProfileTab.TAGGED -> Icons.Default.AccountBox
+                            ProfileTab.POSTS -> AppIcons.GridOn
+                            ProfileTab.REELS -> AppIcons.Movie
+                            ProfileTab.REPOSTS -> AppIcons.Repeat
+                            ProfileTab.TAGGED -> AppIcons.AccountBox
                         },
                         mutedColor = IgMuted
                     )
@@ -833,14 +815,14 @@ private fun GridFooter(
                 }
             }
             details.isPrivate && tabState.items.isEmpty() && (tabState.error != null || tabState.loaded) -> MessageBlock(
-                icon = Icons.Default.Lock,
+                icon = AppIcons.Lock,
                 title = "This account is private",
                 body = "Follow this account on Instagram to see their photos and videos here.",
                 action = null,
                 onAction = {}
             )
             tabState.error != null -> MessageBlock(
-                icon = Icons.Default.Person,
+                icon = AppIcons.Person,
                 title = "Couldn't load this",
                 body = tabState.error,
                 action = "Try again",
@@ -848,10 +830,10 @@ private fun GridFooter(
             )
             tabState.items.isEmpty() -> MessageBlock(
                 icon = when (tab) {
-                    ProfileTab.POSTS -> Icons.Default.GridOn
-                    ProfileTab.REELS -> Icons.Default.Movie
-                    ProfileTab.REPOSTS -> Icons.Default.Repeat
-                    ProfileTab.TAGGED -> Icons.Default.AccountBox
+                    ProfileTab.POSTS -> AppIcons.GridOn
+                    ProfileTab.REELS -> AppIcons.Movie
+                    ProfileTab.REPOSTS -> AppIcons.Repeat
+                    ProfileTab.TAGGED -> AppIcons.AccountBox
                 },
                 title = when (tab) {
                     ProfileTab.POSTS -> "No posts yet"
@@ -910,7 +892,7 @@ private fun LoginPrompt(message: String?, onSignIn: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(Icons.Default.Lock, contentDescription = null, tint = IgText, modifier = Modifier.size(40.dp))
+        Icon(AppIcons.Lock, contentDescription = null, tint = IgText, modifier = Modifier.size(40.dp))
         Spacer(modifier = Modifier.height(14.dp))
         Text(stringResource(R.string.sign_in_to_instagram), color = IgText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
@@ -1021,7 +1003,7 @@ private fun PeopleDialog(state: ProfileUiState, people: ProfilePeopleState, cont
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = controller::closePeople) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
                 }
                 Text(
                     text = details?.username.orEmpty(),
@@ -1061,7 +1043,7 @@ private fun PeopleDialog(state: ProfileUiState, people: ProfilePeopleState, cont
                     .padding(horizontal = 12.dp),
                 decorationBox = { inner ->
                     Row(modifier = Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Search, contentDescription = null, tint = IgMuted, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Search, contentDescription = null, tint = IgMuted, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(modifier = Modifier.weight(1f)) {
                             if (people.query.isEmpty()) Text(stringResource(R.string.search), color = IgMuted, fontSize = 14.sp)
@@ -1119,7 +1101,7 @@ private fun PeopleDialog(state: ProfileUiState, people: ProfilePeopleState, cont
                                 modifier = Modifier.size(24.dp)
                             )
                             people.error != null -> MessageBlock(
-                                icon = Icons.Default.Lock,
+                                icon = AppIcons.Lock,
                                 title = "Couldn't load this list",
                                 body = people.error,
                                 action = "Try again",
@@ -1189,7 +1171,7 @@ private fun PersonItem(person: PersonRow, onClick: () -> Unit) {
                 )
                 if (person.isVerified) {
                     Icon(
-                        Icons.Default.Verified,
+                        AppIcons.Verified,
                         contentDescription = "Verified",
                         tint = IgVerified,
                         modifier = Modifier.padding(start = 4.dp).size(14.dp)
@@ -1201,7 +1183,7 @@ private fun PersonItem(person: PersonRow, onClick: () -> Unit) {
             }
         }
         if (person.isPrivate) {
-            Icon(Icons.Default.Lock, contentDescription = "Private", tint = IgMuted, modifier = Modifier.size(16.dp))
+            Icon(AppIcons.Lock, contentDescription = "Private", tint = IgMuted, modifier = Modifier.size(16.dp))
         }
     }
 }

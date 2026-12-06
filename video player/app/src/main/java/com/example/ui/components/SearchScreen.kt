@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.setSearchOptions
 import com.example.ui.viewmodel.setSearchDraft
 import com.example.ui.viewmodel.removeRecentSearch
@@ -11,7 +12,6 @@ import com.example.R
 import androidx.compose.ui.res.stringResource
 import com.example.ui.theme.Ds
 import com.example.ui.theme.bouncyClickable
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -54,16 +54,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SearchOff
-import androidx.compose.material.icons.filled.Sort
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -185,7 +175,7 @@ fun SearchScreen(
             ) {
                 IconButton(onClick = { viewModel.closeSearch() }) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = AppIcons.ArrowBack,
                         contentDescription = "Back",
                         tint = Color.White
                     )
@@ -233,7 +223,7 @@ fun SearchScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = AppIcons.Search,
                             contentDescription = null,
                             tint = if (isFocused) Cyan else Muted,
                             modifier = Modifier.size(22.dp)
@@ -284,7 +274,7 @@ fun SearchScreen(
                                 modifier = Modifier.size(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = AppIcons.Close,
                                     contentDescription = "Clear text",
                                     tint = Muted,
                                     modifier = Modifier.size(18.dp)
@@ -386,7 +376,7 @@ private fun FilterChipsRow(
             DropdownChip(
                 label = options.duration.label,
                 selected = options.duration != DurationBucket.ANY,
-                icon = Icons.Default.Timer,
+                icon = AppIcons.Timer,
                 entries = DurationBucket.values().map { bucket ->
                     bucket.label to { onChange(options.copy(duration = bucket)) }
                 }
@@ -396,7 +386,7 @@ private fun FilterChipsRow(
             OptionChip(
                 label = "Favorites",
                 selected = options.favoritesOnly,
-                icon = Icons.Default.Favorite,
+                icon = AppIcons.Favorite,
                 onClick = { onChange(options.copy(favoritesOnly = !options.favoritesOnly)) }
             )
         }
@@ -405,7 +395,7 @@ private fun FilterChipsRow(
                 DropdownChip(
                     label = options.folder ?: "All folders",
                     selected = options.folder != null,
-                    icon = Icons.Default.Folder,
+                    icon = AppIcons.Folder,
                     entries = listOf("All folders" to { onChange(options.copy(folder = null)) }) +
                         folders.map { name -> name to { onChange(options.copy(folder = name)) } }
                 )
@@ -415,7 +405,7 @@ private fun FilterChipsRow(
             DropdownChip(
                 label = options.sort.label,
                 selected = options.sort != SearchSort.BEST_MATCH,
-                icon = Icons.Default.Sort,
+                icon = AppIcons.Sort,
                 entries = SearchSort.values().map { sort ->
                     sort.label to { onChange(options.copy(sort = sort)) }
                 }
@@ -426,7 +416,7 @@ private fun FilterChipsRow(
                 OptionChip(
                     label = "Reset",
                     selected = false,
-                    icon = Icons.Default.Refresh,
+                    icon = AppIcons.Refresh,
                     onClick = { onChange(SearchOptions()) }
                 )
             }
@@ -586,27 +576,27 @@ private fun SuggestionsList(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item {
-                        OptionChip("Favorites", false, Icons.Default.Favorite) {
+                        OptionChip("Favorites", false, AppIcons.Favorite) {
                             onSetOptions(SearchOptions(favoritesOnly = true))
                         }
                     }
                     item {
-                        OptionChip("Under 1 min", false, Icons.Default.Timer) {
+                        OptionChip("Under 1 min", false, AppIcons.Timer) {
                             onSetOptions(SearchOptions(duration = DurationBucket.SHORT))
                         }
                     }
                     item {
-                        OptionChip("1 – 10 min", false, Icons.Default.Timer) {
+                        OptionChip("1 – 10 min", false, AppIcons.Timer) {
                             onSetOptions(SearchOptions(duration = DurationBucket.MEDIUM))
                         }
                     }
                     item {
-                        OptionChip("10 min +", false, Icons.Default.Timer) {
+                        OptionChip("10 min +", false, AppIcons.Timer) {
                             onSetOptions(SearchOptions(duration = DurationBucket.LONG))
                         }
                     }
                     items(topFolders, key = { "folder_" + it.key }) { entry ->
-                        OptionChip("${entry.key} · ${entry.value}", false, Icons.Default.Folder) {
+                        OptionChip("${entry.key} · ${entry.value}", false, AppIcons.Folder) {
                             onSetOptions(SearchOptions(folder = entry.key))
                         }
                     }
@@ -668,7 +658,7 @@ private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) 
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = Icons.Default.History,
+            imageVector = AppIcons.History,
             contentDescription = null,
             tint = Muted,
             modifier = Modifier.size(15.dp)
@@ -684,7 +674,7 @@ private fun RecentChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) 
         )
         IconButton(onClick = onRemove, modifier = Modifier.size(28.dp)) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = AppIcons.Close,
                 contentDescription = "Remove",
                 tint = Muted,
                 modifier = Modifier.size(14.dp)
@@ -752,7 +742,7 @@ private fun ContinueCard(video: LocalVideo, ratio: Float, minutesLeft: Long, onC
                 .background(Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color(0xE6000000)))
         )
         Icon(
-            imageVector = Icons.Default.PlayArrow,
+            imageVector = AppIcons.PlayArrow,
             contentDescription = null,
             tint = Color.White,
             modifier = Modifier
@@ -882,7 +872,7 @@ private fun SearchResultRow(
             )
             if (video.isFavorite) {
                 Icon(
-                    imageVector = Icons.Default.Favorite,
+                    imageVector = AppIcons.Favorite,
                     contentDescription = "Favorite",
                     tint = FrostedRose,
                     modifier = Modifier
@@ -917,7 +907,7 @@ private fun SearchResultRow(
             Spacer(modifier = Modifier.height(5.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Folder,
+                    imageVector = AppIcons.Folder,
                     contentDescription = null,
                     tint = Cyan.copy(alpha = 0.8f),
                     modifier = Modifier.size(12.dp)
@@ -1007,7 +997,7 @@ private fun NoResults(onReset: () -> Unit) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.SearchOff,
+                imageVector = AppIcons.SearchOff,
                 contentDescription = null,
                 tint = FrostedVioletLight,
                 modifier = Modifier.size(40.dp)
@@ -1027,7 +1017,7 @@ private fun NoResults(onReset: () -> Unit) {
             fontSize = 14.sp
         )
         Spacer(modifier = Modifier.height(20.dp))
-        OptionChip(label = "Clear search & filters", selected = true, icon = Icons.Default.Refresh, onClick = onReset)
+        OptionChip(label = "Clear search & filters", selected = true, icon = AppIcons.Refresh, onClick = onReset)
     }
 }
 

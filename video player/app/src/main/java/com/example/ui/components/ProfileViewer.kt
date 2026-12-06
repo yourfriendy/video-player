@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import com.example.R
@@ -48,23 +49,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Tag
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -361,7 +345,7 @@ internal fun InstaViewer(host: ViewerHost) {
                             Box(modifier = Modifier.fillMaxSize().background(Color(0x99000000)))
                             FetchingLoader(
                                 steps = listOf("Fetching info…", "Finding the video…", "Getting it ready to play…"),
-                                icon = Icons.Default.Videocam
+                                icon = AppIcons.Videocam
                             )
                         }
                     }
@@ -451,15 +435,15 @@ internal fun InstaViewer(host: ViewerHost) {
                     IconButton(onClick = { if (status !is StoryItemDownload.Done) host.onSave(current) }) {
                         when (status) {
                             is StoryItemDownload.Downloading -> CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                            is StoryItemDownload.Done -> Icon(Icons.Default.CheckCircle, contentDescription = "Saved", tint = VCyan)
-                            else -> Icon(Icons.Default.Download, contentDescription = "Save", tint = Color.White)
+                            is StoryItemDownload.Done -> Icon(AppIcons.CheckCircle, contentDescription = "Saved", tint = VCyan)
+                            else -> Icon(AppIcons.Download, contentDescription = "Save", tint = Color.White)
                         }
                     }
                     IconButton(onClick = { detailsOpen = true }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = "Details", tint = Color.White)
+                        Icon(AppIcons.MoreVert, contentDescription = "Details", tint = Color.White)
                     }
                     IconButton(onClick = host.onClose) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                        Icon(AppIcons.Close, contentDescription = "Close", tint = Color.White)
                     }
                 }
             }
@@ -648,7 +632,7 @@ private fun DetailsPanel(
             }
             if (item.takenAtSec > 0) add(DetailRow.Line("Unix time", item.takenAtSec.toString()))
         }
-        if (when_.isNotEmpty()) add(DetailSection("When", Icons.Default.Schedule, when_))
+        if (when_.isNotEmpty()) add(DetailSection("When", AppIcons.Schedule, when_))
 
         // ---- Repost ----
         if (reposts || item.repostedAtSec != null) {
@@ -660,7 +644,7 @@ private fun DetailsPanel(
                 if (owner.isNotBlank()) add(DetailRow.Chips("Original post by", listOf(person(owner))))
                 item.repostNote?.takeIf { it.isNotBlank() }?.let { add(DetailRow.Block("Repost note", it)) }
             }
-            if (repost.isNotEmpty()) add(DetailSection("Repost", Icons.Default.Repeat, repost))
+            if (repost.isNotEmpty()) add(DetailSection("Repost", AppIcons.Repeat, repost))
         }
 
         // ---- Type and media ----
@@ -675,7 +659,7 @@ private fun DetailsPanel(
             add(DetailRow.Line("Media ID", item.id) { copy("Media ID", item.id) })
             item.code?.let { add(DetailRow.Line("Short code", it) { copy("Short code", it) }) }
         }
-        add(DetailSection("Type and media", Icons.Default.Videocam, type))
+        add(DetailSection("Type and media", AppIcons.Videocam, type))
 
         // ---- People ----
         val people = buildList<DetailRow> {
@@ -686,7 +670,7 @@ private fun DetailsPanel(
             if (extras.paidPartnership) add(DetailRow.Line("Paid partnership", "Yes"))
             item.authorName?.takeIf { it.isNotBlank() }?.let { add(DetailRow.Line("Name", it)) }
         }
-        if (people.isNotEmpty()) add(DetailSection("People", Icons.Default.Person, people))
+        if (people.isNotEmpty()) add(DetailSection("People", AppIcons.Person, people))
 
         // ---- Place and sound ----
         val placeAndSound = buildList<DetailRow> {
@@ -696,7 +680,7 @@ private fun DetailsPanel(
             extras.music?.let { add(DetailRow.Line("Music", it) { copy("Music", it) }) }
             extras.originalAudio?.let { add(DetailRow.Line("Original audio", it)) }
         }
-        if (placeAndSound.isNotEmpty()) add(DetailSection("Place and sound", Icons.Default.Place, placeAndSound))
+        if (placeAndSound.isNotEmpty()) add(DetailSection("Place and sound", AppIcons.Place, placeAndSound))
 
         // ---- Text ----
         val text = buildList<DetailRow> {
@@ -709,7 +693,7 @@ private fun DetailsPanel(
             }
             extras.altText?.let { add(DetailRow.Block("Picture description (alt text)", it)) }
         }
-        if (text.isNotEmpty()) add(DetailSection("Text and links", Icons.Default.Tag, text))
+        if (text.isNotEmpty()) add(DetailSection("Text and links", AppIcons.Tag, text))
 
         // ---- Stickers and interaction ----
         val stickers = buildList<DetailRow> {
@@ -717,7 +701,7 @@ private fun DetailsPanel(
             extras.canReply?.let { add(DetailRow.Line("Replies", if (it) "Allowed" else "Off")) }
             extras.canReshare?.let { add(DetailRow.Line("Sharing", if (it) "Allowed" else "Off")) }
         }
-        if (stickers.isNotEmpty()) add(DetailSection("Stickers and interaction", Icons.Default.EmojiEmotions, stickers))
+        if (stickers.isNotEmpty()) add(DetailSection("Stickers and interaction", AppIcons.EmojiEmotions, stickers))
 
         // ---- Numbers ----
         val numbers = buildList<DetailRow> {
@@ -725,7 +709,7 @@ private fun DetailsPanel(
             item.comments?.let { add(DetailRow.Line("Comments", fullCount(it) + "  (" + compactCount(it) + ")")) }
             item.plays?.let { add(DetailRow.Line("Plays / views", fullCount(it) + "  (" + compactCount(it) + ")")) }
         }
-        if (numbers.isNotEmpty()) add(DetailSection("Numbers", Icons.Default.Favorite, numbers))
+        if (numbers.isNotEmpty()) add(DetailSection("Numbers", AppIcons.Favorite, numbers))
     }
 
     fun everything(): String = buildString {
@@ -762,10 +746,10 @@ private fun DetailsPanel(
                 .background(Color(0x55FFFFFF))
         )
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 6.dp)) {
-            Icon(Icons.Default.Info, contentDescription = null, tint = VCyan, modifier = Modifier.size(20.dp))
+            Icon(AppIcons.Info, contentDescription = null, tint = VCyan, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(10.dp))
             Text(stringResource(R.string.details), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            IconButton(onClick = onClose) { Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White) }
+            IconButton(onClick = onClose) { Icon(AppIcons.Close, contentDescription = "Close", tint = Color.White) }
         }
         Column(
             modifier = Modifier
@@ -837,14 +821,14 @@ private fun DetailsPanel(
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 postLink?.let { link ->
-                    ActionPill("Copy link", Icons.Default.ContentCopy) { copy("Link", link) }
-                    ActionPill("Open on Instagram", Icons.Default.OpenInNew) { open(link) }
+                    ActionPill("Copy link", AppIcons.ContentCopy) { copy("Link", link) }
+                    ActionPill("Open on Instagram", AppIcons.OpenInNew) { open(link) }
                 }
-                ActionPill("Copy video link", Icons.Default.Link) { copy("Media link", item.mediaUrl) }
-                ActionPill("Copy all details", Icons.Default.ContentCopy) { copy("Details", everything()) }
-                item.debug?.let { raw -> ActionPill("Copy raw data", Icons.Default.ContentCopy) { copy("Raw data", raw) } }
-                ActionPill("Save this", Icons.Default.Download) { host.onSave(item); onClose() }
-                if (allItems.size > 1) ActionPill("Save all ${allItems.size}", Icons.Default.Download) { host.onSaveAll(allItems); onClose() }
+                ActionPill("Copy video link", AppIcons.Link) { copy("Media link", item.mediaUrl) }
+                ActionPill("Copy all details", AppIcons.ContentCopy) { copy("Details", everything()) }
+                item.debug?.let { raw -> ActionPill("Copy raw data", AppIcons.ContentCopy) { copy("Raw data", raw) } }
+                ActionPill("Save this", AppIcons.Download) { host.onSave(item); onClose() }
+                if (allItems.size > 1) ActionPill("Save all ${allItems.size}", AppIcons.Download) { host.onSaveAll(allItems); onClose() }
             }
             Spacer(modifier = Modifier.navigationBarsPadding().height(28.dp))
         }

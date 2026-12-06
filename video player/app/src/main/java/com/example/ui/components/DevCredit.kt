@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import com.example.ui.theme.Ds
@@ -24,8 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -128,7 +127,7 @@ fun DevCreditCard(versionName: String, build: Int, modifier: Modifier = Modifier
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = stringResource(R.string.made_with), color = Slate, fontSize = 13.sp)
             Icon(
-                imageVector = Icons.Default.Favorite,
+                imageVector = AppIcons.Favorite,
                 contentDescription = "love",
                 tint = Pink,
                 modifier = Modifier.size(14.dp)
@@ -192,7 +191,7 @@ fun DevCreditCard(versionName: String, build: Int, modifier: Modifier = Modifier
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.Code,
+                imageVector = AppIcons.Code,
                 contentDescription = null,
                 tint = Color(0xFF020617),
                 modifier = Modifier.size(18.dp)

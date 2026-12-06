@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.spring
@@ -21,9 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -98,12 +96,12 @@ internal fun MusicLeaveDialog(
             ) {
                 // music  ->  videos
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                    IconBubble(Icons.Default.MusicNote, listOf(Ds.Palette.Orange, Ds.Palette.Pink))
+                    IconBubble(AppIcons.MusicNote, listOf(Ds.Palette.Orange, Ds.Palette.Pink))
                     Icon(
-                        Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null,
+                        AppIcons.ArrowForward, contentDescription = null,
                         tint = Color(0x99FFFFFF), modifier = Modifier.padding(horizontal = 14.dp).size(22.dp)
                     )
-                    IconBubble(Icons.Default.Videocam, listOf(Ds.Palette.Violet, Ds.Palette.Cyan))
+                    IconBubble(AppIcons.Videocam, listOf(Ds.Palette.Violet, Ds.Palette.Cyan))
                 }
 
                 Spacer(Modifier.height(20.dp))
@@ -149,7 +147,7 @@ internal fun MusicLeaveDialog(
                     text = "Stay in music",
                     onClick = onStay,
                     modifier = Modifier.fillMaxWidth().testTag("music_leave_stay"),
-                    icon = Icons.Default.MusicNote
+                    icon = AppIcons.MusicNote
                 )
                 Spacer(Modifier.height(10.dp))
                 OutlineButton(

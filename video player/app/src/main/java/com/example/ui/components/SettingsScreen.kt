@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import android.os.SystemClock
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -23,24 +24,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Gesture
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -162,16 +145,16 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max).staggeredEntrance(2),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        LibraryStatTile(Icons.Default.VideoLibrary, "${uiState.allVideos.size}", "Videos", Ds.Palette.VioletSoft, Modifier.weight(1f).fillMaxHeight())
-                        LibraryStatTile(Icons.Default.Storage, uiState.totalStorageFormatted, "On this phone", Ds.Palette.Cyan, Modifier.weight(1f).fillMaxHeight())
-                        LibraryStatTile(Icons.Default.Folder, "$folderCount", "Folders", Ds.Palette.Warn, Modifier.weight(1f).fillMaxHeight())
+                        LibraryStatTile(AppIcons.VideoLibrary, "${uiState.allVideos.size}", "Videos", Ds.Palette.VioletSoft, Modifier.weight(1f).fillMaxHeight())
+                        LibraryStatTile(AppIcons.Storage, uiState.totalStorageFormatted, "On this phone", Ds.Palette.Cyan, Modifier.weight(1f).fillMaxHeight())
+                        LibraryStatTile(AppIcons.Folder, "$folderCount", "Folders", Ds.Palette.Warn, Modifier.weight(1f).fillMaxHeight())
                     }
                 }
 
                 // Updates
                 item {
                     SectionHeader(
-                        "Updates", "Stay on the newest build", Icons.Default.SystemUpdate, Ds.Palette.Cyan,
+                        "Updates", "Stay on the newest build", AppIcons.SystemUpdate, Ds.Palette.Cyan,
                         Modifier.staggeredEntrance(3)
                     )
                 }
@@ -181,7 +164,7 @@ fun SettingsScreen(
                 // Everything the app does, so a new update's changes can be seen in context
                 item {
                     SectionHeader(
-                        "All features", "Everything OffScroll can do", Icons.Default.AutoAwesome, Ds.Palette.VioletSoft,
+                        "All features", "Everything OffScroll can do", AppIcons.AutoAwesome, Ds.Palette.VioletSoft,
                         Modifier.staggeredEntrance(4)
                     )
                 }
@@ -190,7 +173,7 @@ fun SettingsScreen(
                 // The guide
                 item {
                     SectionHeader(
-                        "Player guide", "Everything works without buttons", Icons.Default.TouchApp, Ds.Palette.PinkSoft,
+                        "Player guide", "Everything works without buttons", AppIcons.TouchApp, Ds.Palette.PinkSoft,
                         Modifier.staggeredEntrance(5)
                     )
                 }
@@ -198,37 +181,37 @@ fun SettingsScreen(
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.staggeredEntrance(7)) {
                         GestureHelpCard(
-                            Icons.Default.Gesture, "Drag left or right",
+                            AppIcons.Gesture, "Drag left or right",
                             "Anywhere on the screen to seek forward or back, with a live time readout",
                             Ds.Palette.PinkSoft, 1
                         )
                         GestureHelpCard(
-                            Icons.Default.Swipe, "Swipe up or down",
+                            AppIcons.Swipe, "Swipe up or down",
                             "Go to the next or previous video",
                             Ds.Palette.VioletSoft, 2
                         )
                         GestureHelpCard(
-                            Icons.Default.TouchApp, "Tap, and double tap",
+                            AppIcons.TouchApp, "Tap, and double tap",
                             "Tap once to show the controls, tap again to hide them for full screen. Double tap anywhere to pause or play",
                             Ds.Palette.Orange, 3
                         )
                         GestureHelpCard(
-                            Icons.Default.LightMode, "Brightness",
+                            AppIcons.LightMode, "Brightness",
                             "Slide up or down along the left edge of the screen",
                             Ds.Palette.Warn, 4
                         )
                         GestureHelpCard(
-                            Icons.Default.VolumeUp, "Volume",
+                            AppIcons.VolumeUp, "Volume",
                             "Slide up or down along the right edge of the screen",
                             Ds.Palette.Cyan, 5
                         )
                         GestureHelpCard(
-                            Icons.Default.Movie, "Movie mode",
+                            AppIcons.Movie, "Movie mode",
                             "Wide videos open sideways with more controls. Double tap the left or right side to skip 10 seconds; the middle pauses or plays",
                             Ds.Palette.Good
                         )
                         GestureHelpCard(
-                            Icons.Default.Favorite, "Like",
+                            AppIcons.Favorite, "Like",
                             "Tap the heart on the right to like or unlike. A double tap never likes, so nothing is liked by accident",
                             Ds.Palette.Pink
                         )
@@ -243,13 +226,13 @@ fun SettingsScreen(
                 // Look
                 item {
                     SectionHeader(
-                        "Look", "Make it yours", Icons.Default.AutoAwesome, Ds.Palette.VioletSoft,
+                        "Look", "Make it yours", AppIcons.AutoAwesome, Ds.Palette.VioletSoft,
                         Modifier.staggeredEntrance(8)
                     )
                 }
                 item {
                     ToggleRow(
-                        icon = Icons.Default.DarkMode,
+                        icon = AppIcons.DarkMode,
                         title = "Pure black background",
                         subtitle = "Saves battery on OLED screens. Light theme is planned.",
                         checked = com.example.ui.theme.Appearance.amoled,
@@ -261,7 +244,7 @@ fun SettingsScreen(
                 // Movie mode
                 item {
                     SectionHeader(
-                        "Movie mode", "Wide videos, the cinema way", Icons.Default.Movie, Ds.Palette.Orange,
+                        "Movie mode", "Wide videos, the cinema way", AppIcons.Movie, Ds.Palette.Orange,
                         Modifier.staggeredEntrance(10)
                     )
                 }
@@ -293,7 +276,7 @@ fun SettingsScreen(
                 // Library tools
                 item {
                     SectionHeader(
-                        "Library tools", "Keep your feed tidy", Icons.Default.Tune, Ds.Palette.Good,
+                        "Library tools", "Keep your feed tidy", AppIcons.Tune, Ds.Palette.Good,
                         Modifier.staggeredEntrance(10)
                     )
                 }
@@ -303,11 +286,11 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         ToolTile(
-                            Icons.Default.Refresh, "Rescan", "Look for new videos on the phone",
+                            AppIcons.Refresh, "Rescan", "Look for new videos on the phone",
                             Ds.Palette.Cyan, { viewModel.refreshVideos() }, Modifier.weight(1f).fillMaxHeight()
                         )
                         ToolTile(
-                            Icons.Default.Delete, "Clear history", "Forget what you watched",
+                            AppIcons.Delete, "Clear history", "Forget what you watched",
                             Ds.Palette.Bad, { confirmClearHistory = true }, Modifier.weight(1f).fillMaxHeight()
                         )
                     }
@@ -316,7 +299,7 @@ fun SettingsScreen(
                 // Help: one copyable report instead of "it doesn't work"
                 item {
                     SectionHeader(
-                        "If something doesn't work", "Copy a short report", Icons.Default.BugReport, Ds.Palette.Warn,
+                        "If something doesn't work", "Copy a short report", AppIcons.BugReport, Ds.Palette.Warn,
                         Modifier.staggeredEntrance(12)
                     )
                 }
@@ -360,7 +343,7 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("settings_back_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                        Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
                     }
                     Text(
                         text = stringResource(R.string.settings_guide),

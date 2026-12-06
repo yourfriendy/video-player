@@ -1,16 +1,12 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.ui.viewmodel.startDownload
 import com.example.ui.theme.Ds
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.Sync
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -179,12 +174,12 @@ private fun UpdateBody(message: String, details: String, whatsNew: List<String> 
 @Composable
 private fun StatusBadge(state: UpdateState) {
     val (label, color, icon) = when (state) {
-        is UpdateState.Idle -> Triple("Not checked yet", UpdateMuted, Icons.Default.Schedule)
-        is UpdateState.Checking -> Triple("Checking", UpdateCyan, Icons.Default.Sync)
-        is UpdateState.UpToDate -> Triple("Up to date", Ds.Palette.Good, Icons.Default.CheckCircle)
+        is UpdateState.Idle -> Triple("Not checked yet", UpdateMuted, AppIcons.Schedule)
+        is UpdateState.Checking -> Triple("Checking", UpdateCyan, AppIcons.Sync)
+        is UpdateState.UpToDate -> Triple("Up to date", Ds.Palette.Good, AppIcons.CheckCircle)
         is UpdateState.Available, is UpdateState.Downloading, is UpdateState.ReadyToInstall ->
-            Triple("Update ready", Ds.Palette.Warn, Icons.Default.NewReleases)
-        is UpdateState.Failed -> Triple("Needs attention", UpdateWarn, Icons.Default.ErrorOutline)
+            Triple("Update ready", Ds.Palette.Warn, AppIcons.NewReleases)
+        is UpdateState.Failed -> Triple("Needs attention", UpdateWarn, AppIcons.ErrorOutline)
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -250,7 +245,7 @@ fun AppUpdateCard(viewModel: AppUpdateViewModel, modifier: Modifier = Modifier) 
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Download,
+                        imageVector = AppIcons.Download,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(24.dp)

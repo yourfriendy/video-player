@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -35,13 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -288,13 +282,13 @@ private fun MusicHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onBack, modifier = Modifier.size(48.dp).testTag("music_back_button")) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            Icon(AppIcons.ArrowBack, contentDescription = "Back", tint = Color.White)
         }
         if (!isDetail) {
             Box(
                 modifier = Modifier.size(36.dp).background(Brush.linearGradient(listOf(Ds.Palette.Orange, Ds.Palette.Pink, Ds.Palette.Violet)), CircleShape),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp)) }
+            ) { Icon(AppIcons.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp)) }
             Spacer(Modifier.width(10.dp))
         }
         Text(
@@ -303,10 +297,10 @@ private fun MusicHeader(
         )
         if (showTools) {
             IconButton(onClick = onRefresh, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.Refresh, contentDescription = "Refresh music", tint = Color(0xCCFFFFFF))
+                Icon(AppIcons.Refresh, contentDescription = "Refresh music", tint = Color(0xCCFFFFFF))
             }
             IconButton(onClick = onSearch, modifier = Modifier.size(48.dp)) {
-                Icon(if (searchOpen) Icons.Default.Close else Icons.Default.Search, contentDescription = "Search music", tint = Color.White)
+                Icon(if (searchOpen) AppIcons.Close else AppIcons.Search, contentDescription = "Search music", tint = Color.White)
             }
         }
     }
@@ -325,7 +319,7 @@ private fun MusicSearchField(query: String, onChange: (String) -> Unit) {
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Default.Search, contentDescription = null, tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
+        Icon(AppIcons.Search, contentDescription = null, tint = Ds.Palette.Muted, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(10.dp))
         Box(modifier = Modifier.weight(1f)) {
             if (query.isEmpty()) Text("Search songs, artists, albums", color = Color(0x80FFFFFF), fontSize = Ds.Type.Body)
@@ -373,8 +367,8 @@ private fun SongList(
                     }
                 }
                 Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PlayButton("Play", Icons.Default.PlayArrow, filled = true, modifier = Modifier.weight(1f)) { onPlay(0) }
-                    PlayButton("Shuffle", Icons.Default.Shuffle, filled = false, modifier = Modifier.weight(1f), onClick = onShuffle)
+                    PlayButton("Play", AppIcons.PlayArrow, filled = true, modifier = Modifier.weight(1f)) { onPlay(0) }
+                    PlayButton("Shuffle", AppIcons.Shuffle, filled = false, modifier = Modifier.weight(1f), onClick = onShuffle)
                 }
             }
         }
@@ -421,14 +415,14 @@ private fun MusicPermissionGate(onRequest: () -> Unit) {
         Box(
             modifier = Modifier.size(96.dp).background(Brush.linearGradient(listOf(Ds.Palette.Orange, Ds.Palette.Pink, Ds.Palette.Violet)), CircleShape),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp)) }
+        ) { Icon(AppIcons.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp)) }
         Spacer(Modifier.height(24.dp))
         Text("Your music, in one place", color = Color.White, fontSize = Ds.Type.TitleLarge, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
         Text(
             "OffScroll plays the music files on your phone. To list them, Android needs your OK to read audio (only music, never photos or contacts). Nothing is uploaded.",
             color = Ds.Palette.Muted, fontSize = Ds.Type.Body, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 24.dp)
         )
-        GradientButton(text = "Show my music", onClick = onRequest, modifier = Modifier.fillMaxWidth(), icon = Icons.Default.MusicNote)
+        GradientButton(text = "Show my music", onClick = onRequest, modifier = Modifier.fillMaxWidth(), icon = AppIcons.MusicNote)
     }
 }
 
@@ -439,7 +433,7 @@ private fun MusicEmptyState(title: String, text: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color(0x33FFFFFF), modifier = Modifier.size(64.dp))
+        Icon(AppIcons.MusicNote, contentDescription = null, tint = Color(0x33FFFFFF), modifier = Modifier.size(64.dp))
         Text(title, color = Color.White, fontSize = Ds.Type.Title, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
         Text(text, color = Ds.Palette.Muted, fontSize = Ds.Type.Body, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
     }

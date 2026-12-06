@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import com.example.ui.theme.Ds
@@ -37,19 +38,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -146,19 +135,19 @@ fun MetadataBottomSheet(
 
             Reveal(2) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatTile(Icons.Default.Timer, video.formattedDuration, "Duration", Violet, Modifier.weight(1f))
+                    StatTile(AppIcons.Timer, video.formattedDuration, "Duration", Violet, Modifier.weight(1f))
                     // Just the numbers in the tile ("720×1280"): the old "720 × 1280 (Portrait)" was cut off with "..."
                     // The orientation now has its own row in the Video card below, so nothing is lost.
                     val resolutionShort = if (video.width > 0 && video.height > 0) "${video.width}×${video.height}" else "Unknown"
-                    StatTile(Icons.Default.AspectRatio, resolutionShort, "Resolution", Sky, Modifier.weight(1f))
-                    StatTile(Icons.Default.DataUsage, video.formattedSize, "Size", Teal, Modifier.weight(1f))
+                    StatTile(AppIcons.AspectRatio, resolutionShort, "Resolution", Sky, Modifier.weight(1f))
+                    StatTile(AppIcons.DataUsage, video.formattedSize, "Size", Teal, Modifier.weight(1f))
                 }
             }
 
             Reveal(3) { StorageCard(video.sizeBytes) }
 
             Reveal(4) {
-                SectionCard("Video", Icons.Default.Videocam, Sky) {
+                SectionCard("Video", AppIcons.Videocam, Sky) {
                     // When the phone cannot tell the real codec we only have the file type (video/mp4), which the
                     // File card already shows as "Type", so the Codec row is left out instead of repeating it.
                     if (details.videoCodec.isNotBlank() && !details.videoCodec.equals(video.mimeType, ignoreCase = true)) {
@@ -188,13 +177,13 @@ fun MetadataBottomSheet(
             }
 
             Reveal(5) {
-                SectionCard("Audio", Icons.Default.MusicNote, Teal) {
+                SectionCard("Audio", AppIcons.MusicNote, Teal) {
                     DetailRow("Track", details.audioCodec)
                 }
             }
 
             Reveal(6) {
-                SectionCard("File", Icons.Default.Folder, Amber) {
+                SectionCard("File", AppIcons.Folder, Amber) {
                     DetailRow("Added", video.formattedDateAdded)
                     RowDivider()
                     DetailRow("Modified", formatSeconds(video.dateModifiedSec))
@@ -254,7 +243,7 @@ private fun TopBar(onDismiss: () -> Unit) {
                 .background(Color(0x22FFFFFF), CircleShape)
                 .border(1.dp, GlassBorderSubtle, CircleShape)
         ) {
-            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color(0xCCFFFFFF), modifier = Modifier.size(18.dp))
+            Icon(AppIcons.Close, contentDescription = "Close", tint = Color(0xCCFFFFFF), modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -303,7 +292,7 @@ private fun HeroCard(video: LocalVideo, folder: String, onCopy: () -> Unit) {
                 .background(Color(0x66000000), CircleShape)
                 .border(1.dp, Color(0x44FFFFFF), CircleShape)
         ) {
-            Icon(Icons.Default.ContentCopy, contentDescription = "Copy file name", tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(AppIcons.ContentCopy, contentDescription = "Copy file name", tint = Color.White, modifier = Modifier.size(18.dp))
         }
         Column(
             modifier = Modifier
@@ -330,7 +319,7 @@ private fun HeroCard(video: LocalVideo, folder: String, onCopy: () -> Unit) {
             }
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Folder, contentDescription = null, tint = Amber, modifier = Modifier.size(14.dp))
+                Icon(AppIcons.Folder, contentDescription = null, tint = Amber, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = folder,
@@ -416,7 +405,7 @@ private fun StorageCard(fileBytes: Long) {
     val animatedUsed by animateFloatAsState(phoneUsed, tween(900, easing = FastOutSlowInEasing), label = "phone_used")
     val animatedFile by animateFloatAsState(usedShare, tween(1100, easing = FastOutSlowInEasing), label = "file_share")
 
-    SectionCard("Storage", Icons.Default.Storage, Violet) {
+    SectionCard("Storage", AppIcons.Storage, Violet) {
         if (totalBytes <= 0) {
             Text(stringResource(R.string.storage_info_isn_t_available_on), color = Muted, fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
             return@SectionCard

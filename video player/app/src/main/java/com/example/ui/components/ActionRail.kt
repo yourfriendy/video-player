@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import com.example.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.Crossfade
@@ -23,14 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.VolumeMute
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -90,14 +83,14 @@ fun ActionRail(
     ) {
         FavoriteActionButton(isFavorite = video.isFavorite, onClick = onLike, modifier = Modifier.staggeredEntrance(0))
         RailButton(
-            icon = Icons.Default.PlaylistAdd,
+            icon = AppIcons.PlaylistAdd,
             description = "Add to playlist",
             testTag = "action_playlist_button",
             onClick = onOpenPlaylist,
             modifier = Modifier.staggeredEntrance(1)
         )
         RailButton(
-            icon = if (isMuted) Icons.Default.VolumeMute else Icons.Default.VolumeUp,
+            icon = if (isMuted) AppIcons.VolumeMute else AppIcons.VolumeUp,
             description = if (isMuted) "Sound is off. Tap to turn on" else "Sound is on. Tap to mute",
             testTag = "action_mute_button",
             glow = if (isMuted) Color(0xFFFBBF24) else null,
@@ -105,14 +98,14 @@ fun ActionRail(
             modifier = Modifier.staggeredEntrance(2)
         )
         RailButton(
-            icon = Icons.Default.Share,
+            icon = AppIcons.Share,
             description = "Share",
             testTag = "action_share_button",
             onClick = onShare,
             modifier = Modifier.staggeredEntrance(3)
         )
         RailButton(
-            icon = Icons.Default.Info,
+            icon = AppIcons.Info,
             description = "Video details and storage",
             testTag = "action_details_button",
             onClick = onOpenDetails,
@@ -120,7 +113,7 @@ fun ActionRail(
         )
         // Horizontal dots = this video's options; the vertical dots in the top bar are the whole app's
         RailButton(
-            icon = Icons.Default.MoreHoriz,
+            icon = AppIcons.MoreHoriz,
             description = "More for this video",
             testTag = "action_more_button",
             onClick = onOpenMore,
@@ -243,7 +236,7 @@ private fun FavoriteActionButton(
             }
         ) {
             Icon(
-                imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                imageVector = if (isFavorite) AppIcons.Favorite else AppIcons.FavoriteBorder,
                 contentDescription = if (isFavorite) "Liked. Tap to remove" else "Like this video",
                 tint = iconColor,
                 modifier = Modifier

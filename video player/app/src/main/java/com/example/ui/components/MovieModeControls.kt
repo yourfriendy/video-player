@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.AppIcons
 import kotlin.math.roundToInt
 import com.example.ui.theme.bouncyClickable
 import com.example.ui.theme.Motion
@@ -57,16 +58,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.LockOpen
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Replay10
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -92,8 +83,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.widthIn
 import androidx.media3.common.C
@@ -144,7 +133,7 @@ internal fun BoxScope.MovieSkipFlash(event: SkipEvent?) {
             modifier = Modifier.size(92.dp).background(Color(0x66000000), CircleShape).padding(top = 18.dp)
         ) {
             Icon(
-                imageVector = if (forward) Icons.Default.Forward10 else Icons.Default.Replay10,
+                imageVector = if (forward) AppIcons.Forward10 else AppIcons.Replay10,
                 contentDescription = if (forward) "Forward 10 seconds" else "Back 10 seconds",
                 tint = Color.White,
                 modifier = Modifier.size(40.dp)
@@ -244,7 +233,7 @@ internal fun MovieModeOverlay(
                 modifier = Modifier.align(Alignment.CenterStart).padding(start = 24.dp)
             ) {
                 RoundGlassButton(
-                    icon = Icons.Default.Lock, description = "Unlock controls",
+                    icon = AppIcons.Lock, description = "Unlock controls",
                     onClick = { onToggleLock() }, size = 56
                 )
             }
@@ -294,12 +283,12 @@ internal fun MovieModeOverlay(
                     horizontalArrangement = Arrangement.spacedBy(36.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    RoundGlassButton(Icons.Default.Replay10, "Back 10 seconds", {
+                    RoundGlassButton(AppIcons.Replay10, "Back 10 seconds", {
                         onInteraction()
                         onSeekRatio(skipTarget(progressMsProvider(), -MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
                     }, size = 52)
                     PlayPauseButton(isPlaying = isPlaying, onClick = { onInteraction(); onTogglePlay() })
-                    RoundGlassButton(Icons.Default.Forward10, "Forward 10 seconds", {
+                    RoundGlassButton(AppIcons.Forward10, "Forward 10 seconds", {
                         onInteraction()
                         onSeekRatio(skipTarget(progressMsProvider(), MOVIE_SKIP_MS, durationMs).toFloat() / durationMs.coerceAtLeast(1L))
                     }, size = 52)
@@ -348,7 +337,7 @@ private fun MovieTopBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        RoundGlassButton(Icons.AutoMirrored.Filled.ArrowBack, "Leave movie mode", onExit, size = 44)
+        RoundGlassButton(AppIcons.ArrowBack, "Leave movie mode", onExit, size = 44)
         Text(
             text = title,
             color = Color.White,
@@ -362,7 +351,7 @@ private fun MovieTopBar(
         TracksButton(player = player, onInteraction = onInteraction)
         PillButton(label = fit.label, onClick = onCycleFit)
         PillButton(label = speedLabel(speed), onClick = onCycleSpeed)
-        RoundGlassButton(Icons.Default.LockOpen, "Lock controls", onToggleLock, size = 44)
+        RoundGlassButton(AppIcons.LockOpen, "Lock controls", onToggleLock, size = 44)
     }
 }
 
@@ -484,7 +473,7 @@ private fun SubtitleToggleButton(player: ExoPlayer, onInteraction: () -> Unit) {
         onDispose { player.removeListener(listener) }
     }
     RoundGlassButton(
-        if (off) Icons.Default.SubtitlesOff else Icons.Default.Subtitles,
+        if (off) AppIcons.SubtitlesOff else AppIcons.Subtitles,
         if (off) "Turn subtitles on" else "Turn subtitles off",
         {
             onInteraction()
@@ -516,7 +505,7 @@ private fun TracksButton(player: ExoPlayer, onInteraction: () -> Unit) {
         if (uri != null) addSubtitleFile(player, uri)
     }
     Box {
-        RoundGlassButton(Icons.Default.Language, "Language and subtitles", { onInteraction(); open = true }, size = 44)
+        RoundGlassButton(AppIcons.Language, "Language and subtitles", { onInteraction(); open = true }, size = 44)
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
@@ -528,13 +517,13 @@ private fun TracksButton(player: ExoPlayer, onInteraction: () -> Unit) {
             modifier = Modifier.widthIn(min = 220.dp)
         ) {
             if (audio.size > 1) {
-                MenuHeader("Language", Icons.Default.Language)
+                MenuHeader("Language", AppIcons.Language)
                 audio.forEachIndexed { i, group ->
                     TrackRow(group.label(i), group.isSelected) { selectTrack(player, group); open = false }
                 }
             }
             if (audio.size > 1) MenuDivider()
-            MenuHeader("Subtitles", Icons.Default.Subtitles)
+            MenuHeader("Subtitles", AppIcons.Subtitles)
             TrackRow("Off", text.none { it.isSelected }) {
                 player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
                     .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
@@ -545,7 +534,7 @@ private fun TracksButton(player: ExoPlayer, onInteraction: () -> Unit) {
             }
             MenuDivider()
             DropdownMenuItem(
-                leadingIcon = { Icon(Icons.Default.Add, null, tint = Ds.Palette.Cyan, modifier = Modifier.size(20.dp)) },
+                leadingIcon = { Icon(AppIcons.Add, null, tint = Ds.Palette.Cyan, modifier = Modifier.size(20.dp)) },
                 text = { Text("Add subtitle file", color = Ds.Palette.Cyan, fontSize = Ds.Type.Body, fontWeight = FontWeight.SemiBold) },
                 onClick = { open = false; picker.launch(arrayOf("*/*")) }
             )
@@ -579,7 +568,7 @@ private fun TrackRow(label: String, selected: Boolean, onClick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        if (selected) Icon(Icons.Default.Check, null, tint = Ds.Palette.PinkSoft, modifier = Modifier.size(18.dp))
+        if (selected) Icon(AppIcons.Check, null, tint = Ds.Palette.PinkSoft, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -690,7 +679,7 @@ private fun PlayPauseButton(isPlaying: Boolean, onClick: () -> Unit) {
             label = "play_pause_icon"
         ) { playing ->
             Icon(
-                imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                imageVector = if (playing) AppIcons.Pause else AppIcons.PlayArrow,
                 contentDescription = if (playing) "Pause" else "Play",
                 tint = Color.White,
                 modifier = Modifier.size(42.dp)
