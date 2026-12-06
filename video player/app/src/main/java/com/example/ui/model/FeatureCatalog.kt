@@ -47,7 +47,7 @@ object FeatureCatalog {
                 FeatureItem("Landscape player", "Wide videos open in their own full-screen player."),
                 FeatureItem("Skip 10 seconds", "Jump back or forward with one tap."),
                 FeatureItem("Speed and screen fit", "Change speed, and switch between fit, stretch and zoom."),
-                FeatureItem("Audio and subtitles", "Pick the audio track and subtitles you want."),
+                FeatureItem("Audio and subtitles", "Pick the audio language and subtitles, or add your own .srt, .vtt or .ass file."),
                 FeatureItem("Controls lock", "Lock the screen so a stray touch can't interrupt."),
                 FeatureItem("Starts by itself", "Opens automatically for wide videos of 5 minutes or more. Change it in Settings.")
             )

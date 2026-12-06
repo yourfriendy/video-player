@@ -64,7 +64,9 @@ import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay10
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -88,7 +90,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.widthIn
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
@@ -348,6 +358,7 @@ private fun MovieTopBar(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
+        SubtitleToggleButton(player = player, onInteraction = onInteraction)
         TracksButton(player = player, onInteraction = onInteraction)
         PillButton(label = fit.label, onClick = onCycleFit)
         PillButton(label = speedLabel(speed), onClick = onCycleSpeed)
@@ -457,7 +468,35 @@ private fun CinemaSeekBar(
     }
 }
 
-/** Audio and subtitle choices; only shown when the file has more than one audio track or any subtitles. */
+/** Turns the subtitles on or off with one tap. */
+@Composable
+private fun SubtitleToggleButton(player: ExoPlayer, onInteraction: () -> Unit) {
+    var off by remember(player) {
+        mutableStateOf(C.TRACK_TYPE_TEXT in player.trackSelectionParameters.disabledTrackTypes)
+    }
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onTrackSelectionParametersChanged(parameters: androidx.media3.common.TrackSelectionParameters) {
+                off = C.TRACK_TYPE_TEXT in parameters.disabledTrackTypes
+            }
+        }
+        player.addListener(listener)
+        onDispose { player.removeListener(listener) }
+    }
+    RoundGlassButton(
+        if (off) Icons.Default.SubtitlesOff else Icons.Default.Subtitles,
+        if (off) "Turn subtitles on" else "Turn subtitles off",
+        {
+            onInteraction()
+            player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, !off).build()
+        },
+        size = 44,
+        active = !off
+    )
+}
+
+/** Language and subtitle picker: audio languages, subtitle tracks and adding a subtitle file. */
 @Composable
 private fun TracksButton(player: ExoPlayer, onInteraction: () -> Unit) {
     var tracks by remember(player) { mutableStateOf(player.currentTracks) }
@@ -472,46 +511,115 @@ private fun TracksButton(player: ExoPlayer, onInteraction: () -> Unit) {
     }
     val audio = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO && it.isSupported }
     val text = tracks.groups.filter { it.type == C.TRACK_TYPE_TEXT && it.isSupported }
-    if (audio.size <= 1 && text.isEmpty()) return
-
     var open by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) addSubtitleFile(player, uri)
+    }
     Box {
-        RoundGlassButton(Icons.Default.Subtitles, "Audio and subtitles", { onInteraction(); open = true }, size = 44)
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        RoundGlassButton(Icons.Default.Language, "Language and subtitles", { onInteraction(); open = true }, size = 44)
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            shape = RoundedCornerShape(Ds.Radius.Xl),
+            containerColor = Color(0xF2141420),
+            tonalElevation = 0.dp,
+            shadowElevation = 18.dp,
+            border = BorderStroke(1.dp, Brush.verticalGradient(listOf(Color(0x40FFFFFF), Color(0x10FFFFFF)))),
+            modifier = Modifier.widthIn(min = 220.dp)
+        ) {
             if (audio.size > 1) {
-                MenuHeader("Audio")
+                MenuHeader("Language", Icons.Default.Language)
                 audio.forEachIndexed { i, group ->
-                    DropdownMenuItem(
-                        text = { Text((if (group.isSelected) "✓ " else "") + group.label(i)) },
-                        onClick = { selectTrack(player, group); open = false }
-                    )
+                    TrackRow(group.label(i), group.isSelected) { selectTrack(player, group); open = false }
                 }
             }
-            if (text.isNotEmpty()) {
-                MenuHeader("Subtitles")
-                DropdownMenuItem(
-                    text = { Text((if (text.none { it.isSelected }) "✓ " else "") + "Off") },
-                    onClick = {
-                        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-                            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
-                        open = false
-                    }
-                )
-                text.forEachIndexed { i, group ->
-                    DropdownMenuItem(
-                        text = { Text((if (group.isSelected) "✓ " else "") + group.label(i)) },
-                        onClick = { selectTrack(player, group); open = false }
-                    )
-                }
+            if (audio.size > 1) MenuDivider()
+            MenuHeader("Subtitles", Icons.Default.Subtitles)
+            TrackRow("Off", text.none { it.isSelected }) {
+                player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+                open = false
             }
+            text.forEachIndexed { i, group ->
+                TrackRow(group.label(i), group.isSelected) { selectTrack(player, group); open = false }
+            }
+            MenuDivider()
+            DropdownMenuItem(
+                leadingIcon = { Icon(Icons.Default.Add, null, tint = Ds.Palette.Cyan, modifier = Modifier.size(20.dp)) },
+                text = { Text("Add subtitle file", color = Ds.Palette.Cyan, fontSize = Ds.Type.Body, fontWeight = FontWeight.SemiBold) },
+                onClick = { open = false; picker.launch(arrayOf("*/*")) }
+            )
         }
     }
 }
 
+/** One choice in the menu: the chosen one glows in the sunset colours with a check. */
 @Composable
-private fun MenuHeader(text: String) {
-    Text(text.uppercase(), color = Ds.Palette.Muted, fontSize = Ds.Type.Caption, fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+private fun TrackRow(label: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .clip(RoundedCornerShape(Ds.Radius.Md))
+            .then(
+                if (selected) Modifier.background(Brush.horizontalGradient(listOf(Ds.Palette.Pink.copy(alpha = 0.28f), Ds.Palette.Violet.copy(alpha = 0.28f))))
+                else Modifier
+            )
+            .bouncyClickable(pressedScale = 0.97f, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            label,
+            color = if (selected) Color.White else Ds.Palette.SoftText,
+            fontSize = Ds.Type.Body,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        if (selected) Icon(Icons.Default.Check, null, tint = Ds.Palette.PinkSoft, modifier = Modifier.size(18.dp))
+    }
+}
+
+@Composable
+private fun MenuDivider() {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).height(1.dp).background(Color(0x1FFFFFFF)))
+}
+
+/** Adds an .srt/.vtt/.ass file to the playing item, keeps the position and turns it on. */
+private fun addSubtitleFile(player: ExoPlayer, uri: android.net.Uri) {
+    val item = player.currentMediaItem ?: return
+    val name = uri.lastPathSegment?.lowercase().orEmpty()
+    val mime = when {
+        name.endsWith(".vtt") -> MimeTypes.TEXT_VTT
+        name.endsWith(".ass") || name.endsWith(".ssa") -> MimeTypes.TEXT_SSA
+        else -> MimeTypes.APPLICATION_SUBRIP
+    }
+    val sub = MediaItem.SubtitleConfiguration.Builder(uri)
+        .setMimeType(mime)
+        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+        .setLabel(name.substringAfterLast('/').substringAfterLast(':').ifBlank { "Subtitles" })
+        .build()
+    val pos = player.currentPosition
+    val index = player.currentMediaItemIndex
+    player.replaceMediaItem(index, item.buildUpon().setSubtitleConfigurations(listOf(sub)).build())
+    player.seekTo(index, pos)
+    player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+        .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false).build()
+}
+
+@Composable
+private fun MenuHeader(text: String, icon: ImageVector) {
+    Row(
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Icon(icon, null, tint = Ds.Palette.VioletSoft, modifier = Modifier.size(14.dp))
+        Text(text.uppercase(), color = Ds.Palette.Muted, fontSize = Ds.Type.Caption, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    }
 }
 
 private fun Tracks.Group.label(index: Int): String {
@@ -536,18 +644,27 @@ private fun RoundGlassButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     size: Int = 48,
-    iconSize: Int = 24
+    iconSize: Int = 24,
+    active: Boolean = false
 ) {
+    val sunset = Brush.linearGradient(listOf(Ds.Palette.Pink.copy(alpha = 0.85f), Ds.Palette.Violet.copy(alpha = 0.85f)))
     Box(
         modifier = modifier
             .size(size.dp)
+            .then(if (active) Modifier.shadow(10.dp, CircleShape, ambientColor = Ds.Palette.Pink, spotColor = Ds.Palette.Violet) else Modifier)
             .clip(CircleShape)
-            .background(Color(0x59000000))
+            .background(if (active) sunset else Brush.linearGradient(listOf(Color(0x59000000), Color(0x59000000))))
             .border(1.dp, Brush.verticalGradient(listOf(Color(0x66FFFFFF), Color(0x14FFFFFF))), CircleShape)
             .bouncyClickable(pressedScale = 0.88f, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(iconSize.dp))
+        AnimatedContent(
+            targetState = icon,
+            transitionSpec = { (fadeIn(tween(160)) + scaleIn(tween(160), 0.6f)) togetherWith (fadeOut(tween(100)) + scaleOut(tween(100), 0.6f)) },
+            label = "glass_icon"
+        ) { shown ->
+            Icon(shown, contentDescription = description, tint = Color.White, modifier = Modifier.size(iconSize.dp))
+        }
     }
 }
 
