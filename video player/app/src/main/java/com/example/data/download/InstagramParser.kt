@@ -598,6 +598,56 @@ object InstagramParser {
         null
     }
 
+    /** What a post lookup (`media/<id>/info`) offers for saving: a video address, or the pictures. */
+    data class PostMedia(val videoUrl: String?, val photoUrls: List<String>, val caption: String?, val username: String?)
+
+    /** Instagram's short code is its numeric media id written in a 64-letter alphabet. */
+    fun mediaIdFromShortcode(code: String): String? {
+        val alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+        var n = java.math.BigInteger.ZERO
+        for (c in code) {
+            val i = alphabet.indexOf(c)
+            if (i < 0) return null
+            n = n.multiply(java.math.BigInteger.valueOf(64)).add(java.math.BigInteger.valueOf(i.toLong()))
+        }
+        return n.toString()
+    }
+
+    /** Reads a post lookup reply: a single video, a single picture, or every picture of a carousel. */
+    fun parsePostMedia(json: String): PostMedia? = try {
+        val item = org.json.JSONObject(json).optJSONArray("items")?.optJSONObject(0)
+        if (item == null) null else {
+            fun best(o: org.json.JSONObject, versions: String, key: String): String? {
+                val arr = o.optJSONArray(versions) ?: return null
+                var bestUrl: String? = null
+                var bestWidth = -1
+                for (i in 0 until arr.length()) {
+                    val v = arr.optJSONObject(i) ?: continue
+                    val url = if (key.isEmpty()) text(v, "url") else text(v, "url")
+                    val w = v.optInt("width", 0)
+                    if (url.startsWith("http") && w >= bestWidth) { bestUrl = url; bestWidth = w }
+                }
+                return bestUrl
+            }
+            fun picture(o: org.json.JSONObject): String? =
+                o.optJSONObject("image_versions2")?.let { best(it, "candidates", "") }
+            val caption = item.optJSONObject("caption")?.let { text(it, "text") }?.takeIf { it.isNotBlank() }
+            val user = item.optJSONObject("user")?.let { text(it, "username") }?.takeIf { it.isNotBlank() }
+            val carousel = item.optJSONArray("carousel_media")
+            val video = best(item, "video_versions", "")
+            when {
+                carousel != null && carousel.length() > 0 -> {
+                    val pics = (0 until carousel.length()).mapNotNull { carousel.optJSONObject(it)?.let(::picture) }
+                    PostMedia(null, pics, caption, user)
+                }
+                video != null -> PostMedia(video, emptyList(), caption, user)
+                else -> PostMedia(null, listOfNotNull(picture(item)), caption, user)
+            }
+        }
+    } catch (e: Exception) {
+        null
+    }
+
     /** Fills a list entry in with what the full lookup found. */
     fun mergeResolved(old: StoryItem, full: StoryItem): StoryItem = old.copy(
         isVideo = full.isVideo || old.isVideo,

@@ -489,4 +489,21 @@ class InstagramParserTest {
     fun noPictureMeansEmptyList() {
         assertTrue(InstagramParser.extractImageUrls("<html>nothing here</html>").isEmpty())
     }
+
+    @Test
+    fun shortcodeBecomesMediaId() {
+        assertEquals("1", InstagramParser.mediaIdFromShortcode("B"))
+        assertEquals("64", InstagramParser.mediaIdFromShortcode("BA"))
+        assertEquals(null, InstagramParser.mediaIdFromShortcode("a!b"))
+    }
+
+    @Test
+    fun readsEveryPictureOfACarouselLookup() {
+        val json = """{"items":[{"user":{"username":"someone"},"caption":{"text":"hi"},"carousel_media":[
+            {"image_versions2":{"candidates":[{"url":"https://c/1big.jpg","width":1080},{"url":"https://c/1small.jpg","width":320}]}},
+            {"image_versions2":{"candidates":[{"url":"https://c/2.jpg","width":1080}]}}]}]}"""
+        val m = InstagramParser.parsePostMedia(json)!!
+        assertEquals(listOf("https://c/1big.jpg", "https://c/2.jpg"), m.photoUrls)
+        assertEquals("someone", m.username)
+    }
 }

@@ -327,6 +327,16 @@ class InstagramStoryService(
         return if (code in 200..299) InstagramParser.parseMediaInfo(text) else null
     }
 
+    /** What can be saved from one post (video, or all pictures), looked up with the signed-in session. */
+    suspend fun postMedia(id: String): InstagramParser.PostMedia? {
+        val (code, text) = try {
+            rawRequest("$MOBILE_BASE/api/v1/media/${enc(id)}/info/", "GET", mapOf("Accept" to "*/*", "X-IG-App-ID" to IG_APP_ID), null)
+        } catch (e: DownloadException) {
+            return null
+        }
+        return if (code in 200..299) InstagramParser.parsePostMedia(text) else null
+    }
+
     /** The highlights shown on a profile (cover + title). Not essential, so failures just give an empty list. */
     suspend fun highlights(userId: String): List<InstagramParser.HighlightInfo> {
         val (code, text) = try {

@@ -125,9 +125,21 @@ class InstagramDownloader(private val context: Context) {
                     code, photos.first(), InstagramParser.extractTitle(page), InstagramParser.extractUsername(page), photos
                 )
             }
+            // The public pages gave nothing (photo posts usually need a login): use the signed-in session.
+            if (InstagramStoryService.isSignedIn()) {
+                val media = InstagramParser.mediaIdFromShortcode(code)?.let { stories.postMedia(it) }
+                if (media != null) {
+                    if (media.photoUrls.isNotEmpty()) {
+                        return@withContext ResolvedReel(code, media.photoUrls.first(), media.caption, media.username, media.photoUrls)
+                    }
+                    media.videoUrl?.let { return@withContext ResolvedReel(code, it, media.caption, media.username) }
+                }
+            }
             throw DownloadException(
-                if (sawLoginWall) {
-                    "Instagram asked for a login, so this reel can't be fetched. Only public reels work."
+                if (sawLoginWall && !InstagramStoryService.isSignedIn()) {
+                    "Instagram asked for a login. Sign in to Instagram in the app to download posts and photos."
+                } else if (sawLoginWall) {
+                    "Instagram wouldn't give this post even with your account. It may be private or removed."
                 } else {
                     "Couldn't find a video at this link. It may be private, removed, or Instagram blocked the request."
                 }
