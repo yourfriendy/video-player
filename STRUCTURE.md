@@ -221,3 +221,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 ### Added 2026-12-06
 - `.github/workflows/promote-release.yml` — Run this by hand (Actions tab > "Promote pre-release to release" > Run workflow).
 - `video player/app/src/test/java/com/example/ui/components/MovieLayoutTimingTest.kt` — Tests for the movie mode layout and control timing.
+
+### Added 2026-12-06 (replace every "describe me")
+- `video player/app/src/main/java/com/example/ui/components/SheetKit.kt` — Shared look of the two bottom sheets: header, section titles, choice chips and action cards.

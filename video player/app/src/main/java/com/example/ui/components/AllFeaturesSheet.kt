@@ -131,110 +131,34 @@ fun AllFeaturesSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .sheetGlow()
                 .padding(horizontal = 20.dp, vertical = 6.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            // Header
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(R.string.all_features_controls),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = stringResource(R.string.everything_in_one_place_settings_saved),
-                        fontSize = 12.sp,
-                        color = Color(0xFF94A3B8)
-                    )
-                }
+            SheetHeader(
+                title = stringResource(R.string.all_features_controls),
+                subtitle = stringResource(R.string.everything_in_one_place_settings_saved),
+                onClose = onDismiss,
+                closeTag = "close_features_sheet_button"
+            )
 
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.testTag("close_features_sheet_button")
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close",
-                        tint = Color(0xFF94A3B8)
-                    )
-                }
-            }
+            SheetGap(20)
 
-            Spacer(modifier = Modifier.height(18.dp))
+            // Highlighted action: floating window (picture in picture)
+            SheetActionCard(
+                icon = Icons.Default.PictureInPictureAlt,
+                title = stringResource(R.string.system_pop_up_player),
+                subtitle = stringResource(R.string.float_video_on_home_screen_over),
+                tint = Ds.Palette.Violet,
+                hero = true,
+                onClick = { onDismiss(); onEnterPiP() },
+                modifier = Modifier.testTag("feature_enter_pip_button")
+            )
 
-            // Highlighted Action: Native System Pop-up (PiP)
-            Surface(
-                onClick = {
-                    onDismiss()
-                    onEnterPiP()
-                },
-                shape = RoundedCornerShape(16.dp),
-                color = Color(0x337C3AED),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .border(1.5.dp, Color(0xFF8B5CF6), RoundedCornerShape(16.dp))
-                    .testTag("feature_enter_pip_button")
-            ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(Color(0xFF7C3AED), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PictureInPictureAlt,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = stringResource(R.string.system_pop_up_player),
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White,
-                                fontSize = 16.sp
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(R.string.pip),
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFFC4B5FD),
-                                modifier = Modifier
-                                    .background(Color(0x337C3AED), RoundedCornerShape(4.dp))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = stringResource(R.string.float_video_on_home_screen_over),
-                            fontSize = 12.sp,
-                            color = Color(0xFFCBD5E1)
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-            HorizontalDivider(color = GlassBorderSubtle)
-            Spacer(modifier = Modifier.height(14.dp))
-
+            SheetGap(24)
             // Quick Toggle Row: Grid View, Mute, Loop, Shuffle
             SectionHeader(Icons.Default.Tune, stringResource(R.string.quick_toggles), Color(0xFF38BDF8))
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -277,7 +201,7 @@ fun AllFeaturesSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            SheetGap(24)
 
             // Playback Speed
             SectionHeader(Icons.Default.Speed, stringResource(R.string.playback_speed), Color(0xFFA78BFA))
@@ -288,32 +212,18 @@ fun AllFeaturesSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 speeds.forEach { speed ->
-                    val isSelected = kotlin.math.abs(playbackSpeed - speed) < 0.01f
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isSelected) Color(0xFF7C3AED) else GlassBackground)
-                            .border(
-                                1.dp,
-                                if (isSelected) Color(0xFFC4B5FD) else GlassBorder,
-                                RoundedCornerShape(12.dp)
-                            )
-                            .clickable { onSelectSpeed(speed) }
-                            .padding(vertical = 9.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "${speed}x",
-                            fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) Color.White else Color(0xFFCBD5E1)
-                        )
-                    }
+                    ChoiceChip(
+                        label = "${speed}x",
+                        selected = kotlin.math.abs(playbackSpeed - speed) < 0.01f,
+                        tint = Ds.Palette.Violet,
+                        onClick = { onSelectSpeed(speed) },
+                        modifier = Modifier.weight(1f),
+                        hPad = 2
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            SheetGap(24)
 
             // Aspect Ratio / Display Mode
             SectionHeader(Icons.Default.AspectRatio, stringResource(R.string.screen_fit_aspect_ratio), Color(0xFF38BDF8))
@@ -324,32 +234,18 @@ fun AllFeaturesSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 displayModes.forEach { mode ->
-                    val isSelected = displayMode == mode
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isSelected) Color(0xFF0284C7) else GlassBackground)
-                            .border(
-                                1.dp,
-                                if (isSelected) Color(0xFF7DD3FC) else GlassBorder,
-                                RoundedCornerShape(12.dp)
-                            )
-                            .clickable { onSelectDisplayMode(mode) }
-                            .padding(vertical = 10.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = mode.label,
-                            fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) Color.White else Color(0xFFCBD5E1)
-                        )
-                    }
+                    ChoiceChip(
+                        label = mode.label,
+                        selected = displayMode == mode,
+                        tint = Color(0xFF0EA5E9),
+                        onClick = { onSelectDisplayMode(mode) },
+                        modifier = Modifier.weight(1f),
+                        hPad = 4
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            SheetGap(24)
 
             // Sort Videos
             SectionHeader(Icons.Default.Sort, stringResource(R.string.sort_feed), Color(0xFFF59E0B))
@@ -361,30 +257,17 @@ fun AllFeaturesSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SortOption.values().forEach { sort ->
-                    val isSelected = selectedSort == sort && !isShuffleMode
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isSelected) Color(0xFFD97706) else GlassBackground)
-                            .border(
-                                1.dp,
-                                if (isSelected) Color(0xFFFDE68A) else GlassBorder,
-                                RoundedCornerShape(8.dp)
-                            )
-                            .clickable { onSelectSort(sort) }
-                            .padding(horizontal = 12.dp, vertical = 7.dp)
-                    ) {
-                        Text(
-                            text = sort.displayName,
-                            fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) Color.White else Color(0xFFCBD5E1)
-                        )
-                    }
+                    ChoiceChip(
+                        label = sort.displayName,
+                        selected = selectedSort == sort && !isShuffleMode,
+                        tint = Color(0xFFF59E0B),
+                        onClick = { onSelectSort(sort) },
+                        corner = 12
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            SheetGap(24)
             HorizontalDivider(color = GlassBorderSubtle)
             Spacer(modifier = Modifier.height(14.dp))
 
@@ -495,19 +378,7 @@ fun AllFeaturesSheet(
 /** One header style for every group in the sheet: a tinted icon and a bold title, so the groups read as equals. */
 @Composable
 private fun SectionHeader(icon: ImageVector, title: String, tint: Color) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = title,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.White
-        )
-    }
+    SheetSection(icon, title, tint)
 }
 
 @Composable
@@ -519,34 +390,43 @@ private fun FeatureToggleButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val shape = RoundedCornerShape(16.dp)
+    val border by androidx.compose.animation.animateColorAsState(if (isActive) activeColor else Color(0x24FFFFFF), androidx.compose.animation.core.tween(220), label = "toggle_border")
+    val fillA by androidx.compose.animation.animateColorAsState(if (isActive) activeColor.copy(alpha = 0.34f) else Color(0x14FFFFFF), androidx.compose.animation.core.tween(220), label = "toggle_fill_a")
+    val fillB by androidx.compose.animation.animateColorAsState(if (isActive) activeColor.copy(alpha = 0.10f) else Color(0x0AFFFFFF), androidx.compose.animation.core.tween(220), label = "toggle_fill_b")
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (isActive) activeColor.copy(alpha = 0.22f) else GlassBackground)
-            .border(
-                1.dp,
-                if (isActive) activeColor else GlassBorder,
-                RoundedCornerShape(12.dp)
-            )
-            .clickable { onClick() }
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(fillA, fillB)))
+            .border(1.dp, border, shape)
+            .bouncyClickable(pressedScale = 0.94f, onClick = onClick)
+            .padding(vertical = 14.dp, horizontal = 4.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (isActive) activeColor else Color(0xFFCBD5E1),
-                modifier = Modifier.size(20.dp)
-            )
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(if (isActive) activeColor.copy(alpha = 0.28f) else Color(0x14FFFFFF)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (isActive) activeColor else Ds.Palette.SoftText,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
             Text(
                 text = title,
-                fontSize = 11.sp,
+                fontSize = Ds.Type.Caption,
                 fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
-                color = if (isActive) Color.White else Color(0xFF94A3B8)
+                color = if (isActive) Color.White else Ds.Palette.Muted,
+                maxLines = 1
             )
         }
     }
