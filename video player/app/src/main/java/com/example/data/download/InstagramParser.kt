@@ -48,6 +48,34 @@ object InstagramParser {
         return null
     }
 
+    /**
+     * Picture addresses of a photo post (all slides of a carousel, in order), read from the embed page's
+     * JSON first and then from the link-preview tag. Empty when the page has no picture.
+     */
+    fun extractImageUrls(html: String): List<String> {
+        val found = LinkedHashMap<String, String>()
+        var from = 0
+        while (true) {
+            val k = html.indexOf("display_url", from)
+            if (k < 0) break
+            scanForUrl(html.substring(k, minOf(html.length, k + 2500)), "display_url")?.let { found.putIfAbsent(imageKey(it), it) }
+            from = k + "display_url".length
+        }
+        if (found.isEmpty()) {
+            metaContent(html, "og:image")?.let { if (it.startsWith("http")) found.putIfAbsent(imageKey(it), it) }
+        }
+        if (found.isEmpty()) {
+            Regex("""<img[^>]*class="[^"]*EmbeddedMediaImage[^"]*"[^>]*\ssrc="([^"]+)"""").find(html)?.groupValues?.get(1)?.let {
+                val decoded = decodeHtml(it)
+                if (decoded.startsWith("http")) found.putIfAbsent(imageKey(decoded), decoded)
+            }
+        }
+        return found.values.toList()
+    }
+
+    /** The same picture appears with different sizes/tokens; the file name tells them apart. */
+    private fun imageKey(url: String): String = url.substringBefore('?').substringAfterLast('/')
+
     /** Username of the account that posted the reel, read from the public page. */
     fun extractUsername(html: String): String? {
         val patterns = listOf(

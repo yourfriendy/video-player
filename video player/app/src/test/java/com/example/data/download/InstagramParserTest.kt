@@ -466,4 +466,27 @@ class InstagramParserTest {
         assertNull(item.repostNote)
         assertNull(item.repostedAtSec)
     }
+
+    // ---- Photo posts ----
+
+    @Test
+    fun findsEveryPictureOfACarouselOnce() {
+        val html = """{"display_url":"https:\/\/cdn.example.com\/a\/one.jpg?x=1","a":1,
+            "display_url":"https:\/\/cdn.example.com\/a\/two.jpg?x=2","display_url":"https:\/\/cdn.example.com\/b\/one.jpg?x=3"}"""
+        assertEquals(
+            listOf("https://cdn.example.com/a/one.jpg?x=1", "https://cdn.example.com/a/two.jpg?x=2"),
+            InstagramParser.extractImageUrls(html)
+        )
+    }
+
+    @Test
+    fun fallsBackToThePreviewImage() {
+        val html = """<meta property="og:image" content="https://cdn.example.com/p.jpg?a=1&amp;b=2">"""
+        assertEquals(listOf("https://cdn.example.com/p.jpg?a=1&b=2"), InstagramParser.extractImageUrls(html))
+    }
+
+    @Test
+    fun noPictureMeansEmptyList() {
+        assertTrue(InstagramParser.extractImageUrls("<html>nothing here</html>").isEmpty())
+    }
 }

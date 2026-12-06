@@ -26,7 +26,17 @@ class VerificationRequiredException(message: String) : DownloadException(message
 /** The account was found but really has nothing to show. */
 class NoStoriesException(message: String) : DownloadException(message)
 
-data class ResolvedReel(val shortcode: String, val videoUrl: String, val title: String?, val username: String? = null)
+data class ResolvedReel(
+    val shortcode: String,
+    val videoUrl: String,
+    val title: String?,
+    val username: String? = null,
+    /** Set for a photo post: every picture (a carousel has several). Then [videoUrl] is the first picture. */
+    val photoUrls: List<String> = emptyList()
+) {
+    val isPhoto: Boolean get() = photoUrls.isNotEmpty()
+    val kindLabel: String get() = if (isPhoto) "Instagram photo" else "Instagram reel"
+}
 
 /**
  * Downloads PUBLIC Instagram reels into the phone's Movies/OffScroll folder.
@@ -87,7 +97,7 @@ class InstagramDownloader(private val context: Context) {
             if (InstagramParser.isShareLink(url)) url = finalUrlAfterRedirects(url)
 
             val code = InstagramParser.findShortcode(url)
-                ?: throw DownloadException("That doesn't look like an Instagram reel link.")
+                ?: throw DownloadException("That doesn't look like an Instagram reel or post link.")
 
             val attempts = listOf(
                 "https://www.instagram.com/reel/$code/embed/captioned/" to DESKTOP_UA,
@@ -95,19 +105,31 @@ class InstagramDownloader(private val context: Context) {
                 "https://www.instagram.com/reel/$code/" to CRAWLER_UA
             )
             var sawLoginWall = false
+            var photos: List<String> = emptyList()
+            var photoPage: String? = null
             for ((pageUrl, userAgent) in attempts) {
                 coroutineContext.ensureActive()
                 val html = fetchText(pageUrl, userAgent) ?: continue
                 InstagramParser.extractVideoUrl(html)?.let { video ->
                     return@withContext ResolvedReel(code, video, InstagramParser.extractTitle(html), InstagramParser.extractUsername(html))
                 }
+                if (photos.isEmpty() && !InstagramParser.looksLikeLoginWall(html)) {
+                    val found = InstagramParser.extractImageUrls(html)
+                    if (found.isNotEmpty()) { photos = found; photoPage = html }
+                }
                 if (InstagramParser.looksLikeLoginWall(html)) sawLoginWall = true
+            }
+            if (photos.isNotEmpty()) {
+                val page = photoPage.orEmpty()
+                return@withContext ResolvedReel(
+                    code, photos.first(), InstagramParser.extractTitle(page), InstagramParser.extractUsername(page), photos
+                )
             }
             throw DownloadException(
                 if (sawLoginWall) {
                     "Instagram asked for a login, so this reel can't be fetched. Only public reels work."
                 } else {
-                    "Couldn't find a video at this link. It may be private, removed, a photo post, or Instagram blocked the request."
+                    "Couldn't find a video at this link. It may be private, removed, or Instagram blocked the request."
                 }
             )
         } catch (e: IOException) {
@@ -119,8 +141,19 @@ class InstagramDownloader(private val context: Context) {
      * Streams the video into Movies/OffScroll. [onProgress] gets 0..1, or -1 when the size is unknown.
      * Returns the Uri of the saved file.
      */
-    suspend fun download(reel: ResolvedReel, onProgress: (Float) -> Unit): Uri =
-        downloadMedia(reel.videoUrl, reel.username ?: "instagram", isVideo = true, onProgress = onProgress)
+    suspend fun download(reel: ResolvedReel, onProgress: (Float) -> Unit): Uri {
+        if (!reel.isPhoto) return downloadMedia(reel.videoUrl, reel.username ?: "instagram", isVideo = true, onProgress = onProgress)
+        // Photo post: save every picture; the Uri of the first one is what the screen opens.
+        val total = reel.photoUrls.size
+        var first: Uri? = null
+        reel.photoUrls.forEachIndexed { index, url ->
+            val saved = downloadMedia(url, reel.username ?: "instagram", isVideo = false) { p ->
+                onProgress(if (p < 0f) -1f else (index + p) / total)
+            }
+            if (first == null) first = saved
+        }
+        return first!!
+    }
 
     /** Saves any video or photo URL into Movies/OffScroll or Pictures/OffScroll. Used by reels and stories. */
     suspend fun downloadMedia(

@@ -234,11 +234,11 @@ object ShareDownloads {
         job = scope.launch {
             val platform = "Instagram"
             var title = "Instagram reel"
-            _state.value = State.Looking(platform, "Finding the reel…")
+            _state.value = State.Looking(platform, "Finding the post…")
             try {
                 val engine = instagram(app)
                 val reel = engine.resolve(url)
-                title = reel.title?.takeIf { it.isNotBlank() } ?: "Instagram reel"
+                title = reel.title?.takeIf { it.isNotBlank() } ?: reel.kindLabel
                 DownloadKeepAliveService.start(app, title)
                 _state.value = State.Downloading(title, platform, null, -1f, "Downloading", "")
                 var lastPercent = -2

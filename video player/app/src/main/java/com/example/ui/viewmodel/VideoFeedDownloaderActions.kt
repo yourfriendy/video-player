@@ -565,7 +565,7 @@ fun VideoFeedViewModel.startDownload() {
     val url = InstagramParser.extractInstagramUrl(_uiState.value.downloadUrl)
     if (url == null) {
         _uiState.update {
-            it.copy(downloadStatus = DownloadStatus.Failed("Paste a link to an Instagram reel (instagram.com/reel/…)."))
+            it.copy(downloadStatus = DownloadStatus.Failed("Paste a link to an Instagram reel or post (instagram.com/reel/… or /p/…)."))
         }
         return
     }
@@ -584,8 +584,8 @@ fun VideoFeedViewModel.startDownload() {
             reloadLibrary(showLoading = false)
             _uiState.update { state ->
                 state.copy(
-                    downloadStatus = DownloadStatus.Success(savedUri, reel.title ?: "Instagram reel"),
-                    toastMessage = if (!state.isDownloaderOpen) "Reel saved to your library ✔" else state.toastMessage
+                    downloadStatus = DownloadStatus.Success(savedUri, reel.title ?: reel.kindLabel),
+                    toastMessage = if (!state.isDownloaderOpen) (if (reel.isPhoto) "Photo saved to your gallery ✔" else "Reel saved to your library ✔") else state.toastMessage
                 )
             }
         } catch (e: kotlinx.coroutines.CancellationException) {

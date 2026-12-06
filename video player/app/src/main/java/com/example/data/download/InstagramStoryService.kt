@@ -135,6 +135,15 @@ class InstagramStoryService(
         if (signedOutAnswers == endpoints.size) {
             throw LoginRequiredException("Instagram says this session is signed out. Please sign in again.")
         }
+        // Instagram only refused to describe the profile (often a temporary 429 "slow down").
+        // The session itself is fine and downloads don't need the profile, so don't call it an error.
+        if (accountId.isNotBlank() && signedOutAnswers == 0) {
+            com.example.data.Diagnostics.log("ignored", "identify: profile hidden (" + notes.joinToString("; ") + ")")
+            return InstagramParser.ProfileInfo(
+                id = accountId, username = "Instagram account", fullName = "", picUrl = null,
+                isPrivate = false, isVerified = false, followers = null
+            )
+        }
         throw DownloadException("Connected, but Instagram wouldn't show your profile (" + notes.joinToString("; ") + "). Stories may still work.")
     }
 
