@@ -90,9 +90,9 @@ fun SheetSection(icon: ImageVector, title: String, tint: Color, modifier: Modifi
         Box(
             modifier = Modifier
                 .size(30.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.34f), tint.copy(alpha = 0.10f))))
-                .border(1.dp, tint.copy(alpha = 0.40f), RoundedCornerShape(10.dp)),
+                .border(1.dp, tint.copy(alpha = 0.40f), RoundedCornerShape(8.dp)),
             contentAlignment = Alignment.Center
         ) {
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(17.dp))
@@ -115,7 +115,7 @@ fun ChoiceChip(
     tint: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    corner: Int = 14,
+    corner: Int = 12,
     hPad: Int = 12
 ) {
     val shape = RoundedCornerShape(corner.dp)
