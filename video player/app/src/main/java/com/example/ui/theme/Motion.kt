@@ -133,6 +133,22 @@ fun Modifier.auroraGlow(): Modifier = composed {
                 radius = w * 0.85f
             )
         )
+        // Teal glow, bottom left, drifting up
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(Ds.Palette.Teal.copy(alpha = 0.09f), Color.Transparent),
+                center = Offset(w * (0.05f + 0.25f * phase), h * (0.92f - 0.30f * phase)),
+                radius = w * 0.70f
+            )
+        )
+        // Warm gold spark, top right, very faint
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(Ds.Palette.Gold.copy(alpha = 0.06f), Color.Transparent),
+                center = Offset(w * (0.92f - 0.20f * phase), h * (0.10f + 0.12f * phase)),
+                radius = w * 0.55f
+            )
+        )
         // Cyan glow, middle, gently breathing
         drawRect(
             brush = Brush.radialGradient(

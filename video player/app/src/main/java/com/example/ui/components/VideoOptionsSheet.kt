@@ -142,6 +142,7 @@ fun VideoOptionsSheet(
                 tint = Ds.Palette.Violet,
                 hero = true,
                 onClick = { onDismiss(); onEnterPiP() },
+                entranceIndex = 1,
                 modifier = Modifier.testTag("options_pip_button")
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -151,6 +152,7 @@ fun VideoOptionsSheet(
                 subtitle = if (isWatchLater) "It is on your Watch Later list" else "Keep it for a quiet moment",
                 tint = Ds.Palette.Warn,
                 onClick = { onToggleWatchLater(); onDismiss() },
+                entranceIndex = 2,
                 modifier = Modifier.testTag("options_watch_later_button")
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -160,6 +162,7 @@ fun VideoOptionsSheet(
                 subtitle = stringResource(R.string.resolution_codec_bitrate_audio_and_path),
                 tint = Color(0xFF38BDF8),
                 onClick = { onDismiss(); onOpenInfo() },
+                entranceIndex = 3,
                 modifier = Modifier.testTag("options_info_button")
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -171,6 +174,7 @@ fun VideoOptionsSheet(
                 titleColor = Ds.Palette.Bad,
                 subtitleColor = Color(0xFFFDA4AF),
                 onClick = { onDismiss(); onDelete() },
+                entranceIndex = 4,
                 modifier = Modifier.testTag("options_delete_button")
             )
 

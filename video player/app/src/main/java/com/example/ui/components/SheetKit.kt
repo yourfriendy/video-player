@@ -36,6 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.Ds
 import com.example.ui.theme.bouncyClickable
+import com.example.ui.theme.breathing
+import com.example.ui.theme.flowingBorder
+import com.example.ui.theme.popOnSelect
+import com.example.ui.theme.shimmer
+import com.example.ui.theme.staggeredEntrance
 
 /*
  * The shared look of the two bottom sheets ("Player controls" and "Controls and more"):
@@ -125,6 +130,7 @@ fun ChoiceChip(
     val fillEnd by animateColorAsState(if (selected) tint.copy(alpha = 0.55f) else Color(0x0AFFFFFF), tween(220), label = "chip_fill_b")
     Box(
         modifier = modifier
+            .popOnSelect(selected)
             .then(if (selected) Modifier.shadow(10.dp, shape, ambientColor = tint, spotColor = tint) else Modifier)
             .clip(shape)
             .background(Brush.linearGradient(listOf(fillStart, fillEnd)))
@@ -157,6 +163,7 @@ fun SheetActionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     hero: Boolean = false,
+    entranceIndex: Int = 0,
     titleColor: Color = Color.White,
     subtitleColor: Color = Ds.Palette.Muted
 ) {
@@ -164,7 +171,8 @@ fun SheetActionCard(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (hero) Modifier.shadow(16.dp, shape, ambientColor = tint, spotColor = tint) else Modifier)
+            .staggeredEntrance(entranceIndex)
+            .then(if (hero) Modifier.breathing(0.012f, 3200).shadow(16.dp, shape, ambientColor = tint, spotColor = tint) else Modifier)
             .clip(shape)
             .background(
                 Brush.linearGradient(
@@ -172,7 +180,10 @@ fun SheetActionCard(
                     else listOf(tint.copy(alpha = 0.16f), tint.copy(alpha = 0.04f))
                 )
             )
-            .border(1.dp, Brush.linearGradient(listOf(tint.copy(alpha = if (hero) 0.85f else 0.45f), tint.copy(alpha = 0.12f))), shape)
+            .then(
+                if (hero) Modifier.flowingBorder(shape, Ds.Gradients.Sunset + Ds.Palette.Sky, 1.5.dp)
+                else Modifier.border(1.dp, Brush.linearGradient(listOf(tint.copy(alpha = 0.45f), tint.copy(alpha = 0.12f))), shape)
+            )
             .bouncyClickable(pressedScale = 0.97f, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = if (hero) 18.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -182,6 +193,7 @@ fun SheetActionCard(
             modifier = Modifier
                 .size(if (hero) 52.dp else 42.dp)
                 .clip(CircleShape)
+                .then(if (hero) Modifier.shimmer() else Modifier)
                 .background(
                     if (hero) Brush.linearGradient(listOf(Ds.Palette.Violet, Ds.Palette.Pink))
                     else Brush.linearGradient(listOf(tint.copy(alpha = 0.34f), tint.copy(alpha = 0.14f)))

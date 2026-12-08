@@ -227,3 +227,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 
 ### Added 2026-12-06 (replace every "describe me")
 - `video player/app/src/main/java/com/example/ui/theme/AppIcons.kt` — The app's own icon set (soft line style), used instead of Material icons.
+
+### Added 2026-12-08 (replace every "describe me")
+- `video player/app/src/main/java/com/example/ui/theme/Flourish.kt` — Small reusable animations: breathing, floating, flowing border, shimmer, pop on select.

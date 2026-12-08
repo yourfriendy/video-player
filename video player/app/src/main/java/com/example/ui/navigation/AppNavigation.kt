@@ -93,23 +93,30 @@ fun AppNavigation(
         // offscroll_motion_navigation
         enterTransition = {
             slideInHorizontally(
-                animationSpec = tween(280, easing = FastOutSlowInEasing)
-            ) { it / 4 } +
-            fadeIn(tween(240)) +
-            scaleIn(initialScale = 0.985f, animationSpec = tween(240))
+                animationSpec = tween(340, easing = com.example.ui.theme.Motion.Emphasized)
+            ) { it / 5 } +
+            fadeIn(tween(280)) +
+            scaleIn(initialScale = 0.96f, animationSpec = tween(340, easing = com.example.ui.theme.Motion.Emphasized))
         },
         exitTransition = {
-            fadeOut(tween(160)) +
-            scaleOut(targetScale = 0.985f, animationSpec = tween(160))
+            slideOutHorizontally(
+                animationSpec = tween(300, easing = FastOutSlowInEasing)
+            ) { -it / 12 } +
+            fadeOut(tween(200)) +
+            scaleOut(targetScale = 0.97f, animationSpec = tween(300))
         },
         popEnterTransition = {
-            fadeIn(tween(220)) +
-            scaleIn(initialScale = 0.985f, animationSpec = tween(220))
+            slideInHorizontally(
+                animationSpec = tween(320, easing = com.example.ui.theme.Motion.Emphasized)
+            ) { -it / 12 } +
+            fadeIn(tween(260)) +
+            scaleIn(initialScale = 0.97f, animationSpec = tween(320))
         },
         popExitTransition = {
             slideOutHorizontally(
-                animationSpec = tween(260, easing = FastOutSlowInEasing)
-            ) { it / 4 } + fadeOut(tween(180))
+                animationSpec = tween(300, easing = FastOutSlowInEasing)
+            ) { it / 5 } + fadeOut(tween(220)) +
+            scaleOut(targetScale = 0.96f, animationSpec = tween(300))
         }
     ) {
         composable(NavRoute.Feed.name) {

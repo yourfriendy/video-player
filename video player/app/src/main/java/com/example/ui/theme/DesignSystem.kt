@@ -39,6 +39,26 @@ object Ds {
         val Good = Color(0xFF34D399)
         val Warn = Color(0xFFFBBF24)
         val Bad = Color(0xFFFB7185)
+
+        // The wider palette: cool tones for calm screens, warm tones for highlights
+        val Sky = Color(0xFF38BDF8)
+        val Indigo = Color(0xFF6366F1)
+        val Teal = Color(0xFF2DD4BF)
+        val Mint = Color(0xFF6EE7B7)
+        val Magenta = Color(0xFFD946EF)
+        val Coral = Color(0xFFFF7A59)
+        val Gold = Color(0xFFFCD34D)
+        val Lilac = Color(0xFFC4B5FD)
+    }
+
+    /** Ready-made colour journeys (left to right). Use with Brush.linearGradient(Ds.Gradients.Aurora). */
+    object Gradients {
+        val Sunset = listOf(Palette.Orange, Palette.Pink, Palette.Violet)
+        val Aurora = listOf(Palette.Teal, Palette.Sky, Palette.Indigo)
+        val Ocean = listOf(Palette.Sky, Palette.Indigo, Palette.Violet)
+        val Candy = listOf(Palette.Magenta, Palette.Pink, Palette.Coral)
+        val Meadow = listOf(Palette.Mint, Palette.Teal, Palette.Sky)
+        val Ember = listOf(Palette.Gold, Palette.Orange, Palette.Coral)
     }
 
     /** Text sizes. Nothing smaller than 11 sp. */
