@@ -383,8 +383,19 @@ private fun BottomBar(
                 Icon(AppIcons.Undo, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
                 Text("Undo", color = Color.White, fontSize = Ds.Type.BodyLarge, fontWeight = FontWeight.Bold)
             }
-            AnimatedVisibility(isVideo, Modifier.align(Alignment.CenterEnd), enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
-                GlassButton(if (muted) AppIcons.VolumeOff else AppIcons.VolumeUp, if (muted) "Turn sound on" else "Turn sound off", onToggleMute)
+            // Plain animated alpha instead of AnimatedVisibility: this Box sits inside a Column, which makes the compiler reject it
+            val muteAlpha by androidx.compose.animation.core.animateFloatAsState(if (isVideo) 1f else 0f, tween(200), label = "mute")
+            if (muteAlpha > 0.01f) {
+                GlassButton(
+                    if (muted) AppIcons.VolumeOff else AppIcons.VolumeUp,
+                    if (muted) "Turn sound on" else "Turn sound off",
+                    onToggleMute,
+                    Modifier.align(Alignment.CenterEnd).graphicsLayer {
+                        alpha = muteAlpha
+                        scaleX = 0.8f + 0.2f * muteAlpha
+                        scaleY = 0.8f + 0.2f * muteAlpha
+                    }
+                )
             }
         }
     }
