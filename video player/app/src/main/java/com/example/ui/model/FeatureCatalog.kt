@@ -111,6 +111,7 @@ object FeatureCatalog {
             items = listOf(
                 FeatureItem("Details for any video", "Size, length, resolution, bitrate, storage and where it lives."),
                 FeatureItem("Share a video", "Send it with your usual share sheet."),
+                FeatureItem("Cleanup mode", "Go through photos and videos one by one, swipe left or right to mark what you don't need, pick a folder or all. Marked files are deleted after 12 hours, and you can cancel until then."),
                 FeatureItem("Delete safely", "Uses Android's own confirmation. Favorites and playlists are cleaned up only once the file is gone."),
                 FeatureItem("Updates from the developer", "Find and install new versions right here, with what changed.")
             )

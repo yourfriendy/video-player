@@ -1,0 +1,76 @@
+package com.example.ui.model
+
+/** Marked files wait this long before they are deleted. Until then the person can cancel. */
+const val CLEANUP_HOLD_MS = 12L * 60 * 60 * 1000
+
+/** One photo or video on the phone that can be reviewed in Cleanup. Plain data so the rules can be unit tested. */
+data class CleanupMedia(
+    val uri: String,
+    val name: String,
+    val folder: String,
+    val isVideo: Boolean,
+    val dateAddedSec: Long,
+    val sizeBytes: Long
+)
+
+/** A file the person swiped away. It is deleted at [dueAtMs] unless they cancel first. */
+data class CleanupMark(
+    val uri: String,
+    val name: String,
+    val isVideo: Boolean,
+    val markedAtMs: Long
+) {
+    val dueAtMs: Long get() = markedAtMs + CLEANUP_HOLD_MS
+    fun isDue(nowMs: Long) = nowMs >= dueAtMs
+    fun remainingMs(nowMs: Long) = (dueAtMs - nowMs).coerceAtLeast(0L)
+}
+
+/** What Cleanup is reviewing: everything, or one folder. */
+sealed class CleanupScope {
+    object All : CleanupScope()
+    data class Folder(val name: String) : CleanupScope()
+}
+
+/** Files in this scope that are not already marked, oldest first (the likeliest to be unused). */
+fun cleanupQueue(all: List<CleanupMedia>, scope: CleanupScope, marked: Set<String>): List<CleanupMedia> =
+    all.asSequence()
+        .filter { it.uri !in marked }
+        .filter { scope is CleanupScope.All || (scope is CleanupScope.Folder && it.folder == scope.name) }
+        .sortedBy { it.dateAddedSec }
+        .toList()
+
+/** Folder names with how many unmarked files each holds, biggest first. */
+fun cleanupFolders(all: List<CleanupMedia>, marked: Set<String>): List<Pair<String, Int>> =
+    all.filter { it.uri !in marked }
+        .groupingBy { it.folder }.eachCount()
+        .toList()
+        .sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first.lowercase() })
+
+fun dueMarks(marks: List<CleanupMark>, nowMs: Long): List<CleanupMark> = marks.filter { it.isDue(nowMs) }
+
+/** When the next mark is due, or null if nothing is waiting. */
+fun nextDueAtMs(marks: List<CleanupMark>): Long? = marks.minOfOrNull { it.dueAtMs }
+
+/** "11h 42m", "35m", "less than 1m". */
+fun formatRemaining(ms: Long): String {
+    val minutes = (ms.coerceAtLeast(0L) + 59_999L) / 60_000L
+    return when {
+        minutes <= 0L -> "less than 1m"
+        minutes < 60L -> "${minutes}m"
+        else -> "${minutes / 60}h ${minutes % 60}m"
+    }
+}
+
+/** Plain-text form for storage (one mark per line, tab separated), so it needs no JSON and is easy to test. */
+fun encodeMarks(marks: List<CleanupMark>): String =
+    marks.joinToString("\n") { m ->
+        listOf(m.uri, m.name.replace('\t', ' ').replace('\n', ' '), if (m.isVideo) "1" else "0", m.markedAtMs.toString())
+            .joinToString("\t")
+    }
+
+fun decodeMarks(text: String): List<CleanupMark> =
+    text.lineSequence().mapNotNull { line ->
+        val p = line.split('\t')
+        val at = p.getOrNull(3)?.toLongOrNull()
+        if (p.size == 4 && p[0].isNotBlank() && at != null) CleanupMark(p[0], p[1], p[2] == "1", at) else null
+    }.toList()

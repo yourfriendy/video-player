@@ -1,0 +1,85 @@
+package com.example.ui
+
+import com.example.ui.model.CLEANUP_HOLD_MS
+import com.example.ui.model.CleanupMark
+import com.example.ui.model.CleanupMedia
+import com.example.ui.model.CleanupScope
+import com.example.ui.model.cleanupFolders
+import com.example.ui.model.cleanupQueue
+import com.example.ui.model.decodeMarks
+import com.example.ui.model.dueMarks
+import com.example.ui.model.encodeMarks
+import com.example.ui.model.formatRemaining
+import com.example.ui.model.nextDueAtMs
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class CleanupModelsTest {
+    private fun media(uri: String, folder: String, added: Long) = CleanupMedia(uri, "$uri.jpg", folder, false, added, 10)
+
+    @Test
+    fun holdIsTwelveHours() {
+        assertEquals(43_200_000L, CLEANUP_HOLD_MS)
+    }
+
+    @Test
+    fun markIsNotDueBeforeTwelveHoursAndIsDueAfter() {
+        val m = CleanupMark("u", "n", false, markedAtMs = 1_000)
+        assertFalse(m.isDue(1_000 + CLEANUP_HOLD_MS - 1))
+        assertTrue(m.isDue(1_000 + CLEANUP_HOLD_MS))
+        assertEquals(CLEANUP_HOLD_MS, m.remainingMs(1_000))
+        assertEquals(0L, m.remainingMs(1_000 + CLEANUP_HOLD_MS + 5))
+    }
+
+    @Test
+    fun onlyDueMarksAreReturnedAndCancelledOnesNeverAre() {
+        val a = CleanupMark("a", "a", false, 0)
+        val b = CleanupMark("b", "b", true, 10_000_000)
+        assertEquals(listOf(a), dueMarks(listOf(a, b), CLEANUP_HOLD_MS))
+        // a cancelled mark is simply removed from the list, so it can never come back as due
+        assertEquals(emptyList<CleanupMark>(), dueMarks(listOf(a).filter { it.uri != "a" }, CLEANUP_HOLD_MS * 2))
+        assertEquals(a.dueAtMs, nextDueAtMs(listOf(b, a)))
+        assertNull(nextDueAtMs(emptyList()))
+    }
+
+    @Test
+    fun queueFiltersByFolderSkipsMarkedAndIsOldestFirst() {
+        val all = listOf(media("1", "Camera", 30), media("2", "WhatsApp", 10), media("3", "Camera", 20))
+        assertEquals(listOf("2", "3", "1"), cleanupQueue(all, CleanupScope.All, emptySet()).map { it.uri })
+        assertEquals(listOf("3", "1"), cleanupQueue(all, CleanupScope.Folder("Camera"), emptySet()).map { it.uri })
+        assertEquals(listOf("2", "1"), cleanupQueue(all, CleanupScope.All, setOf("3")).map { it.uri })
+    }
+
+    @Test
+    fun foldersAreCountedBiggestFirst() {
+        val all = listOf(media("1", "A", 1), media("2", "B", 2), media("3", "B", 3))
+        assertEquals(listOf("B" to 2, "A" to 1), cleanupFolders(all, emptySet()))
+        assertEquals(listOf("A" to 1, "B" to 1), cleanupFolders(all, setOf("3")))
+    }
+
+    @Test
+    fun remainingTimeReadsNaturally() {
+        assertEquals("12h 0m", formatRemaining(CLEANUP_HOLD_MS))
+        assertEquals("11h 42m", formatRemaining(CLEANUP_HOLD_MS - 18 * 60_000L))
+        assertEquals("35m", formatRemaining(35 * 60_000L))
+        assertEquals("less than 1m", formatRemaining(0))
+    }
+
+    @Test
+    fun marksSurviveSavingAndLoading() {
+        val marks = listOf(
+            CleanupMark("content://media/external/images/media/5", "IMG\t1\n.jpg", false, 123),
+            CleanupMark("content://media/external/video/media/9", "clip.mp4", true, 456)
+        )
+        val back = decodeMarks(encodeMarks(marks))
+        assertEquals(2, back.size)
+        assertEquals("IMG 1 .jpg", back[0].name)
+        assertTrue(back[1].isVideo)
+        assertEquals(456L, back[1].markedAtMs)
+        assertEquals(emptyList<CleanupMark>(), decodeMarks(""))
+        assertEquals(emptyList<CleanupMark>(), decodeMarks("garbage line"))
+    }
+}

@@ -71,7 +71,8 @@ fun SettingsScreen(
     viewModel: VideoFeedViewModel,
     updateViewModel: AppUpdateViewModel,
     modifier: Modifier = Modifier,
-    onBack: () -> Unit = {}
+    onBack: () -> Unit = {},
+    onOpenCleanup: () -> Unit = {}
 ) {
     val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -294,6 +295,13 @@ fun SettingsScreen(
                             Ds.Palette.Bad, { confirmClearHistory = true }, Modifier.weight(1f).fillMaxHeight()
                         )
                     }
+                }
+
+                item {
+                    ToolTile(
+                        AppIcons.DeleteForever, "Cleanup", "Swipe away unused photos and videos. Deleted after 12 hours.",
+                        Ds.Palette.Orange, onOpenCleanup, Modifier.fillMaxWidth().staggeredEntrance(12)
+                    )
                 }
 
                 // Help: one copyable report instead of "it doesn't work"

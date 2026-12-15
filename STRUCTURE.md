@@ -230,3 +230,13 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 
 ### Added 2026-12-08 (replace every "describe me")
 - `video player/app/src/main/java/com/example/ui/theme/Flourish.kt` — Small reusable animations: breathing, floating, flowing border, shimmer, pop on select.
+
+### Added 2026-12-15 (replace every "describe me")
+- `docs/PLAN_cleanup_mode.md` — Plan: Cleanup mode
+- `video player/app/src/main/java/com/example/data/cleanup/CleanupRepository.kt` — Lists every photo and video on the phone and deletes the ones whose 12 hours are up.
+- `video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt` — The files waiting for their 12 hours to pass. Kept in SharedPreferences so they survive the app being closed.
+- `video player/app/src/main/java/com/example/data/cleanup/CleanupWorker.kt` — Wakes up when the oldest mark's 12 hours are over, deletes what is due, then sets itself for the next one.
+- `video player/app/src/main/java/com/example/ui/components/CleanupScreen.kt` — CleanupScreen (Cleanup mode screen: swipe card pager, folder chips, access card, waiting-to-delete sheet.)
+- `video player/app/src/main/java/com/example/ui/model/CleanupModels.kt` — Marked files wait this long before they are deleted. Until then the person can cancel.
+- `video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt` — CleanupViewModel (Cleanup mode state: queue, folders, marks, cancel.)
+- `video player/app/src/test/java/com/example/ui/CleanupModelsTest.kt` — CleanupModelsTest (Tests for the 12 h hold, queue order, folder counts and save/load of marks.)

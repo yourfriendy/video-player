@@ -1,0 +1,16 @@
+# Plan: Cleanup mode
+
+Goal: separate screen to review photos and videos; swipe sideways to mark, scroll up for next; folder or all; marked files deleted after 12 h, cancellable until then.
+
+- [x] Rules + tests (CleanupModels.kt, CleanupModelsTest)
+- [x] Store, repository, worker (data/cleanup)
+- [x] ViewModel + screen, route, Settings tile, permissions
+- [ ] Build on a machine with the Android SDK, screenshots at phone width, owner approval
+- [ ] Push (new GitHub Release per the release rule)
+
+## Owner decisions
+- Order is oldest first. Say if newest first is better.
+- Android 10 (API 29) cannot delete silently; All files access works from Android 11.
+
+## Log
+- Built, not yet compiled (no Android SDK in this sandbox).

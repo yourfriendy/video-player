@@ -40,6 +40,9 @@ enum class NavRoute {
     /** The music player: songs, albums, artists, a mini player and the full Now playing screen. */
     Music,
 
+    /** Cleanup mode: swipe photos and videos away; they are deleted after 12 hours unless cancelled. */
+    Cleanup,
+
     /** Story and repost alerts: its own screen. Deep link: offscroll://alerts */
     Alerts
 }
@@ -135,6 +138,12 @@ fun AppNavigation(
                 bottomOverlayPadding = systemNavInset + 16.dp
             )
         }
+        composable(NavRoute.Cleanup.name) {
+            com.example.ui.components.CleanupScreen(
+                onBack = { navController.popBackStack() },
+                modifier = Modifier.fillMaxSize()
+            )
+        }
         composable(NavRoute.Music.name) {
             com.example.ui.components.MusicScreen(
                 onBack = { navController.popBackStack() },
@@ -171,7 +180,8 @@ fun AppNavigation(
                 viewModel = viewModel,
                 updateViewModel = updateViewModel,
                 modifier = Modifier.fillMaxSize(),
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                onOpenCleanup = { navController.navigate(NavRoute.Cleanup.name) { launchSingleTop = true } }
             )
         }
     }
