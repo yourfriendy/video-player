@@ -102,6 +102,7 @@ fun FeedTopBar(
     onOpenSettings: () -> Unit,
     onOpenDownloader: () -> Unit,
     onOpenMusic: () -> Unit = {},
+    onOpenCleanup: () -> Unit = {},
     onRefresh: () -> Unit,
     onOpenPopup: () -> Unit = {},
     onOpenAllFeatures: () -> Unit = {},
@@ -207,7 +208,7 @@ fun FeedTopBar(
                     }
                 }
 
-                // Right: four equal buttons in one dark-glass capsule. Only a switched-on button (search) is tinted.
+                // Right: five equal buttons in one dark-glass capsule. Only a switched-on button (search) is tinted.
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -220,6 +221,7 @@ fun FeedTopBar(
                 ) {
                     BarIcon(AppIcons.Search, "Search videos", searchBg, Color.White, onOpenSearch, "feed_search_button")
                     BarIcon(AppIcons.MusicNote, "Music player", Color.Transparent, Color.White, onOpenMusic, "feed_music_button")
+                    BarIcon(AppIcons.Delete, "Cleanup photos and videos", Color.Transparent, Color.White, onOpenCleanup, "feed_cleanup_button")
                     BarIcon(AppIcons.Download, "Save from Instagram", Color.Transparent, Color.White, onOpenDownloader, "feed_download_button")
                     BarIcon(AppIcons.MoreVert, "All Features & Controls", Color.Transparent, Color.White, onOpenAllFeatures, "feed_more_features_button")
                 }

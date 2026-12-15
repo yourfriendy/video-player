@@ -137,6 +137,7 @@ fun VideoFeedScreen(
     onEnterPiP: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
+    onOpenCleanup: () -> Unit = {},
     /** Asks for video access (only when the person taps Allow on the welcome screen). */
     onRequestVideoAccess: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -533,6 +534,7 @@ fun VideoFeedScreen(
                 onOpenSearch = { viewModel.openSearch() },
                 onOpenSettings = onOpenSettings,
                 onOpenMusic = onOpenMusic,
+                onOpenCleanup = onOpenCleanup,
                 onOpenDownloader = { viewModel.openDownloader() },
                 onRefresh = { viewModel.loadVideos() },
                 onOpenPopup = onEnterPiP,

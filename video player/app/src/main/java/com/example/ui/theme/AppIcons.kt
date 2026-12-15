@@ -47,6 +47,12 @@ object AppIcons {
     /** Soft fill, no outline. */
     private fun ImageVector.Builder.f(d: String) = addPath(nodes(d), fill = ink, fillAlpha = SOFT)
 
+    val Undo: ImageVector by lazy {
+        build("AppIcons.Undo") {
+        s("M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11")
+        }
+    }
+
     val ArrowBack: ImageVector by lazy {
         build("AppIcons.ArrowBack") {
         s("M19 12H5 M11 6l-6 6 6 6")

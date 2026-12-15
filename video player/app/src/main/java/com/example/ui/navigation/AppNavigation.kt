@@ -134,6 +134,9 @@ fun AppNavigation(
                 onOpenMusic = {
                     navController.navigate(NavRoute.Music.name) { launchSingleTop = true }
                 },
+                onOpenCleanup = {
+                    navController.navigate(NavRoute.Cleanup.name) { launchSingleTop = true }
+                },
                 modifier = Modifier.fillMaxSize(),
                 bottomOverlayPadding = systemNavInset + 16.dp
             )

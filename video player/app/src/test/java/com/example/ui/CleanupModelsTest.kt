@@ -4,6 +4,7 @@ import com.example.ui.model.CLEANUP_HOLD_MS
 import com.example.ui.model.CleanupMark
 import com.example.ui.model.CleanupMedia
 import com.example.ui.model.CleanupScope
+import com.example.ui.model.cleanupFolderCards
 import com.example.ui.model.cleanupFolders
 import com.example.ui.model.cleanupQueue
 import com.example.ui.model.decodeMarks
@@ -81,5 +82,21 @@ class CleanupModelsTest {
         assertEquals(456L, back[1].markedAtMs)
         assertEquals(emptyList<CleanupMark>(), decodeMarks(""))
         assertEquals(emptyList<CleanupMark>(), decodeMarks("garbage line"))
+    }
+
+    @Test
+    fun folderCardsUseTheNewestFileAsCoverAndCountVideos() {
+        val all = listOf(
+            media("1", "A", 5),
+            media("2", "A", 9),
+            CleanupMedia("3", "3.mp4", "B", true, 1, 10)
+        )
+        val cards = cleanupFolderCards(all, emptySet())
+        assertEquals(listOf("A", "B"), cards.map { it.name })
+        assertEquals("2", cards[0].coverUri)
+        assertEquals(1, cards[1].videos)
+        assertTrue(cards[1].coverIsVideo)
+        // a marked file no longer counts and can no longer be the cover
+        assertEquals("1", cleanupFolderCards(all, setOf("2"))[0].coverUri)
     }
 }

@@ -10,7 +10,8 @@ import com.example.data.cleanup.CleanupWorker
 import com.example.ui.model.CleanupMark
 import com.example.ui.model.CleanupMedia
 import com.example.ui.model.CleanupScope
-import com.example.ui.model.cleanupFolders
+import com.example.ui.model.CleanupFolderCard
+import com.example.ui.model.cleanupFolderCards
 import com.example.ui.model.cleanupQueue
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,11 +24,15 @@ data class CleanupUiState(
     val hasAccess: Boolean = false,
     val all: List<CleanupMedia> = emptyList(),
     val marks: List<CleanupMark> = emptyList(),
-    val scope: CleanupScope = CleanupScope.All
+    val scope: CleanupScope = CleanupScope.All,
+    /** Files swiped away in this visit, newest last. Undo takes from the end. */
+    val undoStack: List<String> = emptyList(),
+    /** Set by Undo so the screen can scroll back to the file that returned. */
+    val restoredUri: String? = null
 ) {
     private val markedUris get() = marks.mapTo(HashSet()) { it.uri }
     val queue: List<CleanupMedia> get() = cleanupQueue(all, scope, markedUris)
-    val folders: List<Pair<String, Int>> get() = cleanupFolders(all, markedUris)
+    val folderCards: List<CleanupFolderCard> get() = cleanupFolderCards(all, markedUris)
 }
 
 /** Cleanup mode: review photos and videos, swipe to mark them, and keep each mark for 12 hours before deleting. */
@@ -58,16 +63,37 @@ class CleanupViewModel(app: Application) : AndroidViewModel(app) {
     /** The person swiped this file away: it is deleted in 12 hours unless cancelled. */
     fun mark(item: CleanupMedia) {
         store.add(CleanupMark(item.uri, item.name, item.isVideo, System.currentTimeMillis()))
+        _state.update { it.copy(undoStack = it.undoStack + item.uri) }
         afterChange()
     }
 
+    /** Takes back the last swipe: the file leaves the waiting list and comes back into the queue. */
+    fun undo() {
+        val stillWaiting = store.marks().mapTo(HashSet()) { it.uri }
+        val stack = _state.value.undoStack.toMutableList()
+        while (stack.isNotEmpty()) {
+            val uri = stack.removeAt(stack.lastIndex)
+            if (uri in stillWaiting) {
+                store.cancel(uri)
+                _state.update { it.copy(undoStack = stack, restoredUri = uri) }
+                afterChange()
+                return
+            }
+        }
+        _state.update { it.copy(undoStack = stack) }
+    }
+
+    fun consumeRestored() = _state.update { it.copy(restoredUri = null) }
+
     fun cancel(uri: String) {
         store.cancel(uri)
+        _state.update { it.copy(undoStack = it.undoStack - uri) }
         afterChange()
     }
 
     fun cancelAll() {
         store.cancelAll()
+        _state.update { it.copy(undoStack = emptyList()) }
         afterChange()
     }
 

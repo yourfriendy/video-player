@@ -46,6 +46,19 @@ fun cleanupFolders(all: List<CleanupMedia>, marked: Set<String>): List<Pair<Stri
         .toList()
         .sortedWith(compareByDescending<Pair<String, Int>> { it.second }.thenBy { it.first.lowercase() })
 
+/** One folder as a card in the folder picker: its name, how many files are left, and a cover picture. */
+data class CleanupFolderCard(val name: String, val count: Int, val videos: Int, val coverUri: String, val coverIsVideo: Boolean)
+
+/** Folder cards, biggest first. The cover is the newest file in the folder. */
+fun cleanupFolderCards(all: List<CleanupMedia>, marked: Set<String>): List<CleanupFolderCard> =
+    all.filter { it.uri !in marked }
+        .groupBy { it.folder }
+        .map { (name, files) ->
+            val cover = files.maxByOrNull { it.dateAddedSec }!!
+            CleanupFolderCard(name, files.size, files.count { it.isVideo }, cover.uri, cover.isVideo)
+        }
+        .sortedWith(compareByDescending<CleanupFolderCard> { it.count }.thenBy { it.name.lowercase() })
+
 fun dueMarks(marks: List<CleanupMark>, nowMs: Long): List<CleanupMark> = marks.filter { it.isDue(nowMs) }
 
 /** When the next mark is due, or null if nothing is waiting. */

@@ -87,7 +87,7 @@ OffScroll turns that folder into a **full-screen vertical feed**: swipe, tap the
 ### Manage
 - ℹ️ **Metadata inspector** for any video
 - 📤 **Share** a video
-- 🧹 **Cleanup mode**: swipe photos and videos away (folder or all); deleted after 12 hours unless you cancel
+- 🧹 **Cleanup mode**: full-screen swipe to clear unused photos and videos (folder or all, undo, videos auto-play); deleted after 12 hours unless you cancel
 - 🗑️ **Delete** with the system's confirmation dialog (your favorites and playlists are only cleaned up once the file is really gone)
 
 </td>

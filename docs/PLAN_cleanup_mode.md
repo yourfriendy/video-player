@@ -8,6 +8,8 @@ Goal: separate screen to review photos and videos; swipe sideways to mark, scrol
 - [ ] Build on a machine with the Android SDK, screenshots at phone width, owner approval
 - [ ] Push (new GitHub Release per the release rule)
 
+- [x] Round 2: full screen (bars hidden), auto-play (muted, tap to pause, speaker toggle), Undo button, folder picker with cover cards, glass UI, feed top-bar button beside Search and Music
+
 ## Owner decisions
 - Order is oldest first. Say if newest first is better.
 - Android 10 (API 29) cannot delete silently; All files access works from Android 11.
