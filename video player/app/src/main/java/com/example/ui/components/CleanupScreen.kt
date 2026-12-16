@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -63,6 +64,8 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -103,6 +106,9 @@ import com.example.ui.model.CleanupFolderCard
 import com.example.ui.model.CleanupMark
 import com.example.ui.model.CleanupMedia
 import com.example.ui.model.CleanupScope
+import com.example.ui.model.MarkSort
+import com.example.ui.model.resumeIndex
+import com.example.ui.model.sortMarks
 import com.example.ui.model.formatRemaining
 import com.example.ui.theme.AppIcons
 import com.example.ui.theme.Ds
@@ -143,6 +149,21 @@ fun CleanupScreen(onBack: () -> Unit, modifier: Modifier = Modifier, vm: Cleanup
     val queue = remember(state.all, state.marks, state.scope) { state.queue }
     val pager = rememberPagerState { queue.size }
     val current = queue.getOrNull(pager.currentPage)
+    val latestQueue by rememberUpdatedState(queue)
+
+    // Reopening Cleanup continues where you stopped, instead of showing the first photos again
+    var resumed by remember(state.scope) { mutableStateOf(false) }
+    LaunchedEffect(state.scope, state.loading, state.hasAccess) {
+        if (state.loading || !state.hasAccess) return@LaunchedEffect
+        if (latestQueue.isNotEmpty()) pager.scrollToPage(resumeIndex(latestQueue, vm.resumeDate(state.scope)))
+        resumed = true
+    }
+    LaunchedEffect(state.scope, resumed) {
+        if (!resumed) return@LaunchedEffect
+        snapshotFlow { pager.settledPage }.collect { page ->
+            latestQueue.getOrNull(page)?.let { vm.saveResume(state.scope, it.dateAddedSec) }
+        }
+    }
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
 
@@ -687,9 +708,23 @@ private fun SelectedBadge(modifier: Modifier = Modifier) {
     }
 }
 
+@Composable
+private fun SortChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        label, color = if (selected) Ink else Color.White, fontSize = Ds.Type.Label, fontWeight = FontWeight.Bold,
+        modifier = Modifier.clip(CircleShape)
+            .background(if (selected) Ds.Palette.Cyan else Color.White.copy(alpha = 0.08f), CircleShape)
+            .border(1.dp, if (selected) Ds.Palette.Cyan else GlassRim, CircleShape)
+            .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 9.dp)
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PendingSheet(marks: List<CleanupMark>, nowMs: Long, onCancel: (String) -> Unit, onCancelAll: () -> Unit, onClose: () -> Unit) {
+    var sort by remember { mutableStateOf(MarkSort.Newest) }
+    val sorted = remember(marks, sort) { sortMarks(marks, sort) }
+    val totalBytes = remember(marks) { marks.sumOf { it.sizeBytes } }
     ModalBottomSheet(
         onDismissRequest = onClose,
         containerColor = Ink,
@@ -699,7 +734,11 @@ private fun PendingSheet(marks: List<CleanupMark>, nowMs: Long, onCancel: (Strin
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
                 Column(Modifier.weight(1f)) {
                     Text("Waiting to be deleted", color = Color.White, fontSize = Ds.Type.TitleLarge, fontWeight = FontWeight.Bold)
-                    Text("Cancel any file before its time runs out", color = Ds.Palette.Muted, fontSize = Ds.Type.Body)
+                    Text(
+                        if (marks.isEmpty()) "Cancel any file before its time runs out"
+                        else "${marks.size} files" + (if (totalBytes > 0) "  ·  ${formatSize(totalBytes)} to free" else ""),
+                        color = Ds.Palette.Muted, fontSize = Ds.Type.Body
+                    )
                 }
                 if (marks.isNotEmpty()) {
                     Text(
@@ -708,12 +747,18 @@ private fun PendingSheet(marks: List<CleanupMark>, nowMs: Long, onCancel: (Strin
                     )
                 }
             }
+            if (marks.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(MarkSort.values().toList()) { option -> SortChip(option.label, option == sort) { sort = option } }
+                }
+            }
             Spacer(Modifier.height(12.dp))
             if (marks.isEmpty()) {
                 Text("Nothing is waiting. Swipe a photo or video sideways to mark it.", color = Ds.Palette.Muted, fontSize = Ds.Type.Body, modifier = Modifier.padding(4.dp))
             } else {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(marks.sortedBy { it.dueAtMs }, key = { it.uri }) { m ->
+                LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(sorted, key = { it.uri }) { m ->
                         val shape = RoundedCornerShape(Ds.Radius.Lg)
                         Row(
                             Modifier.fillMaxWidth().clip(shape).background(Color.White.copy(alpha = 0.06f)).border(1.dp, GlassRim, shape).padding(8.dp),
@@ -722,7 +767,10 @@ private fun PendingSheet(marks: List<CleanupMark>, nowMs: Long, onCancel: (Strin
                             MediaThumb(m.uri, m.isVideo, Modifier.size(60.dp).clip(RoundedCornerShape(Ds.Radius.Md)), ContentScale.Crop)
                             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                 Text(m.name, color = Color.White, fontSize = Ds.Type.Body, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text("Deleted in ${formatRemaining(m.remainingMs(nowMs))}", color = Ds.Palette.Bad, fontSize = Ds.Type.Small)
+                                Text(
+                                    "Deleted in ${formatRemaining(m.remainingMs(nowMs))}" + (if (m.sizeBytes > 0) "  ·  ${formatSize(m.sizeBytes)}" else ""),
+                                    color = Ds.Palette.Bad, fontSize = Ds.Type.Small, maxLines = 1, overflow = TextOverflow.Ellipsis
+                                )
                             }
                             Text(
                                 "Cancel", color = Ds.Palette.Cyan, fontSize = Ds.Type.Body, fontWeight = FontWeight.Bold,

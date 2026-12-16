@@ -58,11 +58,18 @@ class CleanupViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private fun key(scope: CleanupScope) = if (scope is CleanupScope.Folder) "f:${scope.name}" else "all"
+
+    /** The date of the file where the person stopped last time in this scope (0 = never). */
+    fun resumeDate(scope: CleanupScope): Long = store.resumeDate(key(scope))
+
+    fun saveResume(scope: CleanupScope, dateAddedSec: Long) = store.setResumeDate(key(scope), dateAddedSec)
+
     fun setScope(scope: CleanupScope) = _state.update { it.copy(scope = scope) }
 
     /** The person swiped this file away: it is deleted in 12 hours unless cancelled. */
     fun mark(item: CleanupMedia) {
-        store.add(CleanupMark(item.uri, item.name, item.isVideo, System.currentTimeMillis()))
+        store.add(CleanupMark(item.uri, item.name, item.isVideo, System.currentTimeMillis(), item.sizeBytes))
         _state.update { it.copy(undoStack = it.undoStack + item.uri) }
         afterChange()
     }

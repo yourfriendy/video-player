@@ -18,7 +18,8 @@ data class CleanupMark(
     val uri: String,
     val name: String,
     val isVideo: Boolean,
-    val markedAtMs: Long
+    val markedAtMs: Long,
+    val sizeBytes: Long = 0L
 ) {
     val dueAtMs: Long get() = markedAtMs + CLEANUP_HOLD_MS
     fun isDue(nowMs: Long) = nowMs >= dueAtMs
@@ -59,6 +60,29 @@ fun cleanupFolderCards(all: List<CleanupMedia>, marked: Set<String>): List<Clean
         }
         .sortedWith(compareByDescending<CleanupFolderCard> { it.count }.thenBy { it.name.lowercase() })
 
+/** How the "waiting to be deleted" list is ordered. */
+enum class MarkSort(val label: String) {
+    Newest("Newest"), Oldest("Oldest"), Biggest("Biggest"), Smallest("Smallest")
+}
+
+/** Newest/Oldest is by when the file was swiped away; Biggest/Smallest is by file size. */
+fun sortMarks(marks: List<CleanupMark>, sort: MarkSort): List<CleanupMark> = when (sort) {
+    MarkSort.Newest -> marks.sortedByDescending { it.markedAtMs }
+    MarkSort.Oldest -> marks.sortedBy { it.markedAtMs }
+    MarkSort.Biggest -> marks.sortedWith(compareByDescending<CleanupMark> { it.sizeBytes }.thenByDescending { it.markedAtMs })
+    MarkSort.Smallest -> marks.sortedWith(compareBy<CleanupMark> { it.sizeBytes }.thenByDescending { it.markedAtMs })
+}
+
+/**
+ * Where to start when Cleanup opens again: the first file added on or after the date you stopped at.
+ * The queue is oldest first, so everything before it was already looked at.
+ */
+fun resumeIndex(queue: List<CleanupMedia>, resumeDateSec: Long): Int {
+    if (queue.isEmpty() || resumeDateSec <= 0L) return 0
+    val i = queue.indexOfFirst { it.dateAddedSec >= resumeDateSec }
+    return if (i >= 0) i else queue.lastIndex
+}
+
 fun dueMarks(marks: List<CleanupMark>, nowMs: Long): List<CleanupMark> = marks.filter { it.isDue(nowMs) }
 
 /** When the next mark is due, or null if nothing is waiting. */
@@ -77,7 +101,7 @@ fun formatRemaining(ms: Long): String {
 /** Plain-text form for storage (one mark per line, tab separated), so it needs no JSON and is easy to test. */
 fun encodeMarks(marks: List<CleanupMark>): String =
     marks.joinToString("\n") { m ->
-        listOf(m.uri, m.name.replace('\t', ' ').replace('\n', ' '), if (m.isVideo) "1" else "0", m.markedAtMs.toString())
+        listOf(m.uri, m.name.replace('\t', ' ').replace('\n', ' '), if (m.isVideo) "1" else "0", m.markedAtMs.toString(), m.sizeBytes.toString())
             .joinToString("\t")
     }
 
@@ -85,5 +109,6 @@ fun decodeMarks(text: String): List<CleanupMark> =
     text.lineSequence().mapNotNull { line ->
         val p = line.split('\t')
         val at = p.getOrNull(3)?.toLongOrNull()
-        if (p.size == 4 && p[0].isNotBlank() && at != null) CleanupMark(p[0], p[1], p[2] == "1", at) else null
+        // 4 fields = saved by the first version (no size), 5 fields = with size
+        if (p.size >= 4 && p[0].isNotBlank() && at != null) CleanupMark(p[0], p[1], p[2] == "1", at, p.getOrNull(4)?.toLongOrNull() ?: 0L) else null
     }.toList()

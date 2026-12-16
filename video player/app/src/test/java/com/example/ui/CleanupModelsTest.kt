@@ -3,6 +3,9 @@ package com.example.ui
 import com.example.ui.model.CLEANUP_HOLD_MS
 import com.example.ui.model.CleanupMark
 import com.example.ui.model.CleanupMedia
+import com.example.ui.model.MarkSort
+import com.example.ui.model.resumeIndex
+import com.example.ui.model.sortMarks
 import com.example.ui.model.CleanupScope
 import com.example.ui.model.cleanupFolderCards
 import com.example.ui.model.cleanupFolders
@@ -98,5 +101,40 @@ class CleanupModelsTest {
         assertTrue(cards[1].coverIsVideo)
         // a marked file no longer counts and can no longer be the cover
         assertEquals("1", cleanupFolderCards(all, setOf("2"))[0].coverUri)
+    }
+
+    @Test
+    fun waitingListSortsNewOldBigAndSmall() {
+        val a = CleanupMark("a", "a", false, markedAtMs = 100, sizeBytes = 50)
+        val b = CleanupMark("b", "b", false, markedAtMs = 300, sizeBytes = 10)
+        val c = CleanupMark("c", "c", true, markedAtMs = 200, sizeBytes = 900)
+        val all = listOf(a, b, c)
+        assertEquals(listOf("b", "c", "a"), sortMarks(all, MarkSort.Newest).map { it.uri })
+        assertEquals(listOf("a", "c", "b"), sortMarks(all, MarkSort.Oldest).map { it.uri })
+        assertEquals(listOf("c", "a", "b"), sortMarks(all, MarkSort.Biggest).map { it.uri })
+        assertEquals(listOf("b", "a", "c"), sortMarks(all, MarkSort.Smallest).map { it.uri })
+    }
+
+    @Test
+    fun marksKeepTheirSizeAndOldSavesStillLoad() {
+        val back = decodeMarks(encodeMarks(listOf(CleanupMark("u", "n", false, 5, 1234))))
+        assertEquals(1234L, back[0].sizeBytes)
+        // saved by the first version: four fields, no size
+        val old = decodeMarks("content://x/1\tIMG.jpg\t0\t777")
+        assertEquals(1, old.size)
+        assertEquals(0L, old[0].sizeBytes)
+        assertEquals(777L, old[0].markedAtMs)
+    }
+
+    @Test
+    fun reopeningResumesWhereYouStopped() {
+        val q = listOf(media("1", "A", 10), media("2", "A", 20), media("3", "A", 30))
+        assertEquals(0, resumeIndex(q, 0))
+        assertEquals(1, resumeIndex(q, 20))
+        // the file you stopped on was deleted: start at the next one
+        assertEquals(2, resumeIndex(q, 25))
+        // everything is older than where you stopped: show the last one, not the first
+        assertEquals(2, resumeIndex(q, 99))
+        assertEquals(0, resumeIndex(emptyList(), 50))
     }
 }

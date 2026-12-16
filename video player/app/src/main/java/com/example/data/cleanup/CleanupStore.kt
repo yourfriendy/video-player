@@ -24,8 +24,19 @@ class CleanupStore(context: Context) {
     @Synchronized
     fun remove(uris: Set<String>) = save(marks().filter { it.uri !in uris })
 
+    /** Where the person stopped (the date of the file on screen) for one scope: "all" or "f:<folder>". */
+    @Synchronized
+    fun resumeDate(scopeKey: String): Long = prefs.getLong("resume:$scopeKey", 0L)
+
+    @Synchronized
+    fun setResumeDate(scopeKey: String, dateAddedSec: Long) {
+        prefs.edit().putLong("resume:$scopeKey", dateAddedSec).apply()
+    }
+
+    // commit(), not apply(): the marks are written to storage before the call returns, so closing the app
+    // right after a swipe can never lose them
     private fun save(list: List<CleanupMark>) {
-        prefs.edit().putString(KEY, encodeMarks(list)).apply()
+        prefs.edit().putString(KEY, encodeMarks(list)).commit()
     }
 
     private companion object {
