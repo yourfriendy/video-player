@@ -78,16 +78,16 @@ You are working on **repo**. File types here: .kt x115, .xml x16, .md x11, .kts 
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START (rewritten by `python3 brain/brain.py index`; keep this block small) -->
-_2026-12-16: 216 files, 40,537 lines, 1000 symbols. Biggest areas:_
+_2026-12-16: 216 files, 40,572 lines, 1002 symbols. Biggest areas:_
 
 | Area | Files | Lines |
 |---|---:|---:|
-| `video player` | 181 | 35,199 |
-| `(root)` | 7 | 1,583 |
+| `video player` | 181 | 35,221 |
+| `(root)` | 7 | 1,594 |
 | `brain` | 7 | 1,502 |
 | `patches` | 1 | 1,166 |
 | `.github` | 8 | 692 |
-| `docs` | 7 | 285 |
+| `docs` | 7 | 287 |
 | `.claude` | 4 | 102 |
 | `.githooks` | 1 | 8 |
 <!-- AUTO:END -->

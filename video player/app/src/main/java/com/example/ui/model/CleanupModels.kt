@@ -37,7 +37,7 @@ fun cleanupQueue(all: List<CleanupMedia>, scope: CleanupScope, marked: Set<Strin
     all.asSequence()
         .filter { it.uri !in marked }
         .filter { scope is CleanupScope.All || (scope is CleanupScope.Folder && it.folder == scope.name) }
-        .sortedBy { it.dateAddedSec }
+        .sortedWith(compareBy<CleanupMedia>({ it.dateAddedSec }, { it.uri }))
         .toList()
 
 /** Folder names with how many unmarked files each holds, biggest first. */
@@ -74,12 +74,15 @@ fun sortMarks(marks: List<CleanupMark>, sort: MarkSort): List<CleanupMark> = whe
 }
 
 /**
- * Where to start when Cleanup opens again: the first file added on or after the date you stopped at.
- * The queue is oldest first, so everything before it was already looked at.
+ * Where to start when Cleanup opens again. The queue is ordered by date added, then by uri, so the order is the same
+ * every time. Start at the file you stopped on, or at the first one after it if that file is gone or already marked.
+ * Everything before it was already looked at.
  */
-fun resumeIndex(queue: List<CleanupMedia>, resumeDateSec: Long): Int {
-    if (queue.isEmpty() || resumeDateSec <= 0L) return 0
-    val i = queue.indexOfFirst { it.dateAddedSec >= resumeDateSec }
+fun resumeIndex(queue: List<CleanupMedia>, resumeDateSec: Long, resumeUri: String): Int {
+    if (queue.isEmpty() || (resumeDateSec <= 0L && resumeUri.isEmpty())) return 0
+    val i = queue.indexOfFirst { m ->
+        m.dateAddedSec > resumeDateSec || (m.dateAddedSec == resumeDateSec && m.uri >= resumeUri)
+    }
     return if (i >= 0) i else queue.lastIndex
 }
 

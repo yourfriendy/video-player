@@ -7,7 +7,7 @@ addition_isCorrect	fn	video player/app/src/test/java/com/example/ExampleUnitTest
 addSubtitleFile	fn	video player/app/src/main/java/com/example/ui/components/MovieModeControls.kt:581
 addVideoToPlaylist	fn	video player/app/src/main/java/com/example/data/repository/VideoRepository.kt:333
 addWatchLater	fn	video player/app/src/main/java/com/example/data/repository/VideoRepository.kt:341
-afterChange	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:107
+afterChange	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:110
 agoExact	fn	video player/app/src/main/java/com/example/ui/components/DownloaderScreen.kt:640
 AlbumGroup	class	video player/app/src/main/java/com/example/ui/model/MusicModels.kt:17
 albumsAreSortedByNameAndSongsFollowTheTrackOrder	fn	video player/app/src/test/java/com/example/ui/MusicModelsTest.kt:44
@@ -75,10 +75,10 @@ cameraNamesBecomeADate	fn	video player/app/src/test/java/com/example/ui/SmartTit
 cancel	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:19
 cancel	fn	video player/app/src/main/java/com/example/data/universal/UniversalDownloader.kt:121
 cancel	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:277
-cancel	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:95
+cancel	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:98
 cancel	fn	video player/engine/src/main/java/com/example/engine/EngineCore.kt:113
 cancelAll	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:22
-cancelAll	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:101
+cancelAll	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:104
 cancelAll	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:147
 cancelDownload	fn	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:279
 cancelViewerLoading	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:359
@@ -126,9 +126,9 @@ CleanupRepository	class	video player/app/src/main/java/com/example/data/cleanup/
 CleanupScheduler	class	video player/app/src/main/java/com/example/data/cleanup/CleanupWorker.kt:35
 CleanupScope	class	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:30
 CleanupStore	class	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:9
-CleanupUiState	class	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:22
+CleanupUiState	class	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:23
 cleanupVideoRecords	fn	video player/app/src/main/java/com/example/data/repository/VideoRepository.kt:423
-CleanupViewModel	class	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:39
+CleanupViewModel	class	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:40
 CleanupWorker	class	video player/app/src/main/java/com/example/data/cleanup/CleanupWorker.kt:13
 clear	fn	video player/app/src/main/java/com/example/data/Diagnostics.kt:21
 clear	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:288
@@ -145,7 +145,7 @@ compactCount	fn	video player/app/src/main/java/com/example/ui/components/Profile
 connect	fn	video player/app/src/main/java/com/example/data/music/MusicPlayerManager.kt:67
 connect	fn	video player/app/src/main/java/com/example/data/universal/engine/EngineClient.kt:118
 consumeLibraryDirty	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:74
-consumeRestored	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:93
+consumeRestored	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:96
 consumeToast	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:492
 Contract	class	video player/app/src/main/java/com/example/IgLoginActivity.kt:236
 copy	fn	video player/app/src/main/java/com/example/ui/components/ProfileViewer.kt:601
@@ -164,7 +164,7 @@ dayLabel	fn	video player/app/src/main/java/com/example/ui/components/DownloaderS
 decimalAndNamedCodesAreDecoded	fn	video player/app/src/test/java/com/example/data/download/HtmlTextTest.kt:31
 decode	fn	video player/app/src/main/java/com/example/data/download/HtmlText.kt:26
 decodeHtml	fn	video player/app/src/main/java/com/example/data/download/InstagramParser.kt:137
-decodeMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:108
+decodeMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:111
 decodeOne	fn	video player/app/src/main/java/com/example/data/download/HtmlText.kt:37
 deleteDownload	fn	video player/app/src/main/java/com/example/data/universal/engine/EngineManager.kt:110
 deleteDownloads	fn	video player/app/src/main/java/com/example/data/update/AppUpdateService.kt:197
@@ -209,7 +209,7 @@ dp	fn	video player/app/src/main/java/com/example/ExternalVideoActivity.kt:212
 dp	fn	video player/app/src/main/java/com/example/IgLoginActivity.kt:66
 dp	fn	video player/engine/src/main/java/com/example/engine/EngineActivity.kt:36
 Ds	class	video player/app/src/main/java/com/example/ui/theme/DesignSystem.kt:23
-dueMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:86
+dueMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:89
 DurationRange	class	video player/app/src/main/java/com/example/ui/model/FeedFilter.kt:10
 durationText	fn	video player/app/src/main/java/com/example/ui/components/ProfileViewer.kt:185
 elapsedText	fn	video player/app/src/main/java/com/example/ui/components/ProfileViewer.kt:124
@@ -218,7 +218,7 @@ emptyNameFallsBackToTheOriginal	fn	video player/app/src/test/java/com/example/ui
 emptySectionsAreLeftOutOfTheReport	fn	video player/app/src/test/java/com/example/data/DiagnosticsTest.kt:30
 enableAlerts	fn	video player/app/src/main/java/com/example/ui/components/DownloaderScreen.kt:352
 enc	fn	video player/app/src/main/java/com/example/data/download/InstagramStoryService.kt:425
-encodeMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:102
+encodeMarks	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:105
 EngineActivity	class	video player/engine/src/main/java/com/example/engine/EngineActivity.kt:25
 engineApkInTheSameReleaseNeverReplacesTheAppApk	fn	video player/app/src/test/java/com/example/data/update/UpdateParserTest.kt:45
 EngineClient	class	video player/app/src/main/java/com/example/data/universal/engine/EngineClient.kt:37
@@ -326,9 +326,9 @@ formatDuration	fn	video player/app/src/main/java/com/example/data/universal/Univ
 formatDuration	fn	video player/app/src/main/java/com/example/ui/components/SharePopup.kt:711
 FormatInfo	class	video player/app/src/main/java/com/example/data/universal/UniversalModels.kt:10
 formatMovieTime	fn	video player/app/src/main/java/com/example/ui/model/MovieMode.kt:75
-formatRemaining	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:92
+formatRemaining	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:95
 formatSeconds	fn	video player/app/src/main/java/com/example/ui/components/MetadataBottomSheet.kt:515
-formatSize	fn	video player/app/src/main/java/com/example/ui/components/CleanupScreen.kt:787
+formatSize	fn	video player/app/src/main/java/com/example/ui/components/CleanupScreen.kt:788
 formatSongTime	fn	video player/app/src/main/java/com/example/ui/model/MusicModels.kt:80
 formatTime	fn	video player/app/src/main/java/com/example/ui/components/VideoInfoOverlay.kt:355
 formattingHelpers	fn	video player/app/src/test/java/com/example/data/universal/UniversalModelsTest.kt:194
@@ -445,7 +445,7 @@ itemToStory	fn	video player/app/src/main/java/com/example/data/download/Instagra
 jsonNullAndEmptyStringAreNotGiven	fn	video player/app/src/test/java/com/example/data/universal/EngineInfoParserTest.kt:37
 jumpTo	fn	video player/app/src/main/java/com/example/data/music/MusicPlayerManager.kt:156
 keepsOnlyTheLatestSixtyEvents	fn	video player/app/src/test/java/com/example/data/DiagnosticsTest.kt:11
-key	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:61
+key	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:62
 kotlinFiles	fn	video player/app/src/test/java/com/example/ui/DesignTokensLintTest.kt:16
 lastSrc	fn	video player/app/src/main/java/com/example/data/download/InstagramParser.kt:898
 launchInstall	fn	video player/app/src/main/java/com/example/data/universal/engine/EngineManager.kt:108
@@ -487,7 +487,7 @@ lookUp	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:1
 lookUp	fn	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:188
 lookupProfile	fn	video player/app/src/main/java/com/example/data/download/InstagramStoryService.kt:363
 MainActivity	class	video player/app/src/main/java/com/example/MainActivity.kt:60
-mark	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:71
+mark	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:74
 markIsNotDueBeforeTwelveHoursAndIsDueAfter	fn	video player/app/src/test/java/com/example/ui/CleanupModelsTest.kt:33
 marks	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:13
 markSeen	fn	video player/app/src/main/java/com/example/ui/components/GestureTour.kt:59
@@ -530,7 +530,7 @@ newestComesFirstAndOldOnesFallOff	fn	video player/app/src/test/java/com/example/
 next	fn	video player/app/src/main/java/com/example/data/music/MusicPlayerManager.kt:137
 next	fn	video player/app/src/main/java/com/example/ui/components/ProfileViewer.kt:272
 next	fn	video player/app/src/main/java/com/example/ui/model/MovieMode.kt:35
-nextDueAtMs	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:89
+nextDueAtMs	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:92
 nodes	fn	video player/app/src/main/java/com/example/ui/theme/AppIcons.kt:25
 noLaunchTimeBlockingPermissionGate	fn	video player/app/src/test/java/com/example/ui/DesignTokensLintTest.kt:49
 noPictureMeansEmptyList	fn	video player/app/src/test/java/com/example/data/download/InstagramParserTest.kt:489
@@ -715,7 +715,7 @@ record	fn	video player/app/src/main/java/com/example/data/download/StoryAlerts.k
 recordWatchStart	fn	video player/app/src/main/java/com/example/data/repository/VideoRepository.kt:294
 reelCaptionIsNeverTakenAsTheRepostNote	fn	video player/app/src/test/java/com/example/data/download/InstagramParserTest.kt:462
 reelPreviewNeedsItsVideoLookedUp	fn	video player/app/src/test/java/com/example/data/download/InstagramParserTest.kt:357
-refresh	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:50
+refresh	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:51
 refreshEngineStatus	fn	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:97
 rejectsThingsThatAreNotUsers	fn	video player/app/src/test/java/com/example/data/download/InstagramParserTest.kt:132
 release	fn	video player/app/src/main/java/com/example/data/download/IgWebFetcher.kt:183
@@ -759,8 +759,9 @@ resolveNow	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileCon
 resolveRepost	fn	video player/app/src/main/java/com/example/data/download/InstagramDownloader.kt:75
 Result	class	video player/app/src/main/java/com/example/data/download/IgWebFetcher.kt:33
 resumeDate	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:29
-resumeDate	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:64
-resumeIndex	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:80
+resumeIndex	fn	video player/app/src/main/java/com/example/ui/model/CleanupModels.kt:81
+resumeIsExactEvenWhenHundredsOfFilesShareOneDate	fn	video player/app/src/test/java/com/example/ui/CleanupModelsTest.kt:143
+resumeUri	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:32
 retry	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:295
 retry	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:126
 retryPeople	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:528
@@ -776,14 +777,14 @@ runUpdate	fn	video player/engine/src/main/java/com/example/engine/EngineActivity
 safeFileName	fn	video player/app/src/main/java/com/example/data/universal/UniversalModels.kt:394
 sameDay	fn	video player/app/src/main/java/com/example/ui/components/ProfileViewer.kt:145
 SampleVideoSpec	class	video player/app/src/main/java/com/example/data/repository/VideoRepository.kt:432
-save	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:38
+save	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:41
 save	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:438
 saveAll	fn	video player/app/src/main/java/com/example/data/download/PeopleStore.kt:53
 saveAll	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:443
 Saved	class	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:41
 SavedPerson	class	video player/app/src/main/java/com/example/data/download/PeopleStore.kt:8
 saveNow	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:452
-saveResume	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:66
+saveResume	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:69
 saveStream	fn	video player/app/src/main/java/com/example/data/download/InstagramDownloader.kt:252
 saveToLibrary	fn	video player/app/src/main/java/com/example/data/universal/UniversalDownloader.kt:139
 scanForUrl	fn	video player/app/src/main/java/com/example/data/download/InstagramParser.kt:108
@@ -824,9 +825,9 @@ setPlaybackSpeed	fn	video player/app/src/main/java/com/example/data/local/Settin
 setQuery	fn	video player/app/src/main/java/com/example/ui/viewmodel/MusicViewModel.kt:73
 setQueueOpen	fn	video player/app/src/main/java/com/example/ui/viewmodel/MusicViewModel.kt:79
 setRecentSearches	fn	video player/app/src/main/java/com/example/data/local/SettingsManager.kt:105
-setResumeDate	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:32
+setResume	fn	video player/app/src/main/java/com/example/data/cleanup/CleanupStore.kt:35
 setSave	fn	video player/app/src/main/java/com/example/ui/viewmodel/ProfileController.kt:434
-setScope	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:68
+setScope	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:71
 setShuffleMode	fn	video player/app/src/main/java/com/example/data/local/SettingsManager.kt:82
 setSleepTimer	fn	video player/app/src/main/java/com/example/data/music/MusicPlayerManager.kt:175
 setSort	fn	video player/app/src/main/java/com/example/ui/viewmodel/MusicViewModel.kt:72
@@ -880,6 +881,7 @@ start	fn	video player/app/src/main/java/com/example/service/DownloadKeepAliveSer
 startDownload	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:180
 startDownload	fn	video player/app/src/main/java/com/example/ui/viewmodel/AppUpdateViewModel.kt:113
 startDownload	fn	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:239
+startIndex	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:65
 startInstagram	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:232
 startLookUp	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:124
 startPlayback	fn	video player/app/src/main/java/com/example/ExternalVideoActivity.kt:134
@@ -942,7 +944,7 @@ tryEndpoint	fn	video player/app/src/main/java/com/example/data/download/Instagra
 turnOn	fn	video player/app/src/main/java/com/example/ui/components/ProfileScreen.kt:497
 Type	class	video player/app/src/main/java/com/example/ui/theme/DesignSystem.kt:65
 understandsUsernamesAndLinks	fn	video player/app/src/test/java/com/example/data/download/InstagramParserTest.kt:114
-undo	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:78
+undo	fn	video player/app/src/main/java/com/example/ui/viewmodel/CleanupViewModel.kt:81
 universal	fn	video player/app/src/main/java/com/example/service/ShareDownloads.kt:92
 UniversalDownloader	class	video player/app/src/main/java/com/example/data/universal/UniversalDownloader.kt:33
 UniversalDownloadViewModel	class	video player/app/src/main/java/com/example/ui/viewmodel/UniversalDownloadViewModel.kt:62

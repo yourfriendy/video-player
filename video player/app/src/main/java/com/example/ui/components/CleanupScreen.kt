@@ -59,6 +59,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -107,7 +108,6 @@ import com.example.ui.model.CleanupMark
 import com.example.ui.model.CleanupMedia
 import com.example.ui.model.CleanupScope
 import com.example.ui.model.MarkSort
-import com.example.ui.model.resumeIndex
 import com.example.ui.model.sortMarks
 import com.example.ui.model.formatRemaining
 import com.example.ui.theme.AppIcons
@@ -147,21 +147,22 @@ fun CleanupScreen(onBack: () -> Unit, modifier: Modifier = Modifier, vm: Cleanup
     ImmersiveBars()
 
     val queue = remember(state.all, state.marks, state.scope) { state.queue }
-    val pager = rememberPagerState { queue.size }
+    // The pager is created already standing on the file you stopped at (once the files are loaded), never moved there
+    // afterwards. It is rebuilt when you switch folder, so each folder keeps its own spot.
+    val ready = state.hasAccess && !state.loading
+    val pager = key(ready, state.scope) {
+        val start = remember { if (ready) vm.startIndex(queue, state.scope) else 0 }
+        rememberPagerState(initialPage = start) { queue.size }
+    }
     val current = queue.getOrNull(pager.currentPage)
     val latestQueue by rememberUpdatedState(queue)
 
-    // Reopening Cleanup continues where you stopped, instead of showing the first photos again
-    var resumed by remember(state.scope) { mutableStateOf(false) }
-    LaunchedEffect(state.scope, state.loading, state.hasAccess) {
-        if (state.loading || !state.hasAccess) return@LaunchedEffect
-        if (latestQueue.isNotEmpty()) pager.scrollToPage(resumeIndex(latestQueue, vm.resumeDate(state.scope)))
-        resumed = true
-    }
-    LaunchedEffect(state.scope, resumed) {
-        if (!resumed) return@LaunchedEffect
-        snapshotFlow { pager.settledPage }.collect { page ->
-            latestQueue.getOrNull(page)?.let { vm.saveResume(state.scope, it.dateAddedSec) }
+    // Save the file on screen every time the page changes. The first value is the start page itself, so nothing
+    // can overwrite your spot with the first photo.
+    LaunchedEffect(ready, state.scope) {
+        if (!ready) return@LaunchedEffect
+        snapshotFlow { pager.currentPage }.collect { page ->
+            latestQueue.getOrNull(page)?.let { vm.saveResume(state.scope, it) }
         }
     }
     val scope = rememberCoroutineScope()

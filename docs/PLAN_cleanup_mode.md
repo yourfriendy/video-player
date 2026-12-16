@@ -12,6 +12,8 @@ Goal: separate screen to review photos and videos; swipe sideways to mark, scrol
 
 - [x] Round 3: resume where you stopped (per folder/all), marks saved with commit(), delete box sorts Newest/Oldest/Biggest/Smallest and shows sizes
 
+- [x] Round 4: resume fixed (pager built on the saved spot; spot no longer overwritten at open; stable order for files sharing one date)
+
 ## Owner decisions
 - Order is oldest first. Say if newest first is better.
 - Android 10 (API 29) cannot delete silently; All files access works from Android 11.

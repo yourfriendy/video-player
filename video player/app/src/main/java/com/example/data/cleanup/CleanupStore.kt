@@ -24,13 +24,16 @@ class CleanupStore(context: Context) {
     @Synchronized
     fun remove(uris: Set<String>) = save(marks().filter { it.uri !in uris })
 
-    /** Where the person stopped (the date of the file on screen) for one scope: "all" or "f:<folder>". */
+    /** Where the person stopped, per scope ("all" or "f:<folder>"): the date and uri of the file that was on screen. */
     @Synchronized
-    fun resumeDate(scopeKey: String): Long = prefs.getLong("resume:$scopeKey", 0L)
+    fun resumeDate(scopeKey: String): Long = prefs.getLong("resume_date:$scopeKey", 0L)
 
     @Synchronized
-    fun setResumeDate(scopeKey: String, dateAddedSec: Long) {
-        prefs.edit().putLong("resume:$scopeKey", dateAddedSec).apply()
+    fun resumeUri(scopeKey: String): String = prefs.getString("resume_uri:$scopeKey", "").orEmpty()
+
+    @Synchronized
+    fun setResume(scopeKey: String, dateAddedSec: Long, uri: String) {
+        prefs.edit().putLong("resume_date:$scopeKey", dateAddedSec).putString("resume_uri:$scopeKey", uri).commit()
     }
 
     // commit(), not apply(): the marks are written to storage before the call returns, so closing the app

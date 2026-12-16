@@ -12,6 +12,7 @@ import com.example.ui.model.CleanupMedia
 import com.example.ui.model.CleanupScope
 import com.example.ui.model.CleanupFolderCard
 import com.example.ui.model.cleanupFolderCards
+import com.example.ui.model.resumeIndex
 import com.example.ui.model.cleanupQueue
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,10 +61,12 @@ class CleanupViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun key(scope: CleanupScope) = if (scope is CleanupScope.Folder) "f:${scope.name}" else "all"
 
-    /** The date of the file where the person stopped last time in this scope (0 = never). */
-    fun resumeDate(scope: CleanupScope): Long = store.resumeDate(key(scope))
+    /** Where to start in this scope: the index of the file the person stopped on last time. */
+    fun startIndex(queue: List<CleanupMedia>, scope: CleanupScope): Int =
+        resumeIndex(queue, store.resumeDate(key(scope)), store.resumeUri(key(scope)))
 
-    fun saveResume(scope: CleanupScope, dateAddedSec: Long) = store.setResumeDate(key(scope), dateAddedSec)
+    /** Remember the file that is on screen, so the next visit starts here. */
+    fun saveResume(scope: CleanupScope, item: CleanupMedia) = store.setResume(key(scope), item.dateAddedSec, item.uri)
 
     fun setScope(scope: CleanupScope) = _state.update { it.copy(scope = scope) }
 

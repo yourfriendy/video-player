@@ -129,12 +129,24 @@ class CleanupModelsTest {
     @Test
     fun reopeningResumesWhereYouStopped() {
         val q = listOf(media("1", "A", 10), media("2", "A", 20), media("3", "A", 30))
-        assertEquals(0, resumeIndex(q, 0))
-        assertEquals(1, resumeIndex(q, 20))
-        // the file you stopped on was deleted: start at the next one
-        assertEquals(2, resumeIndex(q, 25))
+        assertEquals(0, resumeIndex(q, 0, ""))
+        assertEquals(1, resumeIndex(q, 20, "2"))
+        // the file you stopped on was deleted or marked: start at the next one
+        assertEquals(2, resumeIndex(q, 25, "x"))
+        assertEquals(2, resumeIndex(q.filter { it.uri != "2" }, 20, "2") + 1)
         // everything is older than where you stopped: show the last one, not the first
-        assertEquals(2, resumeIndex(q, 99))
-        assertEquals(0, resumeIndex(emptyList(), 50))
+        assertEquals(2, resumeIndex(q, 99, "9"))
+        assertEquals(0, resumeIndex(emptyList(), 50, "1"))
+    }
+
+    @Test
+    fun resumeIsExactEvenWhenHundredsOfFilesShareOneDate() {
+        // photos restored or imported together all get the same added date to the second
+        val q = cleanupQueue((1..300).map { media("u%03d".format(it), "A", 500) }, CleanupScope.All, emptySet())
+        assertEquals("u001", q.first().uri)
+        assertEquals(149, resumeIndex(q, 500, "u150"))
+        // and the order is the same every time, whatever order the phone lists them in
+        val shuffled = cleanupQueue((1..300).map { media("u%03d".format(it), "A", 500) }.reversed(), CleanupScope.All, emptySet())
+        assertEquals(q.map { it.uri }, shuffled.map { it.uri })
     }
 }
