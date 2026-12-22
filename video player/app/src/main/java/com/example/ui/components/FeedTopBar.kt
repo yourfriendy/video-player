@@ -115,11 +115,11 @@ fun FeedTopBar(
 
     // Smooth colour changes for the toggle buttons instead of abrupt swaps
     val searchBg by animateColorAsState(
-        targetValue = if (isSearchActive) Color(0x668B5CF6) else Color.Transparent,
+        targetValue = if (isSearchActive) Color(0x668B7CF2) else Color.Transparent,
         animationSpec = tween(280),
         label = "search_bg"
     )
-    val filterAccent = if (currentFilter is FeedFilter.Favorites) FrostedRose else Color(0xFFC4B5FD)
+    val filterAccent = if (currentFilter is FeedFilter.Favorites) FrostedRose else Color(0xFFBFB2F4)
     val filterIcon = when (currentFilter) {
         is FeedFilter.All -> AppIcons.Videocam
         is FeedFilter.Favorites -> AppIcons.Favorite
@@ -326,7 +326,7 @@ private fun ViewSegment(
     onClick: () -> Unit
 ) {
     val fill by animateColorAsState(
-        targetValue = if (selected) Color(0x668B5CF6) else Color.Transparent,
+        targetValue = if (selected) Color(0x668B7CF2) else Color.Transparent,
         animationSpec = tween(260),
         label = "segment_fill"
     )

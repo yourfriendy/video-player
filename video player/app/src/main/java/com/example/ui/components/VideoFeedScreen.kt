@@ -350,7 +350,7 @@ fun VideoFeedScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = Color(0xFF8B5CF6))
+                CircularProgressIndicator(color = Color(0xFF8B7CF2))
             }
         } else if (filteredVideos.isEmpty()) {
             EmptyFeedView(
@@ -688,7 +688,7 @@ private fun SearchActiveChip(
             .height(44.dp)
             .shadow(6.dp, shape)
             .clip(shape)
-            .background(Brush.horizontalGradient(listOf(Color(0xE68B5CF6), Color(0xE66366F1))))
+            .background(Brush.horizontalGradient(listOf(Color(0xE68B7CF2), Color(0xE67479E6))))
             .clickable(onClick = onOpen)
             .padding(start = 12.dp, end = 4.dp)
             .testTag("search_active_chip"),

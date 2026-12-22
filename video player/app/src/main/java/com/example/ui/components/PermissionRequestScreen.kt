@@ -81,7 +81,7 @@ fun PermissionRequestScreen(
                 modifier = Modifier
                     .size(130.dp)
                     .clip(RoundedCornerShape(28.dp))
-                    .background(Color(0x338B5CF6))
+                    .background(Color(0x338B7CF2))
                     .border(1.dp, GlassBorder, RoundedCornerShape(28.dp)),
                 contentAlignment = Alignment.Center
             ) {
@@ -202,7 +202,7 @@ fun PermissionRequestScreen(
                 ) {
                     Text(
                         text = stringResource(R.string.just_save_stories_reels_and_videos),
-                        color = Color(0xFF5EEAD4),
+                        color = Color(0xFF6ED6C4),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center
@@ -223,14 +223,14 @@ private fun PrivacyItem(
         Box(
             modifier = Modifier
                 .size(34.dp)
-                .background(Color(0x338B5CF6), CircleShape)
-                .border(1.dp, Color(0x44C4B5FD), CircleShape),
+                .background(Color(0x338B7CF2), CircleShape)
+                .border(1.dp, Color(0x44BFB2F4), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = Color(0xFFC4B5FD),
+                tint = Color(0xFFBFB2F4),
                 modifier = Modifier.size(18.dp)
             )
         }

@@ -164,9 +164,9 @@ fun SideGestureHud(state: SideGestureState, modifier: Modifier = Modifier) {
                 else -> AppIcons.VolumeUp
             }
             val accent = if (isBrightness) {
-                listOf(Color(0xFFFDE68A), Color(0xFFF59E0B))
+                listOf(Color(0xFFFDE68A), Color(0xFFE8A23C))
             } else {
-                listOf(Color(0xFF5EEAD4), Color(0xFF8B5CF6))
+                listOf(Color(0xFF6ED6C4), Color(0xFF8B7CF2))
             }
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,

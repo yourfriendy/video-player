@@ -127,7 +127,7 @@ fun VideoInfoOverlay(
                 Icon(
                     imageVector = AppIcons.Folder,
                     contentDescription = null,
-                    tint = Color(0xFF5EEAD4),
+                    tint = Color(0xFF6ED6C4),
                     modifier = Modifier.size(13.dp)
                 )
                 Spacer(modifier = Modifier.width(5.dp))
@@ -146,10 +146,10 @@ fun VideoInfoOverlay(
                 Icon(
                     imageVector = AppIcons.Hd,
                     contentDescription = "HD",
-                    tint = Color(0xFFC4B5FD),
+                    tint = Color(0xFFBFB2F4),
                     modifier = Modifier
-                        .background(Color(0x33A78BFA), RoundedCornerShape(8.dp))
-                        .border(1.dp, Color(0x44A78BFA), RoundedCornerShape(8.dp))
+                        .background(Color(0x33A598F5), RoundedCornerShape(8.dp))
+                        .border(1.dp, Color(0x44A598F5), RoundedCornerShape(8.dp))
                         .padding(horizontal = 5.dp, vertical = 2.dp)
                         .size(14.dp)
                 )
@@ -165,7 +165,7 @@ fun VideoInfoOverlay(
                     .width(3.dp)
                     .fillMaxHeight()
                     .clip(CircleShape)
-                    .background(Brush.verticalGradient(listOf(Color(0xFF5EEAD4), Color(0xFF8B5CF6))))
+                    .background(Brush.verticalGradient(listOf(Color(0xFF6ED6C4), Color(0xFF8B7CF2))))
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
@@ -191,10 +191,10 @@ fun VideoInfoOverlay(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            InfoChip(AppIcons.Storage, video.formattedSize, Color(0xFF5EEAD4))
-            InfoChip(AppIcons.Timer, video.formattedDuration, Color(0xFFA78BFA))
+            InfoChip(AppIcons.Storage, video.formattedSize, Color(0xFF6ED6C4))
+            InfoChip(AppIcons.Timer, video.formattedDuration, Color(0xFFA598F5))
             if (video.formattedDateShort.isNotBlank()) {
-                InfoChip(AppIcons.CalendarMonth, video.formattedDateShort, Color(0xFFFBBF24), Modifier.weight(1f, fill = false))
+                InfoChip(AppIcons.CalendarMonth, video.formattedDateShort, Color(0xFFEDB947), Modifier.weight(1f, fill = false))
             }
         }
 
@@ -252,14 +252,14 @@ fun VideoInfoOverlay(
                     .fillMaxWidth(currentRatio)
                     .height(trackHeight)
                     .clip(CircleShape)
-                    .background(Brush.horizontalGradient(listOf(Color(0xFF5EEAD4), Color(0xFF8B5CF6))))
+                    .background(Brush.horizontalGradient(listOf(Color(0xFF6ED6C4), Color(0xFF8B7CF2))))
             )
             // Playhead with a soft cyan glow
             Box(modifier = Modifier.fillMaxWidth(currentRatio), contentAlignment = Alignment.CenterEnd) {
                 Box(
                     modifier = Modifier
                         .size(thumbSize)
-                        .shadow(10.dp, CircleShape, ambientColor = Color(0xFF5EEAD4), spotColor = Color(0xFF5EEAD4))
+                        .shadow(10.dp, CircleShape, ambientColor = Color(0xFF6ED6C4), spotColor = Color(0xFF6ED6C4))
                         .background(Color.White, CircleShape)
                 )
             }
@@ -279,7 +279,7 @@ fun VideoInfoOverlay(
                         }
                         .onSizeChanged { bubbleWidthPx = it.width }
                         .background(Color(0xF2111827), RoundedCornerShape(12.dp))
-                        .border(1.dp, Color(0x805EEAD4), RoundedCornerShape(12.dp))
+                        .border(1.dp, Color(0x806ED6C4), RoundedCornerShape(12.dp))
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
@@ -294,7 +294,7 @@ fun VideoInfoOverlay(
             Text(
                 text = formatTime(displayProgressMs),
                 style = TimeStyle,
-                color = if (isScrubbing) Color(0xFF5EEAD4) else Color(0xB3FFFFFF)
+                color = if (isScrubbing) Color(0xFF6ED6C4) else Color(0xB3FFFFFF)
             )
             Text(
                 text = formatTime(safeTotal),
@@ -346,8 +346,8 @@ private fun KindChip(label: String) {
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,
         modifier = Modifier
-            .background(Color(0x338B5CF6), CircleShape)
-            .border(1.dp, Color(0x558B5CF6), CircleShape)
+            .background(Color(0x338B7CF2), CircleShape)
+            .border(1.dp, Color(0x558B7CF2), CircleShape)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     )
 }

@@ -73,7 +73,7 @@ fun BoxScope.PlayPauseFeedback(isPlaying: Boolean, isCurrentPage: Boolean, userA
         if (p < 1f) {
             val factor = if (wasPause) 1f - 0.55f * p else 0.42f + 0.58f * p
             drawCircle(
-                color = Color(0xFFC4B5FD),
+                color = Color(0xFFBFB2F4),
                 alpha = (1f - p) * 0.6f,
                 radius = size.minDimension / 2f * factor,
                 style = Stroke(width = (1f + 3f * (1f - p)).dp.toPx())
@@ -93,7 +93,7 @@ fun BoxScope.PlayPauseFeedback(isPlaying: Boolean, isCurrentPage: Boolean, userA
                 .background(Color(0x66000000), CircleShape)
                 .border(
                     1.5.dp,
-                    Brush.linearGradient(listOf(Color(0x99C4B5FD), Color(0x33F43F5E))),
+                    Brush.linearGradient(listOf(Color(0x99BFB2F4), Color(0x33E2566F))),
                     CircleShape
                 ),
             contentAlignment = Alignment.Center

@@ -138,7 +138,7 @@ internal fun ReelsContent(uiState: VideoFeedUiState, viewModel: VideoFeedViewMod
                     if (status is DownloadStatus.Failed) {
                         MessageCard(
                             icon = AppIcons.ErrorOutline,
-                            tint = Color(0xFFFB7185),
+                            tint = Color(0xFFEE7489),
                             text = status.message
                         )
                         Spacer(modifier = Modifier.height(12.dp))
@@ -326,7 +326,7 @@ internal fun AccountStrip(
         }
         Text(
             text = stringResource(R.string.sign_out),
-            color = Color(0xFFFB7185),
+            color = Color(0xFFEE7489),
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier
@@ -387,7 +387,7 @@ internal fun ProfileCard(profile: InstagramParser.ProfileInfo, onAvatarClick: ((
                     )
                     if (profile.isVerified) {
                         Spacer(modifier = Modifier.width(5.dp))
-                        Icon(AppIcons.Verified, contentDescription = "Verified", tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Verified, contentDescription = "Verified", tint = Color(0xFF5DB4E6), modifier = Modifier.size(18.dp))
                     }
                 }
                 Text("@${profile.username}", color = Cyan, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -672,7 +672,7 @@ internal fun BusyCard(label: String, progress: Float?, onCancel: (() -> Unit)?) 
             if (onCancel != null) {
                 Text(
                     text = stringResource(R.string.cancel_2),
-                    color = Color(0xFFFB7185),
+                    color = Color(0xFFEE7489),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier

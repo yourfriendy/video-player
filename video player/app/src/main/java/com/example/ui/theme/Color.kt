@@ -18,11 +18,11 @@ val GlassHighlight = Color(0x33FFFFFF) // 20% white fill
 // Accent & Ambient Gradient Colors
 val AmbientPurple = Color(0xFF3B0764)
 val AmbientIndigo = Color(0xFF1E1B4B)
-val FrostedRose = Color(0xFFF43F5E)
+val FrostedRose = Color(0xFFE2566F)
 val FrostedRoseLight = Color(0xFFFDA4AF)
-val FrostedViolet = Color(0xFF8B5CF6)
-val FrostedVioletLight = Color(0xFFC4B5FD)
-val FrostedCyan = Color(0xFF38BDF8)
+val FrostedViolet = Color(0xFF8B7CF2)
+val FrostedVioletLight = Color(0xFFBFB2F4)
+val FrostedCyan = Color(0xFF5DB4E6)
 val FrostedEmerald = Color(0xFF10B981)
 
 val OffDarkBackground: Color get() = Slate950

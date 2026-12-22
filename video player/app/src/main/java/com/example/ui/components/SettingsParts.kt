@@ -65,14 +65,14 @@ internal fun SettingsHero(versionName: String, build: Int, modifier: Modifier = 
             .drawBehind {
                 drawRect(
                     brush = Brush.radialGradient(
-                        listOf(Color(0x66F59E0B), Color.Transparent),
+                        listOf(Color(0x66E8A23C), Color.Transparent),
                         center = Offset(size.width * 0.95f, size.height * 0.05f),
                         radius = size.width * 0.6f
                     )
                 )
                 drawRect(
                     brush = Brush.radialGradient(
-                        listOf(Color(0x558B5CF6), Color.Transparent),
+                        listOf(Color(0x558B7CF2), Color.Transparent),
                         center = Offset(size.width * 0.05f, size.height * 0.95f),
                         radius = size.width * 0.6f
                     )

@@ -208,7 +208,7 @@ private fun PopupCard(
             .background(Brush.verticalGradient(listOf(Color(0xFF1B1530), Color(0xFF0B0B14))))
             .border(
                 1.dp,
-                Brush.verticalGradient(listOf(Color(0x55C4B5FD), Color(0x11FFFFFF))),
+                Brush.verticalGradient(listOf(Color(0x55BFB2F4), Color(0x11FFFFFF))),
                 SheetShape
             )
             // Swallow taps so touching the card never counts as "tap outside"
@@ -435,7 +435,7 @@ private fun DownloadingBody(
             )
             Spacer(modifier = Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
-                Text(text = s.phase, color = Color(0xFFC4B5FD), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = s.phase, color = Color(0xFFBFB2F4), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 if (s.detail.isNotBlank()) {
                     Text(text = s.detail, color = Muted, fontSize = 11.sp)
                 }
@@ -541,7 +541,7 @@ private fun FailedBody(
             Icon(
                 imageVector = AppIcons.Warning,
                 contentDescription = null,
-                tint = Color(0xFFFBBF24),
+                tint = Color(0xFFEDB947),
                 modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(10.dp))
@@ -568,12 +568,12 @@ private fun FailedBody(
 @Composable
 private fun QualityChip(option: QualityOption, selected: Boolean, onClick: () -> Unit) {
     val background by animateColorAsState(
-        targetValue = if (selected) Color(0x338B5CF6) else Color(0x14FFFFFF),
+        targetValue = if (selected) Color(0x338B7CF2) else Color(0x14FFFFFF),
         animationSpec = tween(200),
         label = "chip_bg"
     )
     val borderColor by animateColorAsState(
-        targetValue = if (selected) Color(0xFFA78BFA) else Color(0x22FFFFFF),
+        targetValue = if (selected) Color(0xFFA598F5) else Color(0x22FFFFFF),
         animationSpec = tween(200),
         label = "chip_border"
     )

@@ -66,12 +66,12 @@ import com.example.ui.theme.rememberMotionEnabled
 import kotlinx.coroutines.delay
 
 private val ArtGradients = listOf(
-    listOf(Color(0xFF7C3AED), Color(0xFFDB2777)),
-    listOf(Color(0xFF0EA5E9), Color(0xFF6366F1)),
+    listOf(Color(0xFF7A68E6), Color(0xFFDB2777)),
+    listOf(Color(0xFF3E9FD6), Color(0xFF7479E6)),
     listOf(Color(0xFFF97316), Color(0xFFE11D48)),
-    listOf(Color(0xFF10B981), Color(0xFF0EA5E9)),
-    listOf(Color(0xFFF59E0B), Color(0xFFEF4444)),
-    listOf(Color(0xFF8B5CF6), Color(0xFF22D3EE))
+    listOf(Color(0xFF10B981), Color(0xFF3E9FD6)),
+    listOf(Color(0xFFE8A23C), Color(0xFFEF4444)),
+    listOf(Color(0xFF8B7CF2), Color(0xFF22D3EE))
 )
 
 /** A colour pair for an album, always the same for the same album, used when it has no cover picture. */

@@ -51,7 +51,7 @@ import com.example.ui.theme.staggeredEntrance
 /** Soft light that fades down from the top of a sheet. */
 fun Modifier.sheetGlow(): Modifier = background(
     Brush.verticalGradient(
-        colors = listOf(Ds.Palette.Violet.copy(alpha = 0.20f), Ds.Palette.Pink.copy(alpha = 0.06f), Color.Transparent),
+        colors = listOf(Ds.Palette.Violet.copy(alpha = 0.13f), Ds.Palette.Pink.copy(alpha = 0.04f), Color.Transparent),
         endY = 900f
     )
 )
@@ -126,12 +126,12 @@ fun ChoiceChip(
     val shape = RoundedCornerShape(corner.dp)
     val border by animateColorAsState(if (selected) tint.copy(alpha = 0.95f) else Color(0x24FFFFFF), tween(220), label = "chip_border")
     val text by animateColorAsState(if (selected) Color.White else Ds.Palette.SoftText.copy(alpha = 0.78f), tween(220), label = "chip_text")
-    val fillStart by animateColorAsState(if (selected) tint.copy(alpha = 0.95f) else Color(0x14FFFFFF), tween(220), label = "chip_fill_a")
-    val fillEnd by animateColorAsState(if (selected) tint.copy(alpha = 0.55f) else Color(0x0AFFFFFF), tween(220), label = "chip_fill_b")
+    val fillStart by animateColorAsState(if (selected) tint.copy(alpha = 0.80f) else Color(0x14FFFFFF), tween(220), label = "chip_fill_a")
+    val fillEnd by animateColorAsState(if (selected) tint.copy(alpha = 0.45f) else Color(0x0AFFFFFF), tween(220), label = "chip_fill_b")
     Box(
         modifier = modifier
             .popOnSelect(selected)
-            .then(if (selected) Modifier.shadow(10.dp, shape, ambientColor = tint, spotColor = tint) else Modifier)
+            .then(if (selected) Modifier.shadow(5.dp, shape, ambientColor = tint.copy(alpha = 0.5f), spotColor = tint.copy(alpha = 0.5f)) else Modifier)
             .clip(shape)
             .background(Brush.linearGradient(listOf(fillStart, fillEnd)))
             .border(BorderStroke(1.dp, border), shape)
@@ -172,11 +172,11 @@ fun SheetActionCard(
         modifier = modifier
             .fillMaxWidth()
             .staggeredEntrance(entranceIndex)
-            .then(if (hero) Modifier.breathing(0.012f, 3200).shadow(16.dp, shape, ambientColor = tint, spotColor = tint) else Modifier)
+            .then(if (hero) Modifier.breathing(0.008f, 3600).shadow(10.dp, shape, ambientColor = tint.copy(alpha = 0.5f), spotColor = tint.copy(alpha = 0.5f)) else Modifier)
             .clip(shape)
             .background(
                 Brush.linearGradient(
-                    if (hero) listOf(tint.copy(alpha = 0.42f), Ds.Palette.Pink.copy(alpha = 0.16f))
+                    if (hero) listOf(tint.copy(alpha = 0.30f), Ds.Palette.Pink.copy(alpha = 0.10f))
                     else listOf(tint.copy(alpha = 0.16f), tint.copy(alpha = 0.04f))
                 )
             )
@@ -193,7 +193,7 @@ fun SheetActionCard(
             modifier = Modifier
                 .size(if (hero) 52.dp else 42.dp)
                 .clip(CircleShape)
-                .then(if (hero) Modifier.shimmer() else Modifier)
+                .then(if (hero) Modifier.shimmer(strength = 0.14f) else Modifier)
                 .background(
                     if (hero) Brush.linearGradient(listOf(Ds.Palette.Violet, Ds.Palette.Pink))
                     else Brush.linearGradient(listOf(tint.copy(alpha = 0.34f), tint.copy(alpha = 0.14f)))

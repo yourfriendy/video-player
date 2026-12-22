@@ -76,11 +76,11 @@ fun DevCreditCard(versionName: String, build: Int, modifier: Modifier = Modifier
             .padding(top = 10.dp, bottom = 6.dp)
             .clip(shape)
             .background(
-                Brush.verticalGradient(listOf(Color(0x335EEAD4), Color(0x228B5CF6), Color(0x0F000000)))
+                Brush.verticalGradient(listOf(Color(0x336ED6C4), Color(0x228B7CF2), Color(0x0F000000)))
             )
             .border(
                 1.dp,
-                Brush.linearGradient(listOf(Color(0x995EEAD4), Color(0x338B5CF6), Color(0x99F472B6))),
+                Brush.linearGradient(listOf(Color(0x996ED6C4), Color(0x338B7CF2), Color(0x99E985B6))),
                 shape
             )
             .padding(horizontal = 20.dp, vertical = 26.dp)

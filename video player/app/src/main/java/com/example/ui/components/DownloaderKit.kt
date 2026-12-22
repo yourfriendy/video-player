@@ -94,19 +94,19 @@ internal fun AuroraBackground(modifier: Modifier = Modifier) {
                 val h = size.height
                 drawRect(
                     Brush.radialGradient(
-                        listOf(DlViolet.copy(alpha = 0.32f), Color.Transparent),
+                        listOf(DlViolet.copy(alpha = 0.20f), Color.Transparent),
                         center = Offset(w * (0.70f + 0.25f * a), h * (0.02f + 0.06f * b)), radius = w * 1.0f
                     )
                 )
                 drawRect(
                     Brush.radialGradient(
-                        listOf(DlPink.copy(alpha = 0.20f), Color.Transparent),
+                        listOf(DlPink.copy(alpha = 0.10f), Color.Transparent),
                         center = Offset(w * (0.02f + 0.30f * b), h * (0.10f + 0.10f * a)), radius = w * 0.9f
                     )
                 )
                 drawRect(
                     Brush.radialGradient(
-                        listOf(DlCyan.copy(alpha = 0.10f), Color.Transparent),
+                        listOf(DlCyan.copy(alpha = 0.07f), Color.Transparent),
                         center = Offset(w * (0.95f - 0.35f * a), h * (0.88f + 0.05f * b)), radius = w * 0.95f
                     )
                 )
@@ -126,8 +126,8 @@ internal fun GlassCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0x24FFFFFF), Color(0x0AFFFFFF))))
-            .border(1.dp, Brush.verticalGradient(listOf(Color(0x47FFFFFF), Color(0x10FFFFFF))), shape)
+            .background(Brush.verticalGradient(listOf(Color(0x1CFFFFFF), Color(0x08FFFFFF))))
+            .border(1.dp, Brush.verticalGradient(listOf(Color(0x3AFFFFFF), Color(0x0AFFFFFF))), shape)
             .padding(padding),
         content = content
     )
@@ -140,9 +140,10 @@ internal fun GradientTile(icon: ImageVector, size: Dp = 48.dp, colors: List<Colo
     Box(
         modifier = Modifier
             .size(size)
-            .shadow(14.dp, shape, ambientColor = colors.first(), spotColor = colors.last())
+            .shadow(8.dp, shape, ambientColor = colors.first().copy(alpha = 0.6f), spotColor = colors.last().copy(alpha = 0.6f))
             .clip(shape)
-            .background(Brush.linearGradient(colors)),
+            .background(Brush.linearGradient(colors))
+            .background(Brush.verticalGradient(listOf(Color(0x26FFFFFF), Color.Transparent), endY = size.value * 2.2f)),
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(size * 0.5f))
@@ -163,8 +164,8 @@ internal fun HeroCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Brush.linearGradient(accent.map { it.copy(alpha = 0.30f) }))
-            .border(1.dp, Brush.linearGradient(accent.map { it.copy(alpha = 0.60f) }), shape)
+            .background(Brush.linearGradient(accent.map { it.copy(alpha = 0.17f) }))
+            .border(1.dp, Brush.linearGradient(accent.map { it.copy(alpha = 0.38f) }), shape)
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

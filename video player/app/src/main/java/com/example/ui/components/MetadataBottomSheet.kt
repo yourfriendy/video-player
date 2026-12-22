@@ -422,7 +422,7 @@ private fun StorageCard(fileBytes: Long) {
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(animatedUsed.coerceAtLeast(0.02f))
-                    .background(Brush.horizontalGradient(listOf(Color(0xFF6366F1), Violet)))
+                    .background(Brush.horizontalGradient(listOf(Color(0xFF7479E6), Violet)))
             )
             Box(
                 modifier = Modifier

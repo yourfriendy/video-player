@@ -71,7 +71,7 @@ import kotlinx.coroutines.delay
  * and shimmering placeholders where the content will appear. If it takes long, it says so.
  */
 
-private val RingColors = listOf(Color(0xFFF59E0B), Color(0xFFEC4899), Color(0xFF8B5CF6), Color(0xFF22D3EE), Color(0xFFF59E0B))
+private val RingColors = listOf(Color(0xFFE8A23C), Color(0xFFDE6A9E), Color(0xFF8B7CF2), Color(0xFF22D3EE), Color(0xFFE8A23C))
 
 /**
  * A looping 0..1-style value for decorative motion. With animations off (or on a low-memory phone) it just holds
@@ -262,7 +262,7 @@ internal fun FullScreenFetching(
             if (onCancel != null) {
                 Spacer(modifier = Modifier.width(1.dp).height(6.dp))
                 Text(
-                    stringResource(R.string.cancel_2), color = Color(0xFFFB7185), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                    stringResource(R.string.cancel_2), color = Color(0xFFEE7489), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onCancel).padding(horizontal = 16.dp, vertical = 8.dp)
                 )
             }

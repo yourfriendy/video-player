@@ -140,7 +140,7 @@ private fun EngineInstallCard(status: EngineStatus, onInstall: () -> Unit, onOpe
             modifier = Modifier
                 .size(64.dp)
                 .clip(CircleShape)
-                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFF59E0B), Color(0xFFEC4899), Color(0xFF8B5CF6)))),
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFE8A23C), Color(0xFFDE6A9E), Color(0xFF8B7CF2)))),
             contentAlignment = Alignment.Center
         ) {
             Icon(AppIcons.Extension, contentDescription = null, tint = Color.White, modifier = Modifier.size(32.dp))

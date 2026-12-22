@@ -579,7 +579,7 @@ private fun ResultsSection(
             GradientButton(text = "Sign in with Instagram", icon = AppIcons.Lock, onClick = { viewModel.openIgLogin() })
         }
         is StoryUiState.Error -> {
-            MessageCard(AppIcons.ErrorOutline, Color(0xFFFB7185), state.message)
+            MessageCard(AppIcons.ErrorOutline, Color(0xFFEE7489), state.message)
             Spacer(modifier = Modifier.height(10.dp))
             GradientButton(text = "Try again", icon = AppIcons.Search, onClick = { retry() })
         }
@@ -844,7 +844,7 @@ private fun Pill(
             .height(36.dp)
             .clip(shape)
             .background(
-                if (highlighted) Brush.horizontalGradient(listOf(Violet, Color(0xFF6366F1)))
+                if (highlighted) Brush.horizontalGradient(listOf(Violet, Color(0xFF7479E6)))
                 else Brush.horizontalGradient(listOf(Color(0x1AFFFFFF), Color(0x1AFFFFFF)))
             )
             .border(1.dp, if (highlighted) Color.Transparent else GlassBorder, shape)

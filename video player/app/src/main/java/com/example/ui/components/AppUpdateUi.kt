@@ -241,7 +241,7 @@ fun AppUpdateCard(viewModel: AppUpdateViewModel, modifier: Modifier = Modifier) 
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(Color(0xFF38BDF8), Ds.Palette.Violet))),
+                        .background(Brush.linearGradient(listOf(Color(0xFF5DB4E6), Ds.Palette.Violet))),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(

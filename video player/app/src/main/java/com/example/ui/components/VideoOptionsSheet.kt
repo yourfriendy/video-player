@@ -117,14 +117,14 @@ fun VideoOptionsSheet(
             SheetGap()
 
             // Fit to screen
-            SheetSection(AppIcons.AspectRatio, stringResource(R.string.aspect_fit_mode), Color(0xFF38BDF8))
+            SheetSection(AppIcons.AspectRatio, stringResource(R.string.aspect_fit_mode), Color(0xFF5DB4E6))
             Spacer(modifier = Modifier.height(12.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 displayModes.forEach { mode ->
                     ChoiceChip(
                         label = mode.label,
                         selected = mode == displayMode,
-                        tint = Color(0xFF0EA5E9),
+                        tint = Color(0xFF3E9FD6),
                         onClick = { onSelectDisplayMode(mode) },
                         modifier = Modifier.weight(1f),
                         hPad = 4
@@ -160,7 +160,7 @@ fun VideoOptionsSheet(
                 icon = AppIcons.Info,
                 title = stringResource(R.string.video_details_specs),
                 subtitle = stringResource(R.string.resolution_codec_bitrate_audio_and_path),
-                tint = Color(0xFF38BDF8),
+                tint = Color(0xFF5DB4E6),
                 onClick = { onDismiss(); onOpenInfo() },
                 entranceIndex = 3,
                 modifier = Modifier.testTag("options_info_button")

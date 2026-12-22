@@ -429,7 +429,7 @@ fun ReelPlayerItem(
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator(
-                    color = ComposeColor(0xFF8B5CF6),
+                    color = ComposeColor(0xFF8B7CF2),
                     strokeWidth = 3.dp,
                     modifier = Modifier.size(48.dp)
                 )
@@ -616,7 +616,7 @@ private fun VlcSeekHudOverlay(
             .border(
                 1.5.dp,
                 brush = Brush.linearGradient(
-                    listOf(ComposeColor(0x995EEAD4), ComposeColor(0x558B5CF6))
+                    listOf(ComposeColor(0x996ED6C4), ComposeColor(0x558B7CF2))
                 ),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
             )
@@ -629,7 +629,7 @@ private fun VlcSeekHudOverlay(
             Icon(
                 imageVector = if (isForward) AppIcons.FastForward else AppIcons.FastRewind,
                 contentDescription = if (isForward) "Fast Forward" else "Rewind",
-                tint = if (isForward) ComposeColor(0xFF38BDF8) else ComposeColor(0xFFFB7185),
+                tint = if (isForward) ComposeColor(0xFF5DB4E6) else ComposeColor(0xFFEE7489),
                 modifier = Modifier.size(44.dp)
             )
 
@@ -668,7 +668,7 @@ private fun VlcSeekHudOverlay(
                         }
                         .background(
                             brush = Brush.horizontalGradient(
-                                listOf(ComposeColor(0xFF5EEAD4), ComposeColor(0xFF8B5CF6))
+                                listOf(ComposeColor(0xFF6ED6C4), ComposeColor(0xFF8B7CF2))
                             ),
                             shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
                         )

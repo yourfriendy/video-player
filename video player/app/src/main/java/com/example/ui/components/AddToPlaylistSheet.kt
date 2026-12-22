@@ -120,7 +120,7 @@ fun AddToPlaylistSheet(
                             .size(36.dp)
                             .background(
                                 Brush.linearGradient(
-                                    listOf(Color(0xFF8B5CF6), Color(0xFF6366F1))
+                                    listOf(Color(0xFF8B7CF2), Color(0xFF7479E6))
                                 ),
                                 CircleShape
                             ),
@@ -185,20 +185,20 @@ fun AddToPlaylistSheet(
                     Box(
                         modifier = Modifier
                             .size(32.dp)
-                            .background(Color(0x33A78BFA), CircleShape),
+                            .background(Color(0x33A598F5), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = AppIcons.Add,
                             contentDescription = null,
-                            tint = Color(0xFFC4B5FD),
+                            tint = Color(0xFFBFB2F4),
                             modifier = Modifier.size(18.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = stringResource(R.string.create_new_playlist),
-                        color = Color(0xFFC4B5FD),
+                        color = Color(0xFFBFB2F4),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp
                     )
@@ -215,7 +215,7 @@ fun AddToPlaylistSheet(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
                         .background(Color(0x331E293B))
-                        .border(1.dp, Color(0x668B5CF6), RoundedCornerShape(16.dp))
+                        .border(1.dp, Color(0x668B7CF2), RoundedCornerShape(16.dp))
                         .padding(14.dp)
                 ) {
                     Text(
@@ -235,7 +235,7 @@ fun AddToPlaylistSheet(
                             .fillMaxWidth()
                             .testTag("new_playlist_name_input"),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFF8B5CF6),
+                            focusedBorderColor = Color(0xFF8B7CF2),
                             unfocusedBorderColor = Color(0x44FFFFFF),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White
@@ -264,8 +264,8 @@ fun AddToPlaylistSheet(
                                 modifier = Modifier
                                     .size(44.dp)
                                     .clip(CircleShape)
-                                    .background(if (isSelected) Color(0xFF7C3AED) else Color(0x22FFFFFF))
-                                    .border(1.dp, if (isSelected) Color(0xFFA78BFA) else Color.Transparent, CircleShape)
+                                    .background(if (isSelected) Color(0xFF7A68E6) else Color(0x22FFFFFF))
+                                    .border(1.dp, if (isSelected) Color(0xFFA598F5) else Color.Transparent, CircleShape)
                                     .clickable { selectedEmoji = emoji },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -304,7 +304,7 @@ fun AddToPlaylistSheet(
                             },
                             enabled = newPlaylistName.isNotBlank(),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFF8B5CF6),
+                                containerColor = Color(0xFF8B7CF2),
                                 contentColor = Color.White
                             ),
                             shape = RoundedCornerShape(12.dp),
@@ -394,10 +394,10 @@ private fun PlaylistItemRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (isSelected) Color(0x228B5CF6) else GlassBackground)
+            .background(if (isSelected) Color(0x228B7CF2) else GlassBackground)
             .border(
                 1.dp,
-                if (isSelected) Color(0x668B5CF6) else GlassBorder,
+                if (isSelected) Color(0x668B7CF2) else GlassBorder,
                 RoundedCornerShape(16.dp)
             )
             .clickable(onClick = onToggle)
@@ -447,11 +447,11 @@ private fun PlaylistItemRow(
                 .size(28.dp)
                 .clip(CircleShape)
                 .background(
-                    if (isSelected) Color(0xFF8B5CF6) else Color(0x22FFFFFF)
+                    if (isSelected) Color(0xFF8B7CF2) else Color(0x22FFFFFF)
                 )
                 .border(
                     1.5.dp,
-                    if (isSelected) Color(0xFFA78BFA) else Color(0x44FFFFFF),
+                    if (isSelected) Color(0xFFA598F5) else Color(0x44FFFFFF),
                     CircleShape
                 )
                 .scale(checkScale),

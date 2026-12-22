@@ -24,31 +24,31 @@ object Ds {
 
     object Palette {
         // The signature sunset gradient
-        val Orange = Color(0xFFF59E0B)
-        val Pink = Color(0xFFEC4899)
-        val Violet = Color(0xFF8B5CF6)
+        val Orange = Color(0xFFE8A23C)
+        val Pink = Color(0xFFDE6A9E)
+        val Violet = Color(0xFF8B7CF2)
 
         // Accents and text on dark surfaces
-        val Cyan = Color(0xFF5EEAD4)
-        val VioletSoft = Color(0xFFA78BFA)
-        val PinkSoft = Color(0xFFF472B6)
+        val Cyan = Color(0xFF6ED6C4)
+        val VioletSoft = Color(0xFFA598F5)
+        val PinkSoft = Color(0xFFE985B6)
         val Muted = Color(0xFF94A3B8)
         val SoftText = Color(0xFFE2E8F0)
 
         // Meaning
-        val Good = Color(0xFF34D399)
-        val Warn = Color(0xFFFBBF24)
-        val Bad = Color(0xFFFB7185)
+        val Good = Color(0xFF52C796)
+        val Warn = Color(0xFFEDB947)
+        val Bad = Color(0xFFEE7489)
 
         // The wider palette: cool tones for calm screens, warm tones for highlights
-        val Sky = Color(0xFF38BDF8)
-        val Indigo = Color(0xFF6366F1)
-        val Teal = Color(0xFF2DD4BF)
-        val Mint = Color(0xFF6EE7B7)
-        val Magenta = Color(0xFFD946EF)
-        val Coral = Color(0xFFFF7A59)
-        val Gold = Color(0xFFFCD34D)
-        val Lilac = Color(0xFFC4B5FD)
+        val Sky = Color(0xFF5DB4E6)
+        val Indigo = Color(0xFF7479E6)
+        val Teal = Color(0xFF4CC8B4)
+        val Mint = Color(0xFF7BDDB6)
+        val Magenta = Color(0xFFC763DB)
+        val Coral = Color(0xFFF07C60)
+        val Gold = Color(0xFFECC96A)
+        val Lilac = Color(0xFFBFB2F4)
     }
 
     /** Ready-made colour journeys (left to right). Use with Brush.linearGradient(Ds.Gradients.Aurora). */

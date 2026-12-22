@@ -139,7 +139,7 @@ fun AllFeaturesSheet(
 
             SheetGap(24)
             // Quick Toggle Row: Grid View, Mute, Loop, Shuffle
-            SectionHeader(AppIcons.Tune, stringResource(R.string.quick_toggles), Color(0xFF38BDF8))
+            SectionHeader(AppIcons.Tune, stringResource(R.string.quick_toggles), Color(0xFF5DB4E6))
             Spacer(modifier = Modifier.height(12.dp))
 
             Row(
@@ -150,7 +150,7 @@ fun AllFeaturesSheet(
                     icon = if (isGridView) AppIcons.ViewStream else AppIcons.GridView,
                     title = if (isGridView) "Reels" else "Grid",
                     isActive = isGridView,
-                    activeColor = Color(0xFF38BDF8),
+                    activeColor = Color(0xFF5DB4E6),
                     onClick = onToggleGridView,
                     modifier = Modifier.weight(1f)
                 )
@@ -159,7 +159,7 @@ fun AllFeaturesSheet(
                     icon = if (isMuted) AppIcons.VolumeMute else AppIcons.VolumeUp,
                     title = if (isMuted) "Muted" else "Sound On",
                     isActive = isMuted,
-                    activeColor = Color(0xFFF43F5E),
+                    activeColor = Color(0xFFE2566F),
                     onClick = onToggleMute,
                     modifier = Modifier.weight(1f)
                 )
@@ -186,7 +186,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Playback Speed
-            SectionHeader(AppIcons.Speed, stringResource(R.string.playback_speed), Color(0xFFA78BFA))
+            SectionHeader(AppIcons.Speed, stringResource(R.string.playback_speed), Color(0xFFA598F5))
             Spacer(modifier = Modifier.height(10.dp))
 
             Row(
@@ -208,7 +208,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Aspect Ratio / Display Mode
-            SectionHeader(AppIcons.AspectRatio, stringResource(R.string.screen_fit_aspect_ratio), Color(0xFF38BDF8))
+            SectionHeader(AppIcons.AspectRatio, stringResource(R.string.screen_fit_aspect_ratio), Color(0xFF5DB4E6))
             Spacer(modifier = Modifier.height(10.dp))
 
             Row(
@@ -219,7 +219,7 @@ fun AllFeaturesSheet(
                     ChoiceChip(
                         label = mode.label,
                         selected = displayMode == mode,
-                        tint = Color(0xFF0EA5E9),
+                        tint = Color(0xFF3E9FD6),
                         onClick = { onSelectDisplayMode(mode) },
                         modifier = Modifier.weight(1f),
                         hPad = 4
@@ -230,7 +230,7 @@ fun AllFeaturesSheet(
             SheetGap(24)
 
             // Sort Videos
-            SectionHeader(AppIcons.Sort, stringResource(R.string.sort_feed), Color(0xFFF59E0B))
+            SectionHeader(AppIcons.Sort, stringResource(R.string.sort_feed), Color(0xFFE8A23C))
             Spacer(modifier = Modifier.height(10.dp))
 
             FlowRow(
@@ -242,7 +242,7 @@ fun AllFeaturesSheet(
                     ChoiceChip(
                         label = sort.displayName,
                         selected = selectedSort == sort && !isShuffleMode,
-                        tint = Color(0xFFF59E0B),
+                        tint = Color(0xFFE8A23C),
                         onClick = { onSelectSort(sort) },
                         corner = 12
                     )
@@ -315,7 +315,7 @@ fun AllFeaturesSheet(
                         icon = AppIcons.Delete,
                         title = "Clear history",
                         subtitle = "Forget what you watched",
-                        tint = Color(0xFFFB7185),
+                        tint = Color(0xFFEE7489),
                         onClick = {
                             onClearHistory()
                             onDismiss()

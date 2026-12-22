@@ -107,7 +107,7 @@ import com.example.ui.viewmodel.VideoFeedUiState
 import com.example.ui.viewmodel.VideoFeedViewModel
 
 private val Violet = Ds.Palette.Violet
-private val Indigo = Color(0xFF6366F1)
+private val Indigo = Color(0xFF7479E6)
 private val Cyan = Ds.Palette.Cyan
 private val Muted = Ds.Palette.Muted
 
@@ -204,7 +204,7 @@ fun SearchScreen(
                                     rotate(angle) {
                                         drawRect(
                                             brush = Brush.sweepGradient(
-                                                listOf(Cyan, Violet, Color(0x225EEAD4), Color(0x225EEAD4), Cyan)
+                                                listOf(Cyan, Violet, Color(0x226ED6C4), Color(0x226ED6C4), Cyan)
                                             ),
                                             topLeft = Offset(size.width / 2f - big / 2f, size.height / 2f - big / 2f),
                                             size = androidx.compose.ui.geometry.Size(big, big)

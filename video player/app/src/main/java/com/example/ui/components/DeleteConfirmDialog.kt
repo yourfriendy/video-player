@@ -54,8 +54,8 @@ fun DeleteConfirmDialog(
                 Box(
                     modifier = Modifier
                         .size(38.dp)
-                        .background(Color(0x33F43F5E), CircleShape)
-                        .border(1.dp, Color(0x44FB7185), CircleShape),
+                        .background(Color(0x33E2566F), CircleShape)
+                        .border(1.dp, Color(0x44EE7489), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(

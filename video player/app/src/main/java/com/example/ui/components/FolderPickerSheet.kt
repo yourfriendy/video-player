@@ -120,7 +120,7 @@ fun FolderPickerSheet(
     val quick = listOf(
         Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.All, allLabel, AppIcons.Videocam to Ds.Palette.VioletSoft),
         Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.Favorites, favoritesLabel, AppIcons.Favorite to Ds.Palette.PinkSoft),
-        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyAdded, recentlyAddedLabel, AppIcons.Schedule to Color(0xFF38BDF8)),
+        Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyAdded, recentlyAddedLabel, AppIcons.Schedule to Color(0xFF5DB4E6)),
         Triple<FeedFilter, String, Pair<ImageVector, Color>>(FeedFilter.RecentlyPlayed, recentlyPlayedLabel, AppIcons.History to Ds.Palette.Good)
     )
 
@@ -150,7 +150,7 @@ fun FolderPickerSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.9f)
-                .background(Brush.verticalGradient(listOf(Color(0x228B5CF6), Color.Transparent), endY = 600f))
+                .background(Brush.verticalGradient(listOf(Color(0x228B7CF2), Color.Transparent), endY = 600f))
         ) {
             // Header
             Row(
@@ -389,7 +389,7 @@ private fun RowTile(
             .height(56.dp)
             .pressScale(onClick)
             .clip(shape)
-            .background(if (selected) Color(0x268B5CF6) else TileFill)
+            .background(if (selected) Color(0x268B7CF2) else TileFill)
             .border(if (selected) 1.5.dp else 1.dp, if (selected) SunsetBrush else SolidColor(GlassBorderSubtle), shape)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically

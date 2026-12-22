@@ -87,7 +87,7 @@ class StoryAlertWorker(context: Context, params: WorkerParameters) : CoroutineWo
             )
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_offscroll)
-                .setColor(0xFFEC4899.toInt())
+                .setColor(0xFFDE6A9E.toInt())
                 .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(text))

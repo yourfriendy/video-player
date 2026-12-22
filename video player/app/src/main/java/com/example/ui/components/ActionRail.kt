@@ -93,7 +93,7 @@ fun ActionRail(
             icon = if (isMuted) AppIcons.VolumeMute else AppIcons.VolumeUp,
             description = if (isMuted) "Sound is off. Tap to turn on" else "Sound is on. Tap to mute",
             testTag = "action_mute_button",
-            glow = if (isMuted) Color(0xFFFBBF24) else null,
+            glow = if (isMuted) Color(0xFFEDB947) else null,
             onClick = onToggleMute,
             modifier = Modifier.staggeredEntrance(2)
         )

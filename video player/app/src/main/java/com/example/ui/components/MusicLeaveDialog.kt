@@ -76,7 +76,7 @@ internal fun MusicLeaveDialog(
                     .drawBehind {
                         drawRect(
                             brush = Brush.radialGradient(
-                                listOf(Color(0x558B5CF6), Color.Transparent),
+                                listOf(Color(0x558B7CF2), Color.Transparent),
                                 center = Offset(size.width * 0.15f, 0f),
                                 radius = size.width * 0.8f
                             )
